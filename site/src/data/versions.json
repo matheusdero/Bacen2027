@@ -1,13 +1,27 @@
 [
   {
-    "id": "v1.5.1",
+    "id": "v1.5.2",
     "ref": "main",
+    "tag": "v1.5.2",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2",
+    "title": "Link Direto para o PDF do Edital nº 1/2026",
+    "summary": "Adicionado acesso direto em nova aba ao PDF completo do Edital nº 1/2026 na aba Edital 2026/27 e no Grupo 01 do Painel & Plano (junto ao portal oficial FGV).",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Novo botão destacado 'Acessar Edital nº 1/2026 Completo (PDF)' no topo da aba Edital 2026/27 e atalhos para o PDF oficial e portal FGV no Grupo 01 do Painel & Plano."
+    ]
+  },
+  {
+    "id": "v1.5.1",
+    "ref": "6436da3",
     "tag": "v1.5.1",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2",
     "title": "Polimento Noturno, KaTeX (FGV/Edital) e Acessibilidade",
     "summary": "Correção completa de contrastes no Modo Noturno (badges, caixas de alerta, códigos do edital e filtros), renderização matemática KaTeX em todas as notas do Perfil 2 e questões FGV #11/#23, espaçamento entre títulos e subtítulos e placeholder compacto para celular.",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Modo Noturno corrigido com alto contraste em .coach-callout, .trap-box, .checklist-box, .edital-code-tag, .level-*, .badge-subj, .badge-info/.warn/.accent, .outcome-* e .prereq-strip.",

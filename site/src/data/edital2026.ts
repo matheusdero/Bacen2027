@@ -55,6 +55,8 @@ export const EDITAL_2026_META = {
   signatory: 'Marcelo Foresti de Matheus Cota (Chefe do Depes/BCB)',
   banca: 'Fundação Getulio Vargas (FGV)',
   portalUrl: 'https://conhecimento.fgv.br/concursos/bcb26',
+  editalPdfUrl:
+    'https://dhg1h5j42swfq.cloudfront.net/2026/12/28061954/edital-concurso-bacen-auditor-2027-estrategia-concursos.pdf',
   email: 'concursobcb26@fgv.br',
   phone: '0800 591 3078 (segunda a sexta, 9h às 18h)',
   cargo: 'Auditor do Banco Central do Brasil',

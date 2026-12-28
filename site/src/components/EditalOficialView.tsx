@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FileEdit,
   FileSpreadsheet,
+  FileText,
   Info,
   Landmark,
   Layers,
@@ -160,6 +161,18 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
               <strong>Economia (Perfil 2)</strong>.
             </p>
             <div className="edital-portal-row">
+              <a
+                href={EDITAL_2026_META.editalPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-auth-strip edital-portal-link is-pdf-link"
+              >
+                <FileText size={14} />
+                <span>
+                  <strong>Acessar Edital nº 1/2026 Completo (PDF)</strong>
+                </span>
+                <ExternalLink size={13} />
+              </a>
               <a
                 href={EDITAL_2026_META.portalUrl}
                 target="_blank"

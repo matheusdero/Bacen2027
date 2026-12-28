@@ -1,12 +1,15 @@
 # Changelog — Bacen 2027 · Plataforma do Treinador
 
-Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`).
+Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`).
 
 Quando uma versão é marcada com `"archive": true` em `site/src/data/versions.json`, o workflow do GitHub Pages compila e mantém essa versão viva em `/Bacen2027/versions/<id>/` em paralelo à versão atual na raiz `/Bacen2027/`, compartilhando o mesmo progresso salvo (`localStorage` + GitHub Gist).
 
 ---
 
-## [v1.5.1] — 2026-12-28 · Polimento Noturno, KaTeX (FGV/Edital) e Acessibilidade Mobile
+## [v1.5.2] — 2026-12-28 · Link Direto para o PDF Oficial do Edital nº 1/2026
+- Adicionado acesso direto ao PDF completo do **Edital nº 1/2026** (`editalPdfUrl` em [edital2026.ts](site/src/data/edital2026.ts)) no topo da aba [EditalOficialView.tsx](site/src/components/EditalOficialView.tsx) (`Acessar Edital nº 1/2026 Completo (PDF)`) e no Grupo 01 de [TrainerDashboard.tsx](site/src/components/TrainerDashboard.tsx).
+
+## [v1.5.1] — 2026-12-28 · Polimento Noturno, KaTeX (FGV/Edital) e Acessibilidade Mobile (`6436da3`)
 - **Correções de contraste no Modo Noturno (`[data-theme="noturno"]`):** ajuste completo para `.edital-code-tag`, `.coach-callout`, `.trap-box`, `.checklist-box`, `.level-*`, `.badge-subj`, `.tli-code`, `.badge-info`/`.badge-warn`/`.badge-accent`, `.outcome-*` e `.prereq-strip`.
 - **Renderização KaTeX completa:** corrigida a sintaxe de moeda (`R$ $...$`) nas questões FGV `#11` e `#23` ([questionsFgv.ts](site/src/data/questionsFgv.ts)) e aplicado `<MathText />` nos textos do [EditalOficialView.tsx](site/src/components/EditalOficialView.tsx) e nas dicas FGV do Grupo 03 em [TrainerDashboard.tsx](site/src/components/TrainerDashboard.tsx).
 - **Layout, semântica e celular:** espaçamento vertical corrigido entre títulos (`h2`) e `.subtitle-right`, removida tag `<main>` aninhada em [SyllabusView.tsx](site/src/components/SyllabusView.tsx) e ajustados placeholders de busca para caber sem corte em telas de `390px`.

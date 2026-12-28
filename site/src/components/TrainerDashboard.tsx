@@ -11,7 +11,9 @@ import {
   Cloud,
   Compass,
   Download,
+  ExternalLink,
   FileSpreadsheet,
+  FileText,
   Flame,
   Landmark,
   ListChecks,
@@ -31,6 +33,7 @@ import {
   KNOWLEDGE_LEVEL_LABELS,
   SUBJECTS,
 } from '../data/benchmarks2024';
+import { EDITAL_2026_META } from '../data/edital2026';
 import { FGV_EXAM_COMPARISON, FGV_SUBJECT_SHIFTS } from '../data/fgvIntelligence';
 import { FGV_QUESTIONS } from '../data/questionsFgv';
 import { SYLLABUS_TOPICS } from '../data/syllabus';
@@ -593,6 +596,24 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               {BACEN_2027_AUTHORIZATION.processNumber}). {BACEN_2027_AUTHORIZATION.strategicNotes[0]}{' '}
               {BACEN_2027_AUTHORIZATION.strategicNotes[1]}
             </p>
+            <div className="auth-ext-links">
+              <a
+                href={EDITAL_2026_META.editalPdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-sm btn-outline"
+              >
+                <FileText size={14} /> Baixar / Ler Edital nº 1/2026 (PDF) <ExternalLink size={12} />
+              </a>
+              <a
+                href={EDITAL_2026_META.portalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-sm btn-outline"
+              >
+                Portal FGV (BCB 2026) <ExternalLink size={12} />
+              </a>
+            </div>
           </div>
         </section>
 
