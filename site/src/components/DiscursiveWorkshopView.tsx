@@ -11,10 +11,11 @@ import {
 } from 'lucide-react';
 import { DISCURSIVAS_2024 } from '../data/discursivas';
 import { EXAM_BENCHMARKS_2024 } from '../data/benchmarks2024';
-import { BancaId } from '../types';
+import { BancaId, FgvDiscursiveTask } from '../types';
 import { BancaSwitcherBar } from './BancaSwitcherBar';
 import { FgvDiscursivePanel } from './FgvDiscursivePanel';
 import { MathText } from './MathText';
+import { PrintableDocType } from './PrintSheetsModal';
 
 interface DiscursiveWorkshopViewProps {
   activeBanca: BancaId;
@@ -23,6 +24,7 @@ interface DiscursiveWorkshopViewProps {
   onSaveDraft: (part: 'P3' | 'P4', text: string) => void;
   fgvDrafts: Record<string, string>;
   onSaveFgvDraft: (taskId: string, text: string) => void;
+  onOpenPrint: (doc: PrintableDocType, task?: FgvDiscursiveTask | null) => void;
 }
 
 export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
@@ -32,6 +34,7 @@ export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
   onSaveDraft,
   fgvDrafts,
   onSaveFgvDraft,
+  onOpenPrint,
 }) => {
   const [selectedId, setSelectedId] = useState<'P3' | 'P4'>('P3');
   const [showOfficialPattern, setShowOfficialPattern] = useState(true);
@@ -95,7 +98,11 @@ export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
       />
 
       {activeBanca === 'fgv' ? (
-        <FgvDiscursivePanel drafts={fgvDrafts} onSaveDraft={onSaveFgvDraft} />
+        <FgvDiscursivePanel
+          drafts={fgvDrafts}
+          onSaveDraft={onSaveFgvDraft}
+          onOpenPrint={onOpenPrint}
+        />
       ) : (
         <>
           <section className="card">

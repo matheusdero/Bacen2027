@@ -1,13 +1,28 @@
 [
   {
-    "id": "v1.5.7",
+    "id": "v1.5.8",
     "ref": "main",
+    "tag": "v1.5.8",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
+    "title": "Central de Impressão A4 — Conteúdo (Básico/Específico) + Folha Discursiva FGV em Branco",
+    "summary": "Adicionada a Central de Impressão A4 para gerar papel limpo ou PDF: (1) Conteúdo Programático do Auditor Perfil 2 separado em Conhecimentos Básicos (Módulo I · 30 pts) e Conhecimentos Específicos (Módulo II · 60 pts + Discursiva) e (2) Folha de Textos Definitivos FGV em branco numerada de 01 a 30 linhas (versão 1 folha, caderno completo Q1+Q2 ou rascunho + definitiva).",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Papel 1 (Conteúdo Programático Perfil 2): separa claramente Módulo I (Português, Inglês, RLM, Legislação e Ética) e Módulo II (Macroeconomia, Microeconomia, Finanças, Estatística e Econometria), com quebra de página opcional entre Básico e Específico, modo limpo vs. dicas FGV e caixinhas em branco ou sincronizadas.",
+      "Papel 2 (Folha Discursiva FGV em Branco): pauta numerada 01–30 linhas dimensionada para caber integralmente em 1 página A4 no @media print, com aviso do Item 11.4, opção de caderno completo Q1+Q2 (2 folhas), folha de rascunho prévia, grade de autoavaliação e impressão em papel branco de alto contraste mesmo no Modo Noturno."
+    ]
+  },
+  {
+    "id": "v1.5.7",
+    "ref": "923c000",
     "tag": "v1.5.7",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
     "title": "18 Questões Discursivas FGV · Cobertura 100% do Anexo I (Perfil 2)",
     "summary": "Adicionadas mais 9 questões discursivas inéditas (Q10 a Q18), totalizando 18 estudos de caso FGV (20 pts · 30 linhas · Item 11.7) cobrindo integralmente todos os tópicos de Macroeconomia (6), Microeconomia (3), Finanças (6) e Estatística e Econometria (3) vinculados às atribuições do cargo.",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Novos itens Q10–Q18: Solow vs. Ramsey + Conta Corrente Intertemporal, NAIRU/RBC/QE/Forward Guidance, Mundell-Fleming/Marshall-Lerner/Curva J/Balassa-Samuelson, Slutsky/2º Teorema/Bentham-Rawls-Arrow, Bens Públicos/Pigou-Coase/Lerner, Derivativos/CIP/Limites à Arbitragem, Markowitz/CAPM-APT/Correlation Breakdown, Ciclo Global/Sudden Stop/Contágio/Dilema de Rey e Bayes/LGN-TCL-Slutsky/Inferência.",

@@ -17,6 +17,7 @@ import {
   Flame,
   Landmark,
   ListChecks,
+  Printer,
   RotateCcw,
   ScrollText,
   ShieldCheck,
@@ -61,6 +62,7 @@ import {
 import { EvolutionTimelineCard } from './EvolutionTimelineCard';
 import { ExamCountdown } from './ExamCountdown';
 import { MathText } from './MathText';
+import { PrintableDocType } from './PrintSheetsModal';
 import { StudyConsistencyCard } from './StudyConsistencyCard';
 
 type DashboardGroupId = 'alvo' | 'evolucao' | 'plano' | 'perfil';
@@ -187,6 +189,7 @@ interface TrainerDashboardProps {
   onNavigateToQuestion: (questionId: number, banca?: BancaId) => void;
   onNavigateToDiscursivas: (banca?: BancaId) => void;
   onNavigateToSimulator: (banca?: BancaId) => void;
+  onOpenPrint: (doc: PrintableDocType) => void;
 }
 
 export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
@@ -210,6 +213,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
   onNavigateToQuestion,
   onNavigateToDiscursivas,
   onNavigateToSimulator,
+  onOpenPrint,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
@@ -401,6 +405,15 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             >
               <Target size={16} />
               Simulados
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => onOpenPrint('syllabus')}
+              title="Imprimir Conteúdo Programático (Básico + Específico) ou Folha Discursiva FGV em branco"
+            >
+              <Printer size={16} />
+              Imprimir Papéis A4
             </button>
           </div>
         </div>

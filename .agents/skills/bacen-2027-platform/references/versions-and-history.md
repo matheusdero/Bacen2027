@@ -1,4 +1,4 @@
-# Histórico Completo das Entregas (`v1.0.0` → `v1.5.7`)
+# Histórico Completo das Entregas (`v1.0.0` → `v1.5.8`)
 
 Registro consolidado de tudo o que foi construído nesta jornada, incluindo decisões de produto e referências de commit/tag no repositório `matheusdero/Bacen2027`.
 
@@ -28,4 +28,6 @@ Registro consolidado de tudo o que foi construído nesta jornada, incluindo deci
 | **v1.5.4** | `v1.5.4` · `3ade149` | **Foco Exclusivo em Ampla Concorrência (`6` Vagas Imediatas no Perfil 2)**: cards de destaque em `Edital 2026/27` e `Painel & Plano` ajustados para exibir apenas as `6 vagas imediatas` de AC em Política Econômica (Brasília). |
 | **v1.5.5** | `v1.5.5` · `034c59a` | **Banco Discursivo FGV Exclusivo do Perfil 2 + Atribuições do Cargo (Item 11.7)**: `9` estudos de caso inéditos (`20 pts · 30 linhas · mín. 10 pts`) cobrindo apenas Macro (`3`), Micro (`1`), Finanças (`3`) e Econometria (`2`) ligados ao Art. 3º da Lei nº 9.650/1998, com filtro por disciplina e verificador do Item 11.9. |
 | **v1.5.6** | `v1.5.6` · `b97b44e` | **Modo Sem Spoiler + Botão de Comparação Pós-Resposta na Discursiva FGV**: oculta termos esperados, checklist e resposta-modelo antes da tentativa, liberando painel comparativo lado a lado (`Sua Resposta` × `Resposta Esperada pela FGV`) após clicar no botão discreto abaixo do rascunho. |
+| **v1.5.7** | `v1.5.7` · `923c000` | **Mais 9 Questões Discursivas FGV (`Q10–Q18`) · 100% do Anexo I**: amplia o banco discursivo FGV para `18` estudos de caso (`Macro: 6`, `Micro: 3`, `Finanças: 6`, `Est/Econ: 3`) com filtros dinâmicos e grade compacta no celular. |
+| **v1.5.8** | `v1.5.8` · `(atual)` | **Central de Impressão A4**: impressão/PDF em papel branco para (1) Conteúdo Programático do Perfil 2 separado em Conhecimentos Básicos (Módulo I) e Específicos (Módulo II) e (2) Folha Definitiva Discursiva FGV em branco numerada (`01–30`), caderno Q1+Q2 e rascunho + definitiva. |
 | **v1.5.7** | `v1.5.7` | **Mais 9 Questões Discursivas FGV (`Q10–Q18` · Total `18`)**: cobertura completa de todos os tópicos restantes do Anexo I do Perfil 2 (Solow/Ramsey, NAIRU/RBC/QE, Mundell-Fleming/Marshall-Lerner/Balassa-Samuelson, Slutsky/2º Teorema/Arrow, Bens Públicos/Pigou-Coase/Lerner, Derivativos/CIP/Arbitragem, Markowitz/CAPM-APT, Ciclo Global/Contágio/Rey e Bayes/LGN-TCL-Slutsky), com grade mobile compacta. |

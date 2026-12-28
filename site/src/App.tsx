@@ -21,6 +21,7 @@ import { DisplayComfortControl } from './components/DisplayComfortControl';
 import { DiscursiveWorkshopView } from './components/DiscursiveWorkshopView';
 import { EditalOficialView } from './components/EditalOficialView';
 import { EditalTrackerView } from './components/EditalTrackerView';
+import { PrintableDocType, PrintSheetsModal } from './components/PrintSheetsModal';
 import { QuestionLabView } from './components/QuestionLabView';
 import { SimulatorView } from './components/SimulatorView';
 import { SyllabusView } from './components/SyllabusView';
@@ -36,7 +37,7 @@ import { useDisplayComfort } from './hooks/useDisplayComfort';
 import { useGitHubSync } from './hooks/useGitHubSync';
 import { useStudyActivityTracker } from './hooks/useStudyActivityTracker';
 import { useTrainerState } from './hooks/useTrainerState';
-import { BancaId, SubjectId } from './types';
+import { BancaId, FgvDiscursiveTask, SubjectId } from './types';
 
 type TabId =
   | 'dashboard'
@@ -131,6 +132,15 @@ export const App: React.FC = () => {
   };
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [versionModalOpen, setVersionModalOpen] = useState(false);
+  const [printModal, setPrintModal] = useState<{
+    open: boolean;
+    doc: PrintableDocType;
+    task?: FgvDiscursiveTask | null;
+  }>({ open: false, doc: 'syllabus', task: null });
+
+  const openPrintModal = (doc: PrintableDocType, task?: FgvDiscursiveTask | null) => {
+    setPrintModal({ open: true, doc, task: task ?? null });
+  };
   const [navCollapsed, setNavCollapsed] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem('bacen2027_nav_collapsed_v1') === '1';
@@ -223,7 +233,11 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className={`app-shell ${navCollapsed ? 'nav-collapsed' : ''}`}>
+    <div
+      className={`app-shell ${navCollapsed ? 'nav-collapsed' : ''} ${
+        printModal.open ? 'is-printing-sheet' : ''
+      }`}
+    >
       {navCollapsed && (
         <button
           type="button"
@@ -466,6 +480,7 @@ export const App: React.FC = () => {
               onNavigateToQuestion={openQuestionLab}
               onNavigateToDiscursivas={openDiscursivas}
               onNavigateToSimulator={openSimulator}
+              onOpenPrint={(doc) => openPrintModal(doc)}
             />
           )}
 
@@ -478,6 +493,7 @@ export const App: React.FC = () => {
               onOpenSyllabusTopic={openSyllabusTopic}
               onOpenQuestions={openQuestionLab}
               onOpenDiscursivas={openDiscursivas}
+              onOpenPrint={(doc) => openPrintModal(doc)}
             />
           )}
 
@@ -546,6 +562,7 @@ export const App: React.FC = () => {
               onSaveDraft={setDiscursiveDraft}
               fgvDrafts={profile.fgvDiscursiveDrafts ?? {}}
               onSaveFgvDraft={setFgvDiscursiveDraft}
+              onOpenPrint={(doc, task) => openPrintModal(doc, task)}
             />
           )}
 
@@ -618,6 +635,14 @@ export const App: React.FC = () => {
       <VersionHistoryModal
         isOpen={versionModalOpen}
         onClose={() => setVersionModalOpen(false)}
+      />
+
+      <PrintSheetsModal
+        isOpen={printModal.open}
+        initialDoc={printModal.doc}
+        activeFgvTask={printModal.task}
+        editalChecks={profile.edital2026Checks ?? {}}
+        onClose={() => setPrintModal((prev) => ({ ...prev, open: false }))}
       />
 
       {(syncToast || justQualifiedNotice) && (

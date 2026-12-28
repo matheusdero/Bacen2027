@@ -14,6 +14,7 @@ import {
   Info,
   Landmark,
   Layers,
+  Printer,
   Scale,
   ScrollText,
   Search,
@@ -36,6 +37,7 @@ import {
 import { BancaId, Edital2026TitlesEstimate, SubjectId } from '../types';
 import { ExamCountdown } from './ExamCountdown';
 import { MathText } from './MathText';
+import { PrintableDocType } from './PrintSheetsModal';
 
 interface EditalOficialViewProps {
   checks: Record<string, boolean>;
@@ -45,6 +47,7 @@ interface EditalOficialViewProps {
   onOpenSyllabusTopic: (subjectId?: SubjectId, topicId?: string) => void;
   onOpenQuestions: (questionId: number, banca?: BancaId) => void;
   onOpenDiscursivas: (banca?: BancaId) => void;
+  onOpenPrint: (doc: PrintableDocType) => void;
 }
 
 type SyllabusFilterMode = 'all' | 'modulo1' | 'modulo2' | 'changed';
@@ -62,6 +65,7 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
   onOpenSyllabusTopic,
   onOpenQuestions,
   onOpenDiscursivas,
+  onOpenPrint,
 }) => {
   const [moduleFilter, setModuleFilter] = useState<SyllabusFilterMode>('all');
   const [subjectFilter, setSubjectFilter] = useState<Perfil2SubjectWeight['key'] | 'all'>('all');
@@ -211,6 +215,13 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
               onClick={() => onOpenDiscursivas('fgv')}
             >
               <FileEdit size={16} /> Discursiva FGV (30 linhas)
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => onOpenPrint('syllabus')}
+            >
+              <Printer size={16} /> Imprimir Edital / Folha FGV
             </button>
           </div>
         </div>
@@ -547,9 +558,18 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
               {PERFIL_2_SYLLABUS.length} · {completionPct}%)
             </span>
           </div>
-          <span className="badge badge-emerald">
-            {novoOrAmpliadoCount} blocos novos ou ampliados vs. 2024
-          </span>
+          <div className="e26-head-print-wrap">
+            <button
+              type="button"
+              className="btn btn-sm btn-outline"
+              onClick={() => onOpenPrint('syllabus')}
+            >
+              <Printer size={14} /> Imprimir Básico + Específico (A4)
+            </button>
+            <span className="badge badge-emerald">
+              {novoOrAmpliadoCount} blocos novos ou ampliados vs. 2024
+            </span>
+          </div>
         </div>
 
         <div className="e26-progress-track" aria-label={`Progresso no edital Perfil 2: ${completionPct}%`}>

@@ -10,16 +10,19 @@ import {
   FileText,
   GraduationCap,
   PenTool,
+  Printer,
   ScrollText,
   XCircle,
 } from 'lucide-react';
 import { FGV_DISCURSIVE_TASKS } from '../data/discursivasFgv';
 import { FgvDiscursiveTask, Perfil2DiscursiveSubject } from '../types';
 import { MathText } from './MathText';
+import { PrintableDocType } from './PrintSheetsModal';
 
 interface FgvDiscursivePanelProps {
   drafts: Record<string, string>;
   onSaveDraft: (taskId: string, text: string) => void;
+  onOpenPrint: (doc: PrintableDocType, task?: FgvDiscursiveTask | null) => void;
 }
 
 type SubjectFilter = 'all' | Perfil2DiscursiveSubject;
@@ -42,6 +45,7 @@ const SUBJECT_FILTERS: { id: SubjectFilter; label: string }[] = [
 export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
   drafts,
   onSaveDraft,
+  onOpenPrint,
 }) => {
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('all');
   const [selectedId, setSelectedId] = useState<FgvDiscursiveTask['id']>(
@@ -118,6 +122,13 @@ export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
               abaixo para comparar com a resposta esperada pela FGV.
             </span>
           </div>
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => onOpenPrint('fgv_sheet', activeTask)}
+          >
+            <Printer size={15} /> Imprimir Folha FGV em Branco (30L)
+          </button>
         </div>
 
         <div
@@ -240,9 +251,18 @@ export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
               <h3>
                 <PenTool size={16} /> Folha Rascunho — {activeTask.code}
               </h3>
-              <span className={`draft-stats ${lineOverflow ? 'is-overflow' : ''}`}>
-                {wordCount} palavras · ~{estimatedLines}/{activeTask.maxLines} linhas
-              </span>
+              <div className="draft-header-actions">
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => onOpenPrint('fgv_sheet', activeTask)}
+                >
+                  <Printer size={13} /> Papel FGV (30L)
+                </button>
+                <span className={`draft-stats ${lineOverflow ? 'is-overflow' : ''}`}>
+                  {wordCount} palavras · ~{estimatedLines}/{activeTask.maxLines} linhas
+                </span>
+              </div>
             </div>
             {lineOverflow && (
               <div className="fgv-line-overflow-warn">

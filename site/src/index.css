@@ -7670,6 +7670,774 @@ textarea {
   }
 }
 
+/* =====================================================================
+   CENTRAL DE IMPRESSÃO A4 (Conteúdo Programático + Folha Discursiva FGV)
+   ===================================================================== */
+
+.e26-head-print-wrap,
+.draft-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.print-modal-card {
+  width: min(960px, 100%);
+}
+
+.print-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.print-modal-body {
+  gap: 0.9rem;
+}
+
+.print-controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.print-doc-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.print-doc-tabs .part-tab {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.print-doc-tabs .part-tab span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.print-doc-tabs .part-tab strong {
+  font-size: 0.84rem;
+}
+
+.print-doc-tabs .part-tab small {
+  font-size: 0.74rem;
+  opacity: 0.82;
+}
+
+.print-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.15rem;
+}
+
+.print-opt-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.print-opt-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.print-pills-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.print-select {
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  max-width: 340px;
+}
+
+.print-checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.15rem;
+  width: 100%;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--border);
+}
+
+.print-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.81rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.print-check-label input[type='checkbox'] {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+}
+
+/* Palco A4 sempre em papel branco + tinta escura (independe do tema noturno) */
+.print-preview-stage {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+[data-theme='noturno'] .print-preview-stage {
+  background: #0b1220;
+}
+
+.print-a4-page {
+  width: 100%;
+  max-width: 780px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 22px 26px;
+  box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.24);
+  font-size: 0.83rem;
+  line-height: 1.42;
+}
+
+.print-a4-page .katex {
+  color: #0f172a;
+}
+
+.print-doc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #0f172a;
+  margin-bottom: 0.65rem;
+}
+
+.print-doc-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #334155;
+  text-transform: uppercase;
+}
+
+.print-doc-title {
+  margin: 0.14rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.print-doc-badge {
+  flex-shrink: 0;
+  padding: 0.26rem 0.6rem;
+  border: 1.5px solid #0f172a;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.print-module-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.7rem;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #1d4ed8;
+  background: #eff6ff;
+  margin-bottom: 0.7rem;
+}
+
+.print-module-banner[data-module='II'] {
+  border-left-color: #047857;
+  background: #ecfdf5;
+}
+
+.print-module-banner strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+
+.print-module-banner span {
+  display: block;
+  font-size: 0.73rem;
+  color: #334155;
+}
+
+.print-module-pts {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0.22rem 0.5rem;
+}
+
+.print-subjects-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.print-subject-block {
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 0.5rem 0.65rem;
+  background: #ffffff;
+}
+
+.print-subject-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding-bottom: 0.32rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.print-subject-head h4 {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #0f172a;
+}
+
+.print-subject-weight {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.print-entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.print-entry-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.42rem;
+  padding-bottom: 0.36rem;
+  border-bottom: 1px dotted #cbd5e1;
+}
+
+.print-entry-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.print-checkbox-glyph {
+  margin-top: 2px;
+  color: #0f172a;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.print-entry-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.print-entry-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  margin-bottom: 0.14rem;
+}
+
+.print-entry-code {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 0.05rem 0.34rem;
+  border-radius: 3px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+.print-entry-headline strong {
+  font-size: 0.79rem;
+  color: #0f172a;
+}
+
+.print-status-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.04rem 0.32rem;
+  border-radius: 3px;
+  border: 1px solid #d97706;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.print-official-verbatim {
+  margin: 0;
+  font-size: 0.745rem;
+  line-height: 1.4;
+  color: #1e293b;
+}
+
+.print-note-line {
+  margin: 0.16rem 0 0;
+  font-size: 0.715rem;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.print-doc-footer {
+  margin-top: 0.6rem;
+  padding-top: 0.38rem;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.69rem;
+  color: #475569;
+}
+
+/* Papel 2: Folha Definitiva FGV (30 linhas) */
+.print-fgv-header {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 2px solid #0f172a;
+  margin-bottom: 0.42rem;
+}
+
+.print-fgv-brand h3 {
+  margin: 0.12rem 0 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.print-fgv-stamp {
+  flex-shrink: 0;
+  border: 1.5px solid #0f172a;
+  border-radius: 4px;
+  padding: 0.25rem 0.55rem;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.print-fgv-stamp strong {
+  font-size: 0.75rem;
+  color: #0f172a;
+}
+
+.print-fgv-stamp span {
+  font-size: 0.66rem;
+  color: #334155;
+}
+
+.print-fgv-meta-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.05fr;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.print-fgv-meta-cell {
+  border: 1px solid #94a3b8;
+  border-radius: 3px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.72rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.print-meta-lbl {
+  font-weight: 800;
+  color: #334155;
+}
+
+.print-meta-val {
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.print-fgv-rule-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.69rem;
+  color: #1e293b;
+  margin-bottom: 0.42rem;
+}
+
+.print-fgv-lines-box {
+  border: 1.5px solid #0f172a;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.print-fgv-line-row {
+  display: flex;
+  align-items: stretch;
+  height: 24px;
+  border-bottom: 1px solid #94a3b8;
+}
+
+.print-fgv-line-row:last-child {
+  border-bottom: none;
+}
+
+.print-fgv-line-row:nth-child(5n) .print-fgv-line-num {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.print-fgv-line-num {
+  width: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  border-right: 1px solid #475569;
+  background: #f8fafc;
+}
+
+.print-fgv-line-track {
+  flex: 1;
+}
+
+.print-fgv-score-footer {
+  margin-top: 0.42rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  background: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.71rem;
+  color: #0f172a;
+}
+
+.print-fgv-total-box {
+  font-weight: 800;
+  padding: 0.14rem 0.45rem;
+  border: 1px solid #0f172a;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.print-draft-outline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.print-draft-box {
+  border: 1px solid #64748b;
+  border-radius: 4px;
+  min-height: 82px;
+  padding: 0.35rem 0.45rem;
+  font-size: 0.71rem;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.print-prompt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #f8fafc;
+  font-size: 0.77rem;
+  color: #1e293b;
+  margin-bottom: 0.7rem;
+}
+
+.print-prompt-body h4 {
+  margin: 0.55rem 0 0.28rem;
+  font-size: 0.86rem;
+  color: #0f172a;
+}
+
+.print-prompt-body p {
+  margin: 0 0 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+.print-prompt-subqs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.print-prompt-subq {
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0f172a;
+  border-radius: 4px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8rem;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.print-blank-fill-line {
+  flex: 1;
+  min-width: 90px;
+  height: 1.05em;
+  border-bottom: 1px solid #475569;
+  align-self: flex-end;
+}
+
+.print-modal-footer-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 720px) {
+  .print-modal-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .print-modal-header .modal-title-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .print-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .print-header-actions .btn {
+    flex: 1;
+  }
+
+  .print-doc-tabs,
+  .print-fgv-meta-grid,
+  .print-draft-outline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .print-select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .print-preview-stage {
+    padding: 0.5rem;
+  }
+
+  .print-a4-page {
+    padding: 0.9rem 0.75rem;
+    font-size: 0.77rem;
+  }
+
+  .print-module-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .print-fgv-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .print-fgv-line-row {
+    height: 21px;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .app-shell.is-printing-sheet {
+    display: block !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .app-shell.is-printing-sheet > *:not(.print-modal-root) {
+    display: none !important;
+  }
+
+  .print-modal-root {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    animation: none !important;
+  }
+
+  .print-modal-card {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .print-modal-header,
+  .print-controls-bar,
+  .print-modal-footer-hint {
+    display: none !important;
+  }
+
+  .print-modal-body,
+  .print-preview-stage {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .print-a4-page {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-syllabus-page.print-page-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-fgv-page:not(:last-child),
+  .print-prompt-page:not(:last-child) {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-fgv-page {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-module-banner,
+  .print-subject-head,
+  .print-entry-row,
+  .print-prompt-subq {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-fgv-meta-grid {
+    grid-template-columns: 2fr 1fr 1.05fr !important;
+  }
+
+  .print-draft-outline-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .print-fgv-line-row {
+    height: 7.05mm !important;
+  }
+
+  .print-fgv-lines-box.is-draft .print-fgv-line-row {
+    height: 6.9mm !important;
+  }
+}
+
+
 
 
 
