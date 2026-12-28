@@ -1,13 +1,27 @@
 [
   {
-    "id": "v1.5.2",
+    "id": "v1.5.3",
     "ref": "main",
+    "tag": "v1.5.3",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2",
+    "title": "Contador Dinâmico da Prova (Dias, Fins de Semana & Regressiva ao Vivo)",
+    "summary": "Adicionado contador regressivo em tempo real no campo de data da prova (11/04/2027) no Painel & Plano e na aba Edital 2026/27, exibindo dias corridos restantes, fins de semana completos de estudo, dias úteis e relógio ao vivo.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Novo utilitário examCountdown.ts e componente ExamCountdown atualizado segundo a segundo (horário oficial de Brasília) com contagem exata de dias corridos, fins de semana completos (Sáb + Dom antes da prova), sábados/véspera e dias úteis."
+    ]
+  },
+  {
+    "id": "v1.5.2",
+    "ref": "1eee3e5",
     "tag": "v1.5.2",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2",
     "title": "Link Direto para o PDF do Edital nº 1/2026",
     "summary": "Adicionado acesso direto em nova aba ao PDF completo do Edital nº 1/2026 na aba Edital 2026/27 e no Grupo 01 do Painel & Plano (junto ao portal oficial FGV).",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Novo botão destacado 'Acessar Edital nº 1/2026 Completo (PDF)' no topo da aba Edital 2026/27 e atalhos para o PDF oficial e portal FGV no Grupo 01 do Painel & Plano."

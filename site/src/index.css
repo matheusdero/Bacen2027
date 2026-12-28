@@ -6664,6 +6664,104 @@ textarea {
   margin-top: 0.6rem;
 }
 
+/* ==========================================
+   CONTADOR DINÂMICO DE PROVA (DIAS + FDS)
+   ========================================== */
+.exam-cd-kpi-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.exam-cd-kpi-days {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.exam-cd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin: 0.3rem 0 0.35rem;
+}
+
+.exam-cd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--surface-subtle);
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.exam-cd-chip.is-days {
+  background: var(--surface-tint);
+  color: var(--primary);
+  border-color: var(--kpi-hi-border);
+}
+
+.exam-cd-chip.is-weekends {
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  border-color: rgba(5, 150, 105, 0.32);
+}
+
+.exam-cd-chip.is-weekdays {
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.exam-cd-live-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-cd-clock-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.exam-cd-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-cd-inline-wrap {
+  margin: 0.25rem 0 0.3rem;
+}
+
+.exam-cd-tile-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.exam-cd-tile-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='noturno'] .exam-cd-chip.is-days {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+[data-theme='noturno'] .exam-cd-chip.is-weekends {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
 .kpi-card.e26-kpi-warn {
   border-color: rgba(217, 119, 6, 0.45);
   background: linear-gradient(180deg, var(--amber-bg) 0%, var(--surface) 100%);

@@ -34,6 +34,7 @@ import {
   Perfil2SubjectWeight,
 } from '../data/edital2026';
 import { BancaId, Edital2026TitlesEstimate, SubjectId } from '../types';
+import { ExamCountdown } from './ExamCountdown';
 import { MathText } from './MathText';
 
 interface EditalOficialViewProps {
@@ -67,7 +68,6 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
   const [search, setSearch] = useState('');
   const [showOtherProfiles, setShowOtherProfiles] = useState(false);
 
-  const daysToExam = computeDaysUntil('2027-04-11T08:00:00-03:00');
   const daysToInscStart = computeDaysUntil('2027-01-04T16:00:00-03:00');
 
   const checkedCount = useMemo(
@@ -218,10 +218,7 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
         <div className="kpi-grid">
           <div className="kpi-card highlight">
             <div className="kpi-label">Data Provável das Provas</div>
-            <div className="kpi-value">11/04/2027 ({daysToExam}d)</div>
-            <div className="kpi-meta">
-              Manhã 8h–13h (Obj) · Tarde 16h–20h (Disc) em todas as capitais + DF
-            </div>
+            <ExamCountdown variant="kpi" />
           </div>
 
           <div className="kpi-card">
@@ -393,6 +390,7 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
               <div key={d.id} className={`e26-date-card ${d.highlight ? 'is-highlight' : ''}`}>
                 <div className="e26-date-label">{d.label}</div>
                 <div className="e26-date-value">{d.dateText}</div>
+                {d.id === 'prova' && <ExamCountdown variant="pill" />}
                 <p>{d.detail}</p>
               </div>
             ))}

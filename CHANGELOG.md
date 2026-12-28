@@ -1,12 +1,15 @@
 # Changelog — Bacen 2027 · Plataforma do Treinador
 
-Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`).
+Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`, `v1.5.3`).
 
 Quando uma versão é marcada com `"archive": true` em `site/src/data/versions.json`, o workflow do GitHub Pages compila e mantém essa versão viva em `/Bacen2027/versions/<id>/` em paralelo à versão atual na raiz `/Bacen2027/`, compartilhando o mesmo progresso salvo (`localStorage` + GitHub Gist).
 
 ---
 
-## [v1.5.2] — 2026-12-28 · Link Direto para o PDF Oficial do Edital nº 1/2026
+## [v1.5.3] — 2026-12-28 · Contador Dinâmico de Dias e Fins de Semana até a Prova (`11/04/2027`)
+- Adicionado contador regressivo em tempo real ([examCountdown.ts](site/src/utils/examCountdown.ts) e [ExamCountdown.tsx](site/src/components/ExamCountdown.tsx)) integrado ao campo de data da prova em **Edital 2026/27** (Hero KPI + card do cronograma) e **Painel & Plano** (Grupo 01): exibe **dias corridos restantes**, **fins de semana completos de estudo** (`Sáb + Dom` antes do domingo da prova), **dias úteis** e **relógio ao vivo segundo a segundo** no fuso de Brasília (`08h00`).
+
+## [v1.5.2] — 2026-12-28 · Link Direto para o PDF Oficial do Edital nº 1/2026 (`1eee3e5`)
 - Adicionado acesso direto ao PDF completo do **Edital nº 1/2026** (`editalPdfUrl` em [edital2026.ts](site/src/data/edital2026.ts)) no topo da aba [EditalOficialView.tsx](site/src/components/EditalOficialView.tsx) (`Acessar Edital nº 1/2026 Completo (PDF)`) e no Grupo 01 de [TrainerDashboard.tsx](site/src/components/TrainerDashboard.tsx).
 
 ## [v1.5.1] — 2026-12-28 · Polimento Noturno, KaTeX (FGV/Edital) e Acessibilidade Mobile (`6436da3`)

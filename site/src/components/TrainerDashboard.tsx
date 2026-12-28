@@ -59,6 +59,7 @@ import {
   TrainerProfile,
 } from '../types';
 import { EvolutionTimelineCard } from './EvolutionTimelineCard';
+import { ExamCountdown } from './ExamCountdown';
 import { MathText } from './MathText';
 import { StudyConsistencyCard } from './StudyConsistencyCard';
 
@@ -523,10 +524,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
 
             <div className="auth-stat-tile">
               <div className="auth-stat-label">Provas Objetiva &amp; Discursiva</div>
-              <div className="auth-stat-value">11 de abril de 2027</div>
-              <div className="auth-stat-meta">
-                Manhã 8h–13h (90 q.) · Tarde 16h–20h (2 disc.)
-              </div>
+              <ExamCountdown variant="tile" />
             </div>
 
             <div className="auth-stat-tile highlight-fgv">
