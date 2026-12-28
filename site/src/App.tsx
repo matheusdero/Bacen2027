@@ -32,12 +32,16 @@ import { EDITAL_CHECKLIST } from './data/editalChecklist';
 import { FGV_QUESTIONS } from './data/questionsFgv';
 import { QUESTIONS_P1 } from './data/questionsP1';
 import { QUESTIONS_P2 } from './data/questionsP2';
-import { SYLLABUS_TOPICS } from './data/syllabus';
+import {
+  resolve2026TopicTarget,
+  SYLLABUS_2026_TOPICS,
+  Syllabus2026SubjectId,
+} from './data/syllabus2026';
 import { useDisplayComfort } from './hooks/useDisplayComfort';
 import { useGitHubSync } from './hooks/useGitHubSync';
 import { useStudyActivityTracker } from './hooks/useStudyActivityTracker';
 import { useTrainerState } from './hooks/useTrainerState';
-import { BancaId, FgvDiscursiveTask, SubjectId } from './types';
+import { BancaId, FgvDiscursiveTask } from './types';
 
 type TabId =
   | 'dashboard'
@@ -165,14 +169,15 @@ export const App: React.FC = () => {
     applyPreset: applyComfortPreset,
     resetComfort,
   } = useDisplayComfort();
-  const [syllabusSubject, setSyllabusSubject] = useState<SubjectId | 'all'>('all');
+  const [syllabusSubject, setSyllabusSubject] = useState<Syllabus2026SubjectId | 'all'>('all');
   const [syllabusTopicId, setSyllabusTopicId] = useState<string | null>(
-    SYLLABUS_TOPICS[0]?.id ?? null
+    SYLLABUS_2026_TOPICS[0]?.id ?? null
   );
   const [activeQuestionId, setActiveQuestionId] = useState<number>(1);
   const [activeFgvQuestionId, setActiveFgvQuestionId] = useState<number>(1);
+  const [activeFgvDiscursiveId, setActiveFgvDiscursiveId] = useState<string | null>(null);
   const [labBanca, setLabBanca] = useState<BancaId>('cebraspe');
-  const [discursiveBanca, setDiscursiveBanca] = useState<BancaId>('cebraspe');
+  const [discursiveBanca, setDiscursiveBanca] = useState<BancaId>('fgv');
   const [simulatorBanca, setSimulatorBanca] = useState<BancaId>('cebraspe');
 
   const allQuestions = useMemo(() => [...QUESTIONS_P1, ...QUESTIONS_P2], []);
@@ -192,18 +197,11 @@ export const App: React.FC = () => {
     [profile.edital2026Checks]
   );
 
-  const openSyllabusTopic = (subjectId?: SubjectId, topicId?: string) => {
-    if (subjectId) {
-      setSyllabusSubject(subjectId);
-      if (topicId) {
-        setSyllabusTopicId(topicId);
-      } else {
-        const first = SYLLABUS_TOPICS.find((t) => t.subjectId === subjectId);
-        if (first) setSyllabusTopicId(first.id);
-      }
-    } else {
-      setSyllabusSubject('all');
-      if (topicId) setSyllabusTopicId(topicId);
+  const openSyllabusTopic = (subjectId?: string, topicId?: string) => {
+    const resolved = resolve2026TopicTarget(subjectId, topicId);
+    setSyllabusSubject(resolved.subjectId);
+    if (resolved.topicId) {
+      setSyllabusTopicId(resolved.topicId);
     }
     selectTab('syllabus');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -220,8 +218,11 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openDiscursivas = (banca: BancaId = 'cebraspe') => {
+  const openDiscursivas = (banca: BancaId = 'fgv', taskId?: string) => {
     setDiscursiveBanca(banca);
+    if (taskId) {
+      setActiveFgvDiscursiveId(taskId);
+    }
     selectTab('discursivas');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -546,11 +547,11 @@ export const App: React.FC = () => {
               selectedSubjectId={syllabusSubject}
               selectedTopicId={syllabusTopicId}
               topicStatuses={profile.topicStatuses}
-              allQuestions={allQuestions}
               onSelectSubject={setSyllabusSubject}
               onSelectTopic={setSyllabusTopicId}
               onSetTopicStatus={setTopicStatus}
               onOpenQuestion={openQuestionLab}
+              onOpenDiscursiva={(taskId) => openDiscursivas('fgv', taskId)}
             />
           )}
 
@@ -561,6 +562,7 @@ export const App: React.FC = () => {
               drafts={profile.discursiveDrafts}
               onSaveDraft={setDiscursiveDraft}
               fgvDrafts={profile.fgvDiscursiveDrafts ?? {}}
+              initialFgvTaskId={activeFgvDiscursiveId}
               onSaveFgvDraft={setFgvDiscursiveDraft}
               onOpenPrint={(doc, task) => openPrintModal(doc, task)}
             />

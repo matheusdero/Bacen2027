@@ -23,6 +23,7 @@ interface DiscursiveWorkshopViewProps {
   drafts: Record<'P3' | 'P4', string>;
   onSaveDraft: (part: 'P3' | 'P4', text: string) => void;
   fgvDrafts: Record<string, string>;
+  initialFgvTaskId?: string | null;
   onSaveFgvDraft: (taskId: string, text: string) => void;
   onOpenPrint: (doc: PrintableDocType, task?: FgvDiscursiveTask | null) => void;
 }
@@ -33,6 +34,7 @@ export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
   drafts,
   onSaveDraft,
   fgvDrafts,
+  initialFgvTaskId,
   onSaveFgvDraft,
   onOpenPrint,
 }) => {
@@ -100,6 +102,7 @@ export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
       {activeBanca === 'fgv' ? (
         <FgvDiscursivePanel
           drafts={fgvDrafts}
+          initialTaskId={initialFgvTaskId}
           onSaveDraft={onSaveFgvDraft}
           onOpenPrint={onOpenPrint}
         />

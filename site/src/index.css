@@ -1101,7 +1101,8 @@ textarea {
   align-items: center;
   gap: 0.4rem;
   background: var(--surface-tint);
-  color: #1e40af;
+  color: var(--primary);
+  border: 1px solid rgba(59, 130, 246, 0.25);
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   font-size: 0.82rem;
@@ -6299,9 +6300,49 @@ textarea {
 }
 
 /* Badges FGV em Todo o Conteúdo & Evolução do Edital */
+.subj-chip-pts {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-subtle);
+  background: var(--surface-subtle);
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+}
+
+.subj-chip.active .subj-chip-pts {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.16);
+}
+
 .tli-fgv-badge {
   color: var(--amber);
   font-weight: 700;
+}
+
+.tli-new-badge {
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.syllabus-disc-card {
+  border-color: rgba(5, 150, 105, 0.38);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--emerald-bg) 100%);
+}
+
+.syllabus-empty-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.syllabus-practice-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .fgv-lesson-box {

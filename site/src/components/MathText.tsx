@@ -43,6 +43,57 @@ function tokenizeMath(input: string): Segment[] {
   return segments;
 }
 
+function renderInlineFormatting(text: string): React.ReactNode {
+  const mdPattern =
+    /\*\*([^*\n]+?)\*\*|(?<![A-Za-z0-9\\*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![A-Za-z0-9*])/g;
+  const nodes: React.ReactNode[] = [];
+  let last = 0;
+  let idx = 0;
+
+  for (const m of text.matchAll(mdPattern)) {
+    const pos = m.index ?? 0;
+    if (pos > last) {
+      nodes.push(text.slice(last, pos));
+    }
+    if (m[1] !== undefined) {
+      nodes.push(<strong key={`b-${idx}`}>{m[1]}</strong>);
+    } else if (m[2] !== undefined) {
+      nodes.push(<em key={`i-${idx}`}>{m[2]}</em>);
+    }
+    idx++;
+    last = pos + m[0].length;
+  }
+
+  if (last < text.length) {
+    nodes.push(text.slice(last));
+  }
+
+  return nodes.length === 0 ? text : nodes;
+}
+
+/**
+ * Trunca texto contendo fórmulas $...$ sem cortar ao meio uma expressão KaTeX.
+ */
+export function safeTruncateMath(text: string, maxLen = 124): string {
+  if (text.length <= maxLen) return text;
+  const mathPat = /\$\$[\s\S]+?\$\$|(?<![A-Za-z0-9\\])\$(?!\s)([^\n$]+?)(?<!\s)\$/g;
+  let safeCut = maxLen;
+  for (const m of text.matchAll(mathPat)) {
+    const start = m.index ?? 0;
+    const end = start + m[0].length;
+    if (start < maxLen && end > maxLen) {
+      // Se a fórmula fecha logo após maxLen, estende para preservá-la íntegra
+      if (end <= maxLen + 45) {
+        return text.length > end + 3 ? `${text.slice(0, end)}...` : text;
+      }
+      safeCut = Math.max(24, start);
+      break;
+    }
+  }
+  const trimmed = text.slice(0, safeCut).replace(/\s+\S*$/, '').trimEnd();
+  return `${trimmed}...`;
+}
+
 export const MathText: React.FC<MathTextProps> = ({ text, className }) => {
   const segments = useMemo(() => tokenizeMath(text), [text]);
 
@@ -50,7 +101,7 @@ export const MathText: React.FC<MathTextProps> = ({ text, className }) => {
     <span className={className}>
       {segments.map((seg, idx) => {
         if (seg.kind === 'text') {
-          return <React.Fragment key={idx}>{seg.value}</React.Fragment>;
+          return <React.Fragment key={idx}>{renderInlineFormatting(seg.value)}</React.Fragment>;
         }
         const isBlock = seg.kind === 'block';
         let html = '';

@@ -1,13 +1,28 @@
 [
   {
-    "id": "v1.5.8",
+    "id": "v1.5.9",
     "ref": "main",
+    "tag": "v1.5.9",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
+    "title": "Aba Todo o Conteúdo 100% Atualizada para o Edital 2026/27 & Banca FGV",
+    "summary": "Reconstrução integral da aba Todo o Conteúdo para o programa oficial do Edital nº 1/2026 (Auditor — Perfil 2: Política Econômica) com foco 100% FGV: 41 aulas-guia cobrindo Módulo I (Português, Inglês 8 pts, RLM c/ Geometria/Cartesiano, Legislação c/ Lei Anticorrupção), Módulo II (Macro c/ Solow/Ramsey/Dominância Fiscal/Pass-Through, Micro c/ Bem-Estar/Arrow, Finanças c/ Spread/Contágio/Drex e Econometria 20 pts) e Discursivas FGV 30 linhas, removendo referências ao Cebraspe e tópicos excluídos como COSIF.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "41 aulas-guia inéditas ou atualizadas no Edital nº 1/2026 (Perfil 2 · Módulo I 30 pts + Módulo II 60 pts + Discursiva 40 pts), com filtros por módulo, disciplina, peso, novidades 26/27 e fórmulas KaTeX validadas.",
+      "Removidas da aba Todo o Conteúdo as referências ao edital 2024/Cebraspe e matérias fora do Perfil 2 (como COSIF); adicionados links diretos das aulas para as questões objetivas FGV (A–E) e para os 18 casos discursivos FGV (Q1–Q18)."
+    ]
+  },
+  {
+    "id": "v1.5.8",
+    "ref": "8143c92",
     "tag": "v1.5.8",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
     "title": "Central de Impressão A4 — Conteúdo (Básico/Específico) + Folha Discursiva FGV em Branco",
     "summary": "Adicionada a Central de Impressão A4 para gerar papel limpo ou PDF: (1) Conteúdo Programático do Auditor Perfil 2 separado em Conhecimentos Básicos (Módulo I · 30 pts) e Conhecimentos Específicos (Módulo II · 60 pts + Discursiva) e (2) Folha de Textos Definitivos FGV em branco numerada de 01 a 30 linhas (versão 1 folha, caderno completo Q1+Q2 ou rascunho + definitiva).",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Papel 1 (Conteúdo Programático Perfil 2): separa claramente Módulo I (Português, Inglês, RLM, Legislação e Ética) e Módulo II (Macroeconomia, Microeconomia, Finanças, Estatística e Econometria), com quebra de página opcional entre Básico e Específico, modo limpo vs. dicas FGV e caixinhas em branco ou sincronizadas.",

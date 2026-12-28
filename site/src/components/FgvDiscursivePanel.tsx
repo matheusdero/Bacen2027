@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
@@ -21,6 +21,7 @@ import { PrintableDocType } from './PrintSheetsModal';
 
 interface FgvDiscursivePanelProps {
   drafts: Record<string, string>;
+  initialTaskId?: string | null;
   onSaveDraft: (taskId: string, text: string) => void;
   onOpenPrint: (doc: PrintableDocType, task?: FgvDiscursiveTask | null) => void;
 }
@@ -44,14 +45,23 @@ const SUBJECT_FILTERS: { id: SubjectFilter; label: string }[] = [
 
 export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
   drafts,
+  initialTaskId,
   onSaveDraft,
   onOpenPrint,
 }) => {
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('all');
   const [selectedId, setSelectedId] = useState<FgvDiscursiveTask['id']>(
-    FGV_DISCURSIVE_TASKS[0].id
+    initialTaskId ?? FGV_DISCURSIVE_TASKS[0].id
   );
   const [showExpectedAnswer, setShowExpectedAnswer] = useState(false);
+
+  useEffect(() => {
+    if (initialTaskId && FGV_DISCURSIVE_TASKS.some((t) => t.id === initialTaskId)) {
+      setSubjectFilter('all');
+      setSelectedId(initialTaskId);
+      setShowExpectedAnswer(false);
+    }
+  }, [initialTaskId]);
   const [scoresByTask, setScoresByTask] = useState<Record<string, Record<string, number>>>({});
   const [grammarErrorsByTask, setGrammarErrorsByTask] = useState<Record<string, number>>({});
 

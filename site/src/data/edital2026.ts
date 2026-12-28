@@ -1,5 +1,3 @@
-import { SubjectId } from '../types';
-
 export interface Edital2026VacancyRow {
   perfilCode: 'perfil_1' | 'perfil_2' | 'perfil_3' | 'perfil_4';
   perfilName: string;
@@ -46,7 +44,7 @@ export interface Edital2026SyllabusEntry {
   status2024: 'base_2024' | 'ampliado' | 'novo_2026';
   note: string;
   linkedTopicId?: string;
-  linkedSubjectId?: SubjectId;
+  linkedSubjectId?: string;
 }
 
 export const EDITAL_2026_META = {
@@ -466,6 +464,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '1. Compreensão e interpretação de textos em língua inglesa. 1.1. Vocabulário e estruturas gramaticais relevantes à construção dos sentidos do texto. 1.2. Identificação de ideias principais e secundárias. 1.3. Identificação de informações explícitas e implícitas e realização de inferências. 1.4. Relações entre informações e ideias apresentadas em um mesmo texto ou em textos distintos.',
     status2024: 'novo_2026',
     note: 'NOVIDADE ABSOLUTA (não existia em 2024!). Vale 8 questões (= 26,7% do Módulo I). Na FGV, espere textos econômicos/financeiros internacionais (IMF, BIS, Fed, ECB, The Economist) com perguntas de vocabulário contextual, conectivos (however, whereas, notwithstanding) e comparação entre dois textos.',
+    linkedTopicId: 'en-1',
+    linkedSubjectId: 'ingles',
   },
   {
     id: 'e26-rlm-1',
@@ -478,8 +478,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       'Lógica: proposições, conectivos, equivalências lógicas, quantificadores e predicados. Conjuntos e suas operações, diagramas.',
     status2024: 'ampliado',
     note: 'Zerada pelo Cebraspe em 2024, agora volta como ponto clássico da FGV: De Morgan, equivalência da condicional, negação de "Todo/Algum/Nenhum" e diagramas lógicos.',
-    linkedTopicId: 'le-1',
-    linkedSubjectId: 'logica_estatistica',
+    linkedTopicId: 'rlm-1',
+    linkedSubjectId: 'rlm',
   },
   {
     id: 'e26-rlm-2',
@@ -492,8 +492,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       'Números inteiros, racionais e reais e suas operações, porcentagem e juros. Proporcionalidade direta e inversa. Medidas de comprimento, área, volume, massa e tempo. Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; dedução de novas informações das relações fornecidas e avaliação das condições usadas para estabelecer a estrutura daquelas relações. Compreensão e análise da lógica de uma situação (raciocínio verbal, matemático, sequencial, orientação espacial e temporal, formação de conceitos, discriminação de elementos). Compreensão de dados apresentados em gráficos e tabelas. Raciocínio lógico envolvendo problemas aritméticos, geométricos e matriciais. Problemas de contagem e noções de probabilidade.',
     status2024: 'ampliado',
     note: 'Atenção FGV: entraram relações arbitrárias ("verdades e mentiras", associações lógicas em tabela), raciocínio sequencial, problemas matriciais e análise combinatória.',
-    linkedTopicId: 'le-3',
-    linkedSubjectId: 'logica_estatistica',
+    linkedTopicId: 'rlm-2',
+    linkedSubjectId: 'rlm',
   },
   {
     id: 'e26-rlm-3',
@@ -506,8 +506,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       'Geometria básica: ângulos, triângulos, polígonos, distâncias, proporcionalidade, perímetro e área. Noções de estatística: média, moda, mediana e desvio padrão. Plano cartesiano: sistema de coordenadas, distância. Problemas de lógica e raciocínio.',
     status2024: 'novo_2026',
     note: 'NOVO no Auditor vs. 2024: Geometria Básica (Pitágoras, áreas, semelhança de triângulos) e Plano Cartesiano (equação de reta e distância entre pontos)! Note que Estatística inferencial pesada foi concentrada no Módulo II.',
-    linkedTopicId: 'le-2',
-    linkedSubjectId: 'logica_estatistica',
+    linkedTopicId: 'rlm-3',
+    linkedSubjectId: 'rlm',
   },
   {
     id: 'e26-leg-1',
@@ -520,8 +520,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '1. Princípios Éticos da Administração Pública: 1.1 Princípios constitucionais da Administração Pública. 1.2 Moralidade administrativa e interesse público. 1.3 Probidade e integridade. 1.4 Conflito de interesses. 2. Responsabilidade e Regime Funcional do Servidor Público: 2.1 Deveres e vedações. 2.2 Responsabilização administrativa, civil e penal. 2.3 Processo administrativo disciplinar e sanções. 5.3. Lei nº 8.112/1990 e suas alterações.',
     status2024: 'base_2024',
     note: 'Mantém núcleo essencial de 2024 (8.112/90, deveres/proibições/PAD, ética pública e conflito de interesses), removendo organização administrativa/atos/LAI/LGPD explícitos do Módulo I do Perfil 2.',
-    linkedTopicId: 'da-3',
-    linkedSubjectId: 'direito_adm',
+    linkedTopicId: 'leg-1',
+    linkedSubjectId: 'legislacao_etica',
   },
   {
     id: 'e26-leg-2',
@@ -534,8 +534,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '3. Improbidade Administrativa: 3.1 Atos de improbidade administrativa. 3.2 Responsabilização por atos de improbidade. 3.3 Aplicação da legislação em situações concretas. 5.1 Lei nº 8.429/1992 e suas alterações (Lei de Improbidade Administrativa).',
     status2024: 'base_2024',
     note: 'Foco FGV em casos concretos exigindo dolo específico (sem modalidade culposa) e novas regras de prescrição/acordo de não persecução cível.',
-    linkedTopicId: 'da-2',
-    linkedSubjectId: 'direito_adm',
+    linkedTopicId: 'leg-2',
+    linkedSubjectId: 'legislacao_etica',
   },
   {
     id: 'e26-leg-3',
@@ -548,6 +548,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '4. Responsabilização de Pessoas Jurídicas por Atos Contra a Administração Pública: 4.1 Responsabilidade objetiva. 4.2 Atos lesivos contra a Administração Pública. 4.3 Acordo de leniência e programas de integridade. 5.2 Lei nº 12.846/2013 e suas alterações (Lei Anticorrupção).',
     status2024: 'novo_2026',
     note: 'NOVO no Edital nº 1/2026! Memorize: responsabilidade objetiva civil e administrativa de PJ (subjetiva apenas para dirigentes/administradores), multa (0,1% a 20% do faturamento bruto), requisitos do acordo de leniência e parâmetros de programa de integridade (compliance).',
+    linkedTopicId: 'leg-3',
+    linkedSubjectId: 'legislacao_etica',
   },
 
   // ==================== MÓDULO II - CONHECIMENTOS ESPECÍFICOS (PERFIL 2) ====================
@@ -562,8 +564,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '1 Contabilidade nacional e indicadores macroeconômicos. Agregados e identidades básicas das contas nacionais. Índices de preços e indicadores de atividade econômica e do mercado de trabalho. Produto potencial e hiato do produto.',
     status2024: 'ampliado',
     note: 'Agora unificado dentro de Macroeconomia (20 pts): domine identidades (S−I)+(T−G)=NX, deflator vs. IPC (Paasche/Laspeyres), PIB real vs. potencial e estimação do hiato do produto.',
-    linkedTopicId: 'fe-1',
-    linkedSubjectId: 'fundamentos_econ',
+    linkedTopicId: 'mac-contab',
+    linkedSubjectId: 'macroeconomia',
   },
   {
     id: 'e26-mac-2',
@@ -729,6 +731,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '8. Intermediação financeira e mercado de crédito: funções econômicas da intermediação financeira e alocação de recursos; oferta e demanda de crédito; condições de financiamento e custo do crédito; spread bancário, conceito, componentes e determinantes econômicos; assimetria de informações, seleção adversa e risco moral; racionamento de crédito, garantias e restrições financeiras; concorrência e concentração bancária; canal de crédito da política monetária; canal de empréstimos bancários e canal do balanço patrimonial; acelerador financeiro e efeitos das condições de crédito sobre consumo, investimento e atividade econômica.',
     status2024: 'novo_2026',
     note: 'NOVO item estratégico de BCB! Estude Stiglitz-Weiss (racionamento de crédito), Bernanke-Gertler (acelerador financeiro / canal amplo de crédito / patrimônio líquido dos tomadores) e decomposição do spread bancário (inadimplência, custos administrativos, compulsórios/FGC, tributos e margem líquida).',
+    linkedTopicId: 'fin-8',
+    linkedSubjectId: 'financas',
   },
   {
     id: 'e26-fin-4',
@@ -741,6 +745,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '9. Mercados financeiros internacionais: mercado de câmbio e formação da taxa de câmbio; fluxos internacionais de capitais; investimentos de portfólio e investimento direto; paridade coberta e descoberta da taxa de juros; diferenciais de juros e prêmios de risco; alocação internacional de recursos; integração dos mercados financeiros; condições financeiras globais; volatilidade dos fluxos de capitais, crises financeiras internacionais e contágio.',
     status2024: 'novo_2026',
     note: 'NOVO item! Ciclo financeiro global (Hélène Rey — dilema vs. trilema), sudden stops de capital, carry trade, desvios da paridade coberta (CIP deviations) e canais de contágio financeiro internacional.',
+    linkedTopicId: 'fin-9',
+    linkedSubjectId: 'financas',
   },
   {
     id: 'e26-fin-5',
@@ -753,6 +759,8 @@ export const PERFIL_2_SYLLABUS: Edital2026SyllabusEntry[] = [
       '10. Inovação e transformação digital nos mercados financeiros: fintechs, instituições de pagamento e plataformas digitais de intermediação financeira; Open Finance; inovação nos serviços financeiros; ativos digitais, criptoativos, stablecoins e tokenização de ativos; moedas digitais de bancos centrais (CBDCs), incluindo o Drex; efeitos da inovação financeira sobre a concorrência, a inclusão financeira, a intermediação e a transmissão da política monetária.',
     status2024: 'novo_2026',
     note: 'NOVO tema de altíssima probabilidade em objetiva E DISCURSIVA! Domine impacto econômico de Pix, Open Finance (redução de lock-in e seleção adversa), risco de corrida bancária em CBDCs/stablecoins e efeitos sobre a transmissão da Selic.',
+    linkedTopicId: 'fin-10',
+    linkedSubjectId: 'financas',
   },
   {
     id: 'e26-ee-1',

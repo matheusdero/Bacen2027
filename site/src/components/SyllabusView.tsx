@@ -1,39 +1,39 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  AlertOctagon,
   BookOpen,
   CheckSquare,
   Clock,
+  Compass,
+  FileEdit,
   GraduationCap,
   Layers,
   Search,
-  ShieldCheck,
+  ShieldAlert,
   Sparkles,
 } from 'lucide-react';
-import { SUBJECTS } from '../data/benchmarks2024';
-import { FGV_TOPIC_GUIDES } from '../data/fgvIntelligence';
+import { FGV_DISCURSIVE_TASKS } from '../data/discursivasFgv';
 import { FGV_QUESTIONS } from '../data/questionsFgv';
-import { SYLLABUS_TOPICS } from '../data/syllabus';
 import {
-  BancaId,
-  PrereqLevel,
-  QuestionItem,
-  SubjectId,
-  SyllabusTopic,
-  TopicStatus,
-} from '../types';
-import { FormulaBlock, MathText } from './MathText';
+  SYLLABUS_2026_SUBJECTS,
+  SYLLABUS_2026_TOPICS,
+  Syllabus2026SubjectId,
+  Syllabus2026Topic,
+} from '../data/syllabus2026';
+import { BancaId, PrereqLevel, TopicStatus } from '../types';
+import { FormulaBlock, MathText, safeTruncateMath } from './MathText';
 
 interface SyllabusViewProps {
-  selectedSubjectId: SubjectId | 'all';
+  selectedSubjectId: Syllabus2026SubjectId | 'all';
   selectedTopicId: string | null;
   topicStatuses: Record<string, TopicStatus>;
-  allQuestions: QuestionItem[];
-  onSelectSubject: (subjectId: SubjectId | 'all') => void;
+  onSelectSubject: (subjectId: Syllabus2026SubjectId | 'all') => void;
   onSelectTopic: (topicId: string) => void;
   onSetTopicStatus: (topicId: string, status: TopicStatus) => void;
   onOpenQuestion: (questionId: number, banca?: BancaId) => void;
+  onOpenDiscursiva: (taskId?: string) => void;
 }
+
+type ModuleFilter = 'all' | 'I' | 'II' | 'Discursiva';
 
 const STATUS_OPTIONS: { value: TopicStatus; label: string }[] = [
   { value: 'nao_iniciado', label: 'Não iniciado' },
@@ -42,48 +42,58 @@ const STATUS_OPTIONS: { value: TopicStatus; label: string }[] = [
   { value: 'dominado', label: 'Dominado' },
 ];
 
+/**
+ * Edital Verticalizado e Aulas-Guia 100% alinhados ao Edital nº 1/2026 (Banca FGV)
+ * para o cargo de Auditor do Banco Central — Perfil 2 (Política Econômica).
+ */
 export const SyllabusView: React.FC<SyllabusViewProps> = ({
   selectedSubjectId,
   selectedTopicId,
   topicStatuses,
-  allQuestions,
   onSelectSubject,
   onSelectTopic,
   onSetTopicStatus,
   onOpenQuestion,
+  onOpenDiscursiva,
 }) => {
+  const [moduleFilter, setModuleFilter] = useState<ModuleFilter>('all');
   const [levelFilter, setLevelFilter] = useState<PrereqLevel | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<TopicStatus | 'all'>('all');
-  const [onlyFgvShift, setOnlyFgvShift] = useState(false);
+  const [onlyNewOrExpanded, setOnlyNewOrExpanded] = useState(false);
   const [search, setSearch] = useState('');
+
+  const visibleSubjects = useMemo(() => {
+    if (moduleFilter === 'all') return SYLLABUS_2026_SUBJECTS;
+    const targetModKey =
+      moduleFilter === 'I'
+        ? 'modulo1'
+        : moduleFilter === 'II'
+          ? 'modulo2'
+          : 'discursiva';
+    return SYLLABUS_2026_SUBJECTS.filter((s) => s.moduloKey === targetModKey);
+  }, [moduleFilter]);
 
   const filteredTopics = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return SYLLABUS_TOPICS.filter((topic) => {
-      if (selectedSubjectId !== 'all' && topic.subjectId !== selectedSubjectId) {
-        return false;
-      }
-      if (levelFilter !== 'all' && topic.level !== levelFilter) {
-        return false;
-      }
-      if (onlyFgvShift && !FGV_TOPIC_GUIDES[topic.id]?.highShiftInFgv) {
-        return false;
-      }
+    return SYLLABUS_2026_TOPICS.filter((topic) => {
+      if (moduleFilter !== 'all' && topic.modulo !== moduleFilter) return false;
+      if (selectedSubjectId !== 'all' && topic.subjectId !== selectedSubjectId) return false;
+      if (levelFilter !== 'all' && topic.level !== levelFilter) return false;
+      if (onlyNewOrExpanded && topic.status2024 === 'base_2024') return false;
+
       const st = topicStatuses[topic.id] ?? 'nao_iniciado';
-      if (statusFilter !== 'all' && st !== statusFilter) {
-        return false;
-      }
+      if (statusFilter !== 'all' && st !== statusFilter) return false;
+
       if (q) {
-        const fgvGuide = FGV_TOPIC_GUIDES[topic.id];
         const haystack = [
           topic.code,
           topic.title,
           topic.editalDescription,
           topic.summary,
+          topic.fgvProfile,
           ...topic.coreConcepts,
           ...topic.prerequisites,
-          fgvGuide?.styleSummary ?? '',
-          ...(fgvGuide?.fgvTraps ?? []),
+          ...topic.fgvTraps,
         ]
           .join(' ')
           .toLowerCase();
@@ -91,13 +101,23 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
       }
       return true;
     });
-  }, [selectedSubjectId, levelFilter, statusFilter, onlyFgvShift, search, topicStatuses]);
+  }, [
+    moduleFilter,
+    selectedSubjectId,
+    levelFilter,
+    statusFilter,
+    onlyNewOrExpanded,
+    search,
+    topicStatuses,
+  ]);
 
-  const activeTopic: SyllabusTopic | undefined = useMemo(() => {
+  const activeTopic: Syllabus2026Topic | undefined = useMemo(() => {
     if (selectedTopicId) {
-      const match = filteredTopics.find((t) => t.id === selectedTopicId) ??
-        SYLLABUS_TOPICS.find((t) => t.id === selectedTopicId);
-      if (match) return match;
+      const inFilter = filteredTopics.find((t) => t.id === selectedTopicId);
+      if (inFilter) return inFilter;
+      if (filteredTopics.length === 0) {
+        return SYLLABUS_2026_TOPICS.find((t) => t.id === selectedTopicId);
+      }
     }
     return filteredTopics[0];
   }, [selectedTopicId, filteredTopics]);
@@ -105,62 +125,129 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
   useEffect(() => {
     if (!selectedTopicId && filteredTopics[0]) {
       onSelectTopic(filteredTopics[0].id);
+    } else if (
+      selectedTopicId &&
+      filteredTopics.length > 0 &&
+      !filteredTopics.some((t) => t.id === selectedTopicId)
+    ) {
+      onSelectTopic(filteredTopics[0].id);
     }
   }, [selectedTopicId, filteredTopics, onSelectTopic]);
 
   const activeSubject = useMemo(
-    () => SUBJECTS.find((s) => s.id === activeTopic?.subjectId),
+    () => SYLLABUS_2026_SUBJECTS.find((s) => s.id === activeTopic?.subjectId),
     [activeTopic]
   );
 
-  const relatedQuestions = useMemo(() => {
-    if (!activeTopic) return [];
-    const idSet = new Set(activeTopic.relatedQuestionIds);
-    return allQuestions.filter((q) => idSet.has(q.id));
-  }, [activeTopic, allQuestions]);
-
   const relatedFgvQuestions = useMemo(() => {
     if (!activeTopic) return [];
-    return FGV_QUESTIONS.filter((q) => q.topicId === activeTopic.id);
+    const ids = new Set(activeTopic.relatedFgvQuestionIds);
+    return FGV_QUESTIONS.filter((q) => ids.has(q.id));
   }, [activeTopic]);
 
-  const activeFgvGuide = activeTopic ? FGV_TOPIC_GUIDES[activeTopic.id] : undefined;
+  const relatedDiscursives = useMemo(() => {
+    if (!activeTopic) return [];
+    const ids = new Set(activeTopic.relatedFgvDiscursiveIds);
+    return FGV_DISCURSIVE_TASKS.filter((d) => ids.has(d.id));
+  }, [activeTopic]);
 
   const totalHoursRemaining = useMemo(() => {
-    return SYLLABUS_TOPICS.reduce((acc, t) => {
+    return SYLLABUS_2026_TOPICS.reduce((acc, t) => {
       const st = topicStatuses[t.id] ?? 'nao_iniciado';
       if (st === 'dominado') return acc;
       return acc + (st === 'revisar' ? t.estimatedHours * 0.35 : t.estimatedHours);
     }, 0);
   }, [topicStatuses]);
 
+  const dominatedTotal = useMemo(
+    () =>
+      SYLLABUS_2026_TOPICS.filter((t) => topicStatuses[t.id] === 'dominado').length,
+    [topicStatuses]
+  );
+
+  const handleSelectModule = (mod: ModuleFilter) => {
+    setModuleFilter(mod);
+    if (selectedSubjectId !== 'all') {
+      const subj = SYLLABUS_2026_SUBJECTS.find((s) => s.id === selectedSubjectId);
+      const matchesMod =
+        mod === 'all' ||
+        (mod === 'I' && subj?.moduloKey === 'modulo1') ||
+        (mod === 'II' && subj?.moduloKey === 'modulo2') ||
+        (mod === 'Discursiva' && subj?.moduloKey === 'discursiva');
+      if (!matchesMod) onSelectSubject('all');
+    }
+  };
+
   return (
     <div className="view-stack">
-      {/* Cabeçalho e Filtros do Edital */}
+      {/* Cabeçalho e Filtros 100% Edital 2026/27 + FGV */}
       <section className="card">
         <div className="card-header">
           <div>
-            <span className="eyebrow">Edital Verticalizado &amp; Aulas-Guia</span>
-            <h2>Todo o Conteúdo Programático — Analista em Economia e Finanças</h2>
+            <span className="eyebrow">
+              Edital nº 1/2026 (DOU 28/12/2026) · Banca FGV · Foco Real 2027
+            </span>
+            <h2>
+              Todo o Conteúdo Programático — Auditor Perfil 2 (Política Econômica)
+            </h2>
+            <span className="subtitle-right">
+              Aulas-síntese, fórmulas KaTeX, estilo FGV e questões objetivas/discursivas reais de
+              2026/27 (Módulo I · 30 pts, Módulo II · 60 pts e Discursivas · 40 pts).
+            </span>
           </div>
           <div className="pill-summary">
             <Clock size={15} />
-            <span>Carga estimada pendente: ~{Math.round(totalHoursRemaining)}h</span>
+            <span>
+              {dominatedTotal}/{SYLLABUS_2026_TOPICS.length} aulas · ~
+              {Math.round(totalHoursRemaining)}h pendentes
+            </span>
           </div>
         </div>
 
-        {/* Pílulas de Disciplinas */}
+        {/* Seleção por Módulo da Prova Real */}
+        <div className="e26-mod-pills">
+          <button
+            type="button"
+            className={`status-btn ${moduleFilter === 'all' ? 'active' : ''}`}
+            onClick={() => handleSelectModule('all')}
+          >
+            Todo o Perfil 2 ({SYLLABUS_2026_TOPICS.length} aulas)
+          </button>
+          <button
+            type="button"
+            className={`status-btn ${moduleFilter === 'I' ? 'active' : ''}`}
+            onClick={() => handleSelectModule('I')}
+          >
+            Módulo I — Básicos (30 pts · mín. 15)
+          </button>
+          <button
+            type="button"
+            className={`status-btn ${moduleFilter === 'II' ? 'active' : ''}`}
+            onClick={() => handleSelectModule('II')}
+          >
+            Módulo II — Específicos (60 pts · mín. 30)
+          </button>
+          <button
+            type="button"
+            className={`status-btn ${moduleFilter === 'Discursiva' ? 'active' : ''}`}
+            onClick={() => handleSelectModule('Discursiva')}
+          >
+            Discursiva FGV (40 pts · 30L)
+          </button>
+        </div>
+
+        {/* Pílulas de Disciplinas do Edital nº 1/2026 */}
         <div className="subject-chips">
           <button
             type="button"
             className={`subj-chip ${selectedSubjectId === 'all' ? 'active' : ''}`}
             onClick={() => onSelectSubject('all')}
           >
-            Todas ({SYLLABUS_TOPICS.length})
+            Todas ({moduleFilter === 'all' ? SYLLABUS_2026_TOPICS.length : filteredTopics.length})
           </button>
-          {SUBJECTS.map((subj) => {
-            const count = SYLLABUS_TOPICS.filter((t) => t.subjectId === subj.id).length;
-            const done = SYLLABUS_TOPICS.filter(
+          {visibleSubjects.map((subj) => {
+            const count = SYLLABUS_2026_TOPICS.filter((t) => t.subjectId === subj.id).length;
+            const done = SYLLABUS_2026_TOPICS.filter(
               (t) => t.subjectId === subj.id && topicStatuses[t.id] === 'dominado'
             ).length;
             return (
@@ -170,12 +257,15 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                 className={`subj-chip ${selectedSubjectId === subj.id ? 'active' : ''}`}
                 onClick={() => {
                   onSelectSubject(subj.id);
-                  const first = SYLLABUS_TOPICS.find((t) => t.subjectId === subj.id);
+                  const first = SYLLABUS_2026_TOPICS.find((t) => t.subjectId === subj.id);
                   if (first) onSelectTopic(first.id);
                 }}
               >
                 <span className="subj-dot" style={{ backgroundColor: subj.accentColor }} />
-                {subj.shortName} ({done}/{count})
+                <span>
+                  {subj.shortName} ({done}/{count})
+                </span>
+                <small className="subj-chip-pts">{subj.pointsLabel}</small>
               </button>
             );
           })}
@@ -188,7 +278,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar no edital (ex.: Solow, Duration, LGPD, COSIF, Markov...)"
+              placeholder="Buscar no Perfil 2 FGV (Ramsey, Drex, Taylor, Hausman...)"
             />
           </div>
 
@@ -219,30 +309,32 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
           <label className="toggle-pill">
             <input
               type="checkbox"
-              checked={onlyFgvShift}
-              onChange={(e) => setOnlyFgvShift(e.target.checked)}
+              checked={onlyNewOrExpanded}
+              onChange={(e) => setOnlyNewOrExpanded(e.target.checked)}
             />
-            <span>Alta mudança na FGV</span>
+            <span>Novidades 26/27 &amp; Peso Alto</span>
           </label>
         </div>
       </section>
 
-      {/* Master-Detail: Lista de Tópicos + Conteúdo Didático Completo */}
+      {/* Master-Detail: Lista de Tópicos + Aula Completa FGV */}
       <div className="syllabus-layout">
         <aside className="card topic-sidebar">
           <div className="sidebar-count">
-            {filteredTopics.length} tópico(s) listado(s)
+            {filteredTopics.length} tópico(s) do Perfil 2 listado(s)
           </div>
           <div className="topic-list">
             {filteredTopics.length === 0 ? (
               <div className="empty-state">
-                Nenhum tópico encontrado com esses filtros.
+                Nenhum tópico do Perfil 2 encontrado com esses filtros.
               </div>
             ) : (
               filteredTopics.map((topic) => {
-                const subj = SUBJECTS.find((s) => s.id === topic.subjectId);
+                const subj = SYLLABUS_2026_SUBJECTS.find((s) => s.id === topic.subjectId);
                 const status = topicStatuses[topic.id] ?? 'nao_iniciado';
                 const isActive = activeTopic?.id === topic.id;
+                const totalLinked =
+                  topic.relatedFgvQuestionIds.length + topic.relatedFgvDiscursiveIds.length;
                 return (
                   <button
                     key={topic.id}
@@ -267,11 +359,12 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                     <div className="tli-meta">
                       <span>{topic.level}</span>
                       <span>· ~{topic.estimatedHours}h</span>
-                      {topic.relatedQuestionIds.length > 0 && (
-                        <span>· {topic.relatedQuestionIds.length} q. 2024</span>
+                      {totalLinked > 0 && <span>· {totalLinked} q. FGV</span>}
+                      {topic.status2024 === 'novo_2026' && (
+                        <span className="tli-new-badge">· Novo 26/27</span>
                       )}
-                      {FGV_TOPIC_GUIDES[topic.id]?.highShiftInFgv && (
-                        <span className="tli-fgv-badge">· Foco FGV</span>
+                      {topic.status2024 === 'ampliado' && (
+                        <span className="tli-fgv-badge">· Foco Alto</span>
                       )}
                     </div>
                   </button>
@@ -296,7 +389,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                       } as React.CSSProperties
                     }
                   >
-                    {activeSubject?.name} ({activeSubject?.prova})
+                    {activeSubject?.name} ({activeSubject?.pointsLabel})
                   </span>
                   <span className={`level-badge level-${activeTopic.level}`}>
                     <GraduationCap size={13} /> Nível exigido: {activeTopic.level}
@@ -304,6 +397,12 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                   <span className="badge">
                     <Clock size={13} /> Estudo estimado: {activeTopic.estimatedHours}h
                   </span>
+                  {activeTopic.status2024 === 'novo_2026' && (
+                    <span className="e26-status-pill is-new">Novo no Edital 26/27</span>
+                  )}
+                  {activeTopic.status2024 === 'ampliado' && (
+                    <span className="e26-status-pill is-expanded">Ampliado / Peso Alto</span>
+                  )}
                 </div>
 
                 <div className="status-selector">
@@ -313,7 +412,9 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                       <button
                         key={opt.value}
                         type="button"
-                        className={`status-btn ${current === opt.value ? `active status-${opt.value}` : ''}`}
+                        className={`status-btn ${
+                          current === opt.value ? `active status-${opt.value}` : ''
+                        }`}
                         onClick={() => onSetTopicStatus(activeTopic.id, opt.value)}
                       >
                         {opt.label}
@@ -328,18 +429,18 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
               </h2>
 
               <div className="edital-box">
-                <strong>Texto oficial do Edital nº 1/2024:</strong>{' '}
+                <strong>Texto oficial do Edital nº 1/2026 (Anexo I — Perfil 2):</strong>{' '}
                 <span>{activeTopic.editalDescription}</span>
               </div>
 
-              {/* Pré-requisitos e Nível Prévio */}
+              {/* Pré-requisitos */}
               <div className="lesson-section prereq-box">
                 <h3>
-                  <Layers size={16} /> Conhecimento Prévio Necessário (Pré-requisitos)
+                  <Layers size={16} /> Base &amp; Pré-requisitos Recomendados
                 </h3>
                 <p className="prereq-note">
-                  Antes de avançar neste tópico, garanta domínio desta base — caso falte algum
-                  ponto, comece por ele para evitar travar nas questões do Cebraspe:
+                  Antes de avançar neste tópico, garanta domínio desta base para evitar travar nas
+                  questões A–E e nos estudos de caso discursivos da FGV:
                 </p>
                 <ul>
                   {activeTopic.prerequisites.map((pre, i) => (
@@ -350,17 +451,17 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                 </ul>
               </div>
 
-              {/* Visão Geral / Aula Síntese */}
+              {/* Síntese Estratégica FGV */}
               <div className="lesson-section">
                 <h3>
-                  <BookOpen size={16} /> Síntese do Treinador: Como Este Assunto Cai na Prova
+                  <BookOpen size={16} /> Síntese Estratégica: Como Este Assunto Cai na Prova (FGV)
                 </h3>
                 <p className="lesson-summary">
                   <MathText text={activeTopic.summary} />
                 </p>
               </div>
 
-              {/* Núcleo Teórico */}
+              {/* Conceitos Fundamentais */}
               <div className="lesson-section">
                 <h3>
                   <Sparkles size={16} /> Conceitos Fundamentais que Você Precisa Dominar
@@ -391,13 +492,19 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                 </div>
               )}
 
-              {/* Pegadinhas do Cebraspe */}
-              <div className="lesson-section trap-box">
-                <h3>
-                  <AlertOctagon size={16} /> Armadilhas Clássicas do Cebraspe Neste Tópico
-                </h3>
+              {/* Padrão & Armadilhas Exclusivas da Banca FGV */}
+              <div className="lesson-section fgv-lesson-box">
+                <div className="fgv-lesson-head">
+                  <h3>
+                    <ShieldAlert size={16} /> Padrão de Cobrança &amp; Armadilhas da Banca FGV
+                  </h3>
+                  <span className="fgv-shift-tag is-high">Padrão FGV · A–E / 30L</span>
+                </div>
+                <p className="fgv-lesson-summary">
+                  <MathText text={activeTopic.fgvProfile} />
+                </p>
                 <ul>
-                  {activeTopic.cebraspeTraps.map((trap, i) => (
+                  {activeTopic.fgvTraps.map((trap, i) => (
                     <li key={i}>
                       <MathText text={trap} />
                     </li>
@@ -405,39 +512,11 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                 </ul>
               </div>
 
-              {/* Adaptação Padrão FGV 2027 */}
-              {activeFgvGuide && (
-                <div className="lesson-section fgv-lesson-box">
-                  <div className="fgv-lesson-head">
-                    <h3>
-                      <ShieldCheck size={16} /> Padrão FGV 2027 — Como a FGV Cobra Este Tópico
-                    </h3>
-                    {activeFgvGuide.highShiftInFgv && (
-                      <span className="fgv-shift-tag is-high">Alta Mudança vs. 2024</span>
-                    )}
-                  </div>
-                  <p className="fgv-lesson-summary">
-                    <MathText text={activeFgvGuide.styleSummary} />
-                  </p>
-                  <ul>
-                    {activeFgvGuide.fgvTraps.map((trap, i) => (
-                      <li key={i}>
-                        <MathText text={trap} />
-                      </li>
-                    ))}
-                  </ul>
-                  {activeFgvGuide.extraWatchout && (
-                    <div className="fgv-watchout-note">
-                      <strong>Alerta FGV:</strong> <MathText text={activeFgvGuide.extraWatchout} />
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Checklist de Domínio */}
+              {/* Checklist de Prontidão */}
               <div className="lesson-section checklist-box">
                 <h3>
-                  <CheckSquare size={16} /> Checklist de Prontidão (Só marque &quot;Dominado&quot; quando cumprir)
+                  <CheckSquare size={16} /> Checklist de Prontidão FGV (Só marque &quot;Dominado&quot;
+                  quando cumprir)
                 </h3>
                 <ul>
                   {activeTopic.studyChecklist.map((item, i) => (
@@ -448,71 +527,69 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                 </ul>
               </div>
 
-              {/* Questões Inéditas Padrão FGV mapeadas */}
-              {relatedFgvQuestions.length > 0 && (
-                <div className="lesson-section">
-                  <h3>Treino Padrão FGV (Múltipla Escolha A–E) Ligado a Este Tópico</h3>
+              {/* Treino FGV Vinculado: Questões Objetivas A–E + Discursivas 30 Linhas */}
+              <div className="lesson-section">
+                <h3>
+                  <Compass size={16} /> Treino Prático Padrão FGV Ligado a Este Tópico
+                </h3>
+
+                {relatedFgvQuestions.length === 0 && relatedDiscursives.length === 0 ? (
+                  <div className="syllabus-empty-practice">
+                    <p className="muted-note">
+                      Este item do Perfil 2 é focado em domínio conceitual/normativo de leitura e
+                      resolução em bateria FGV. Use os cadernos abaixo para treinar no padrão da
+                      banca:
+                    </p>
+                    <div className="syllabus-practice-ctas">
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline"
+                        onClick={() => onOpenQuestion(1, 'fgv')}
+                      >
+                        <Compass size={14} /> Abrir Simulado FGV (A–E)
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline"
+                        onClick={() => onOpenDiscursiva()}
+                      >
+                        <FileEdit size={14} /> Abrir Discursivas FGV (30 linhas)
+                      </button>
+                    </div>
+                  </div>
+                ) : (
                   <div className="related-questions-grid">
                     {relatedFgvQuestions.map((fq) => (
                       <button
-                        key={fq.id}
+                        key={`obj-${fq.id}`}
                         type="button"
                         className="related-q-card related-q-fgv"
                         onClick={() => onOpenQuestion(fq.id, 'fgv')}
                       >
                         <div className="rq-top">
-                          <strong>FGV #{fq.id} ({fq.prova})</strong>
+                          <strong>Objetiva FGV #{fq.id}</strong>
                           <span className="fgv-shift-tag">Múltipla Escolha A–E</span>
                         </div>
                         <p className="rq-preview">
-                          <MathText
-                            text={
-                              fq.command.length > 120
-                                ? `${fq.command.slice(0, 118)}...`
-                                : fq.command
-                            }
-                          />
+                          <MathText text={safeTruncateMath(fq.command, 130)} />
                         </p>
                         <span className="rq-cta">Praticar questão estilo FGV →</span>
                       </button>
                     ))}
-                  </div>
-                </div>
-              )}
 
-              {/* Questões de 2024 mapeadas */}
-              <div className="lesson-section">
-                <h3>Questões Reais do Bacen 2024 Ligadas a Este Tópico</h3>
-                {relatedQuestions.length === 0 ? (
-                  <p className="muted-note">
-                    Este tópico do edital não recebeu item direto na prova objetiva de 2024 (alto
-                    potencial de aparecer em 2027!).
-                  </p>
-                ) : (
-                  <div className="related-questions-grid">
-                    {relatedQuestions.map((q) => (
+                    {relatedDiscursives.map((dq) => (
                       <button
-                        key={q.id}
+                        key={`disc-${dq.id}`}
                         type="button"
-                        className="related-q-card"
-                        onClick={() => onOpenQuestion(q.id, 'cebraspe')}
+                        className="related-q-card syllabus-disc-card"
+                        onClick={() => onOpenDiscursiva(dq.id)}
                       >
                         <div className="rq-top">
-                          <strong>Item {q.id} ({q.prova})</strong>
-                          <span className={`gabarito-pill gab-${q.officialAnswer}`}>
-                            Gab: {q.officialAnswer === 'X' ? 'Anulada' : q.officialAnswer}
-                          </span>
+                          <strong>Discursiva {dq.code}</strong>
+                          <span className="e26-status-pill is-new">20 pts · 30 linhas</span>
                         </div>
-                        <p className="rq-preview">
-                          <MathText
-                            text={
-                              q.statement.length > 120
-                                ? `${q.statement.slice(0, 118)}...`
-                                : q.statement
-                            }
-                          />
-                        </p>
-                        <span className="rq-cta">Abrir questão + aula de resolução →</span>
+                        <p className="rq-preview">{dq.title}</p>
+                        <span className="rq-cta">Redigir caso FGV (sem spoiler) →</span>
                       </button>
                     ))}
                   </div>

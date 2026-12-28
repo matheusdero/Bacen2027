@@ -1,12 +1,16 @@
 # Changelog — Bacen 2027 · Plataforma do Treinador
 
-Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`, `v1.5.3`, `v1.5.4`, `v1.5.5`, `v1.5.6`, `v1.5.7`, `v1.5.8`).
+Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`, `v1.5.3`, `v1.5.4`, `v1.5.5`, `v1.5.6`, `v1.5.7`, `v1.5.8`, `v1.5.9`).
 
 Quando uma versão é marcada com `"archive": true` em `site/src/data/versions.json`, o workflow do GitHub Pages compila e mantém essa versão viva em `/Bacen2027/versions/<id>/` em paralelo à versão atual na raiz `/Bacen2027/`, compartilhando o mesmo progresso salvo (`localStorage` + GitHub Gist).
 
 ---
 
-## [v1.5.8] — 2026-12-28 · Central de Impressão A4 (Edital Básico/Específico + Folha FGV em Branco)
+## [v1.5.9] — 2026-12-28 · Aba `Todo o Conteúdo` 100% Edital nº 1/2026 + Banca FGV (Perfil 2)
+- Criado [syllabus2026.ts](site/src/data/syllabus2026.ts) e reconstruída a aba [SyllabusView.tsx](site/src/components/SyllabusView.tsx) para refletir integralmente o novo programa do **Auditor — Perfil 2 (Política Econômica · FGV)** sem referências ao Cebraspe nem disciplinas removidas (COSIF, 2024 P1 antigo): **41 aulas-guia** organizadas em **Módulo I (30 pts)** — Português (`10`), **Inglês (`8 · NOVO`)**, RLM c/ Geometria e Plano Cartesiano (`6`), Legislação & Ética c/ Lei Anticorrupção (`6`) —, **Módulo II (60 pts)** — Macroeconomia (`20` · Contas Nacionais, Solow/Ramsey, Taylor/QE, Dominância Fiscal, Pass-Through, Phillips, RBC, NAIRU), Microeconomia (`10` · inclusive Bem-Estar Social/Arrow), Finanças (`10` · HME+Comportamental, CAPM/APT, ETTJ/Duration/VaR-ES, Spread/Acelerador, Internacional/Contágio, Fintechs/Open Finance/Drex) e Estatística e Econometria (`20` · Bayes, Assintótica Slutsky/Delta, Inferência, MQO/GLS/IV/2SLS, Painel FE/RE/Hausman, ARMA/VECM/VAR/Previsão) — e **Discursiva FGV (40 pts · 30 linhas)**.
+- Integrados links diretos das aulas às questões objetivas FGV (A–E) e aos 18 casos discursivos FGV (`Q1`–`Q18`), com mapeamento atualizado em [edital2026.ts](site/src/data/edital2026.ts) e [App.tsx](site/src/App.tsx).
+
+## [v1.5.8] — 2026-12-28 · Central de Impressão A4 (Edital Básico/Específico + Folha FGV em Branco) (`8143c92`)
 - Adicionada [PrintSheetsModal.tsx](site/src/components/PrintSheetsModal.tsx) com `@media print` dedicado em [index.css](site/src/index.css) (papel branco e tinta escura independentemente do tema noturno/sépia) acessível pelo **Painel & Plano**, **Edital 2026/27** e **Discursivas (Padrão FGV)**:
   - **Papel 1 — Conteúdo Programático do Cargo (Perfil 2):** separado em **Conhecimentos Básicos (Módulo I · 30 pts)** e **Conhecimentos Específicos (Módulo II · 60 pts + Discursiva)**, com opção de quebra de página entre módulos, exibição limpa oficial ou com dicas FGV e caixinhas em branco para marcar à caneta (ou sincronizadas com o site).
   - **Papel 2 — Folha de Resposta Discursiva FGV em Branco (`30` linhas):** grade numerada `01`–`30` dimensionada em A4 (`7,05 mm` por linha, cabeçalho com lembrete do Item 11.4, rodapé opcional de autoavaliação `(a)/(b)/(c)/Nota`), além dos formatos **Caderno Completo Q1+Q2 (2 folhas)**, **Folha Rascunho + Definitiva** e anexo opcional do enunciado de qualquer uma das 18 questões sem gabarito.

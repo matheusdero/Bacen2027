@@ -34,7 +34,7 @@ import {
   PERFIL_2_SYLLABUS,
   Perfil2SubjectWeight,
 } from '../data/edital2026';
-import { BancaId, Edital2026TitlesEstimate, SubjectId } from '../types';
+import { BancaId, Edital2026TitlesEstimate } from '../types';
 import { ExamCountdown } from './ExamCountdown';
 import { MathText } from './MathText';
 import { PrintableDocType } from './PrintSheetsModal';
@@ -44,7 +44,7 @@ interface EditalOficialViewProps {
   titlesEstimate: Edital2026TitlesEstimate;
   onToggleCheck: (entryId: string) => void;
   onUpdateTitles: (academic: 0 | 1 | 3 | 5, experienceYears: number) => void;
-  onOpenSyllabusTopic: (subjectId?: SubjectId, topicId?: string) => void;
+  onOpenSyllabusTopic: (subjectId?: string, topicId?: string) => void;
   onOpenQuestions: (questionId: number, banca?: BancaId) => void;
   onOpenDiscursivas: (banca?: BancaId) => void;
   onOpenPrint: (doc: PrintableDocType) => void;
