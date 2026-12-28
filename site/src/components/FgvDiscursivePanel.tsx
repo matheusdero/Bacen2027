@@ -24,12 +24,19 @@ interface FgvDiscursivePanelProps {
 
 type SubjectFilter = 'all' | Perfil2DiscursiveSubject;
 
+const SUBJECT_CATEGORIES: Perfil2DiscursiveSubject[] = [
+  'Macroeconomia',
+  'Microeconomia',
+  'Finanças',
+  'Estatística e Econometria',
+];
+
 const SUBJECT_FILTERS: { id: SubjectFilter; label: string }[] = [
-  { id: 'all', label: 'Todas (9)' },
-  { id: 'Macroeconomia', label: 'Macroeconomia (3)' },
-  { id: 'Microeconomia', label: 'Microeconomia (1)' },
-  { id: 'Finanças', label: 'Finanças (3)' },
-  { id: 'Estatística e Econometria', label: 'Estatística e Econometria (2)' },
+  { id: 'all', label: `Todas (${FGV_DISCURSIVE_TASKS.length})` },
+  ...SUBJECT_CATEGORIES.map((cat) => ({
+    id: cat,
+    label: `${cat} (${FGV_DISCURSIVE_TASKS.filter((t) => t.subjectCategory === cat).length})`,
+  })),
 ];
 
 export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({

@@ -1,13 +1,28 @@
 [
   {
-    "id": "v1.5.6",
+    "id": "v1.5.7",
     "ref": "main",
+    "tag": "v1.5.7",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
+    "title": "18 Questões Discursivas FGV · Cobertura 100% do Anexo I (Perfil 2)",
+    "summary": "Adicionadas mais 9 questões discursivas inéditas (Q10 a Q18), totalizando 18 estudos de caso FGV (20 pts · 30 linhas · Item 11.7) cobrindo integralmente todos os tópicos de Macroeconomia (6), Microeconomia (3), Finanças (6) e Estatística e Econometria (3) vinculados às atribuições do cargo.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Novos itens Q10–Q18: Solow vs. Ramsey + Conta Corrente Intertemporal, NAIRU/RBC/QE/Forward Guidance, Mundell-Fleming/Marshall-Lerner/Curva J/Balassa-Samuelson, Slutsky/2º Teorema/Bentham-Rawls-Arrow, Bens Públicos/Pigou-Coase/Lerner, Derivativos/CIP/Limites à Arbitragem, Markowitz/CAPM-APT/Correlation Breakdown, Ciclo Global/Sudden Stop/Contágio/Dilema de Rey e Bayes/LGN-TCL-Slutsky/Inferência.",
+      "Contadores dinâmicos por disciplina na Oficina Discursiva e grade compacta rolável no celular para navegar confortavelmente entre as 18 questões."
+    ]
+  },
+  {
+    "id": "v1.5.6",
+    "ref": "b97b44e",
     "tag": "v1.5.6",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
     "title": "Modo Sem Spoiler na Discursiva FGV + Botão de Comparação Pós-Resposta",
     "summary": "Ocultados por padrão os termos esperados, checklist e resposta-modelo na Oficina Discursiva FGV antes de responder; adicionado botão discreto abaixo da folha de rascunho para revelar a resposta esperada pela FGV e comparar lado a lado com o texto escrito pelo candidato.",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Modo sem spoiler na Oficina Discursiva FGV: termos esperados no espelho, checklist e resposta-modelo permanecem ocultos enquanto você redige sua resposta.",

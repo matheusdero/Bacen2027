@@ -91,7 +91,7 @@ export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
         cebraspeLabel="Provas Oficiais 2024 · Cebraspe (P3 / P4)"
         cebraspeMeta="40 e 80 linhas · Fórmula NC − k·NE/TL"
         fgvLabel="Oficina Padrão FGV · Edital nº 1/2026 (Perfil 2)"
-        fgvMeta="9 questões (Anexo I + Cargo) · 20 pts · até 30 linhas"
+        fgvMeta="18 questões (Anexo I + Cargo) · 20 pts · até 30 linhas"
       />
 
       {activeBanca === 'fgv' ? (

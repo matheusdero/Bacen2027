@@ -588,4 +588,585 @@ export const FGV_DISCURSIVE_TASKS: FgvDiscursiveTask[] = [
       'Deixe nítida a sensibilidade da decomposição de Cholesky à ordem das variáveis no vetor endógeno.',
     ],
   },
+  {
+    id: 'fgv-q10',
+    code: 'Q10 · Solow & Ramsey',
+    subjectCategory: 'Macroeconomia',
+    title: 'Crescimento Econômico (Solow vs. Ramsey), Regra de Ouro e Conta Corrente Intertemporal',
+    subjectFocus: 'Macroeconomia (Itens 1 e 2) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Macroeconomia 1: Contabilidade nacional, agregados e identidades das contas nacionais; produto potencial e hiato do produto',
+      'Macroeconomia 2: Modelos de crescimento (Solow e Ramsey) e modelos de escolha intertemporal (consumo, investimento, governo e conta corrente)',
+    ],
+    cargoAttribution:
+      'Elaboração de estudos e pesquisas sobre políticas econômicas, acompanhamento do balanço de pagamentos e projeção do produto potencial (Item 3.3 · Art. 3º da Lei nº 9.650/1998).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Ao elaborar parecer econômico de médio e longo prazo sobre estimativas de produto potencial e poupança doméstica no BCB, você compara prescrições dos modelos de crescimento de Solow e de Ramsey (Cass-Koopmans) e analisa a resposta da conta corrente externa sob a abordagem intertemporal de otimização do consumo. Responda objetivamente (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'No modelo de crescimento de Solow com progresso tecnológico aumentador de trabalho à taxa $g$ e crescimento populacional $n$, apresente a equação de acumulação do capital por unidade efetiva de trabalho ($k$) e a condição da Regra de Ouro, explicando o conceito de ineficiência dinâmica.',
+        points: 7,
+        keywords: [
+          'Equação Δk = sf(k) - (n + g + δ)k; crescimento no estado estacionário dado exclusivamente por g (por trabalhador) e n+g (agregado)',
+          'Regra de Ouro (maximização do consumo em estado estacionário): produto marginal do capital líquido igual à taxa de crescimento natural f\'(k_gold) = n + g + δ',
+          'Ineficiência dinâmica: poupança excessiva (k* > k_gold, PMgK < n+g+δ) — reduzir poupança aumenta consumo hoje e no futuro',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Explique a inovação estrutural do modelo de Ramsey (Cass-Koopmans) em relação a Solow no tocante à determinação da taxa de poupança (Regra de Keynes-Ramsey) e demonstre por que o equilíbrio competitivo descentralizado nesse modelo descarta a ineficiência dinâmica.',
+        points: 7,
+        keywords: [
+          'Taxa de poupança endógena derivada da otimização intertemporal das famílias (desconto subjetivo ρ e elasticidade de substituição intertemporal 1/θ)',
+          'Equação de Euler / Keynes-Ramsey: g_c = (1/θ)·[r(t) - ρ - θg]',
+          'Condição de transversalidade + r* = ρ + θg > n + g garantem f\'(k*) > n + g + δ (regra de ouro modificada), impedindo sobreacumulação de capital',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Sob o modelo intertemporal de economia aberta (identidade $CC = S - I$), compare os efeitos esperados sobre o saldo em transações correntes de um choque positivo transitório versus um choque positivo permanente de produtividade total dos fatores.',
+        points: 6,
+        keywords: [
+          'Suavização do consumo (hipótese da renda permanente): choque transitório de produtividade eleva poupança S para suavizar consumo futuro -> melhora na conta corrente (superávit)',
+          'Choque permanente: eleva renda permanente (consumo sobe na mesma proporção, poupança pouco muda) e aumenta rentabilidade do investimento I -> déficit em conta corrente',
+          'Distinção essencial no diagnóstico de balanço de pagamentos do BCB',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) No modelo de Solow com progresso técnico à taxa $g$ e força de trabalho crescendo a $n$, o capital por trabalhador efetivo ($k = K/(AL)$) evolui conforme $\\dot{k} = s f(k) - (n + g + \\delta)k$, atingindo estado estacionário com taxa exógena de crescimento do produto por trabalhador igual a $g$. Como o consumo estacionário vale $c^* = f(k^*) - (n+g+\\delta)k^*$, sua maximização exige a Regra de Ouro: $f\'(k_{ouro}) = n + g + \\delta$. Ocorre ineficiência dinâmica quando $s$ é excessiva ($k^* > k_{ouro}$ e $f\'(k^*) - \\delta < n + g$): reduzir permanentemente a taxa de poupança eleva o consumo presente e também o futuro.',
+      '(b) O modelo de Ramsey substitui a poupança fixa exógena de Solow pela otimização intertemporal de famílias com horizonte infinito, regida pela Equação de Euler (Keynes-Ramsey): $\\frac{\\dot{c}}{c} = \\frac{1}{\\theta}[f\'(k) - \\delta - \\rho - \\theta g]$, onde $\\rho$ é a taxa subjetiva de preferência intertemporal e $1/\\theta$ a elasticidade de substituição intertemporal. Pela condição de transversalidade e pela positividade da utilidade descontada ($\\rho + \\theta g > n + g$), o estado estacionário satisfaz $f\'(k^*) - \\delta = \\rho + \\theta g > n + g$, assegurando $k^* < k_{ouro}$ e descartando a ineficiência dinâmica.',
+      '(c) Pela identidade intertemporal $CC = S - I$, famílias otimizadoras suavizam consumo diante da renda permanente. Um choque positivo transitório de produtividade gera aumento modesto do consumo e forte elevação da poupança corrente ($S$), melhorando a conta corrente (superávit externo para poupar no exterior). Inversamente, um choque positivo permanente eleva o consumo no mesmo passo da renda e amplia a produtividade marginal futura do capital, estimulando o investimento doméstico ($I$) financiado por poupança externa — produzindo déficit transitório sustentável na conta corrente.',
+    ],
+    checklistAntiTangenciamento: [
+      'Atenção à novidade do Edital nº 1/2026: "modelos de crescimento (Solow e Ramsey)" aparece literalmente no item 2 de Macroeconomia.',
+      'Deixe clara a desigualdade da Regra de Ouro Modificada em Ramsey: $f\'(k^*) - \\delta = \\rho + \\theta g > n + g$.',
+      'Conecte o item (c) à suavização do consumo vs. resposta do investimento em choques transitórios vs. permanentes.',
+    ],
+  },
+  {
+    id: 'fgv-q11',
+    code: 'Q11 · Não-Convencional & NAIRU',
+    subjectCategory: 'Macroeconomia',
+    title: 'NAIRU, Rigidez Nominal vs. RBC e Política Monetária Não Convencional (QE e Forward Guidance)',
+    subjectFocus: 'Macroeconomia (Itens 2, 3, 7 e 8) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Macroeconomia 3: Políticas monetárias convencionais e não convencionais',
+      'Macroeconomia 7: Teoria dos ciclos econômicos reais (RBC)',
+      'Macroeconomia 8: Mercado de trabalho nos modelos clássico e novo-keynesiano, taxa natural de desemprego e NAIRU',
+    ],
+    cargoAttribution:
+      'Acompanhamento de indicadores de atividade e mercado de trabalho; formulação e comunicação de instrumentos monetários convencionais e não convencionais no âmbito do BCB (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Em estudo macroeconômico sobre a calibragem da taxa de juros e a leitura do mercado de trabalho no BCB, confrontam-se diagnósticos divergentes: parte dos modelos atribui flutuações do emprego a choques reais de produtividade (tradição RBC), enquanto modelos novo-keynesianos destacam rigidez salarial e desvios em relação à NAIRU. Em paralelo, discute-se o arsenal de políticas não convencionais caso choques severos aproximem a taxa nominal básica do limite efetivo inferior (ELB). Responda (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'Contraste a interpretação dos ciclos econômicos e das variações de emprego na Teoria dos Ciclos Econômicos Reais (RBC) frente aos modelos novo-keynesianos, definindo o conceito de NAIRU e dois fatores reais que explicam por que ela difere de zero.',
+        points: 7,
+        keywords: [
+          'RBC: preços/salários flexíveis, neutralidade monetária e flutuações ótimas causadas por choques reais de produtividade via substituição intertemporal do trabalho',
+          'Novo-keynesiano: rigidez nominal/salarial (contratos escalonados, custos de menu, salários de eficiência) gera não neutralidade monetária de curto prazo e hiato',
+          'NAIRU (Non-Accelerating Inflation Rate of Unemployment): taxa de desemprego consistente com inflação estável; fricções de busca (matching), poder sindical/salários mínimos ou descasamento de qualificação',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Explique o funcionamento e o mecanismo de transmissão de dois instrumentos de política monetária não convencional (Quantitative Easing e Forward Guidance) quando a taxa básica nominal se aproxima do limite efetivo inferior (ELB).',
+        points: 7,
+        keywords: [
+          'Quantitative Easing (QE / flexibilização quantitativa): compras em larga escala de ativos longos pelo BC comprimem prêmios de prazo (term premium) via canal de rebalanceamento de portfólio',
+          'Forward Guidance (prescrição futura): compromisso de manter juros baixos além da recuperação reduz expectativas da ETTJ longa (distinção Délfico vs. Odisseiano)',
+          'Efeito conjunto: reduz juros longos reais e melhora condições financeiras mesmo com juro curto travado perto de zero',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Analise os riscos de erro de política monetária decorrentes de imprecisão em tempo real na estimação da NAIRU e do produto potencial quando ocorrem mudanças estruturais na oferta de trabalho.',
+        points: 6,
+        keywords: [
+          'NAIRU é variável não observada sujeita a revisões e mudanças demográficas/participação/tecnológicas',
+          'Subestimar a NAIRU (ou superestimar produto potencial) gera estímulo monetário excessivo e descontrole inflacionário tardio',
+          'Superestimar a NAIRU gera aperto monetário desnecessário com perda evitável de produto e emprego (importância de monitorar núcleos e pressões salariais reais)',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) Na Teoria dos Ciclos Econômicos Reais (RBC), mercados ajustam-se continuamente com preços e salários flexíveis, vigorando neutralidade da moeda; oscilações de emprego e produto refletem respostas intertemporais ótimas dos agentes a choques tecnológicos ou de oferta. Modelos novo-keynesianos rejeitam a flexibilidade instantânea, incorporando contratos escalonados e rigidez salarial/preços (inclusive via salários de eficiência), o que torna a política monetária não neutra no curto prazo. Nesse contexto, define-se a NAIRU como a taxa de desemprego estrutural que mantém a inflação constante sem pressões aceleracionistas ($u_t = u^*$), sendo estritamente positiva por fricções informacionais de matching e rigidez real nos salários.',
+      '(b) Próximo ao limite efetivo inferior (ELB), cortes adicionais na taxa básica de curto prazo perdem espaço, recorrendo-se a instrumentos não convencionais que atuam sobre vértices longos da curva de juros. Pelo Quantitative Easing (QE), o banco central adquire títulos de maturidade longa ou ativos de crédito, reduzindo a oferta líquida de duration no mercado privado e comprimindo prêmios de prazo e de risco (canal de rebalanceamento de portfólio). Pelo Forward Guidance (especialmente o tipo Odisseiano de compromisso condicional), a autoridade sinaliza manter juros baixos por período prolongado, ancorando para baixo as taxas curtas esperadas e reduzindo os juros reais longos mesmo com a taxa overnight estável.',
+      '(c) Como a NAIRU e o produto potencial são variáveis latentes sujeitas a choques demográficos, reformas e revisões estatísticas, sua estimação em tempo real impõe riscos assimétricos à condução monetária. Se o BCB subestimar uma elevação estrutural da NAIRU, interpretará equivocadamente um mercado de trabalho aquecido como ocioso, mantendo juros frouxos e alimentando inércia inflacionária; inversamente, subestimar ganhos de oferta ou queda da NAIRU induz aperto excessivo com custo desnecessário em atividade — exigindo cruzamento contínuo com medidas de núcleo de inflação.',
+    ],
+    checklistAntiTangenciamento: [
+      'Aba Macroeconomia itens 3, 7 e 8 exige domínio conjunto de RBC vs. Novo-Keynesiano, NAIRU e não convencional.',
+      'No item (b), explique o mecanismo específico de CADA instrumento (QE -> prêmio de prazo/portfólio; Forward Guidance -> expectativa de juros futuros).',
+      'Evite divagações descritivas históricas; mantenha o foco no mecanismo teórico de decisão do banco central.',
+    ],
+  },
+  {
+    id: 'fgv-q12',
+    code: 'Q12 · Mundell-Fleming',
+    subjectCategory: 'Macroeconomia',
+    title: 'Mundell-Fleming, Eficácia de Políticas, Condição de Marshall-Lerner, Curva J e Balassa-Samuelson',
+    subjectFocus: 'Macroeconomia (Itens 1, 2 e 5) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Macroeconomia 2: Modelo IS-LM em economia aberta',
+      'Macroeconomia 5: Modelo Mundell-Fleming, regimes cambiais, taxas de câmbio nominal/real/de equilíbrio, termos de troca e Paridade de Poder de Compra (PPC)',
+    ],
+    cargoAttribution:
+      'Formulação e execução das políticas monetária e cambial; acompanhamento do balanço de pagamentos, termos de troca e taxa de câmbio de equilíbrio no BCB (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Como Auditor do Perfil 2 analisando regimes cambiais e contas externas para o Relatório de Inflação/Setor Externo, você avalia a eficácia relativa das políticas fiscal e monetária sob o modelo Mundell-Fleming, os efeitos dinâmicos de uma depreciação real sobre a balança comercial e os determinantes estruturais da taxa de câmbio real de equilíbrio. Responda aos três subitens (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'No modelo Mundell-Fleming com perfeita mobilidade de capitais ($i = i^*$) e preços rígidos, compare a eficácia sobre o produto ($Y$) de uma expansão fiscal e de uma expansão monetária em regime de câmbio flutuante versus câmbio fixo.',
+        points: 7,
+        keywords: [
+          'Câmbio flutuante: política monetária tem eficácia máxima (juro cai -> saída capital -> depreciação cambial -> aumenta NX); fiscal tem eficácia NULA (crowding-out total via apreciação cambial)',
+          'Câmbio fixo: política fiscal tem eficácia máxima (pressão altista no juro -> entra capital -> BC compra divisas e expande moeda/LM); monetária tem eficácia NULA (perde reservas até retornar i = i*)',
+          'Síntese da trindade impossível (trilema de Mundell)',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Enuncie a Condição de Marshall-Lerner e explique por que, mesmo quando satisfeita no médio prazo, uma depreciação real da moeda tende inicialmente a piorar o saldo comercial (fenômeno da Curva J).',
+        points: 7,
+        keywords: [
+          'Condição de Marshall-Lerner (balança inicialmente equilibrada): |ε_x| + |ε_m| > 1 (soma das elasticidades-preço de exportações e importações supera 1)',
+          'Curto prazo (Curva J): volumes contratados são rígidos (elasticidades baixas no curto prazo), enquanto preço em moeda doméstica das importações sobe imediatamente (efeito preço domina efeito quantidade)',
+          'Médio/longo prazo: consumidores e firmas ajustam volumes (substituindo importados e ampliando exportações), revertendo o déficit inicial em melhora comercial líquida',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Diferencie a Paridade de Poder de Compra (PPC) Absoluta da Relativa e explique pelo efeito Balassa-Samuelson por que economias em rápido crescimento de produtividade no setor comercializável (tradables) tendem a apresentar apreciação sistemática do câmbio real.',
+        points: 6,
+        keywords: [
+          'PPC Absoluta (taxa nominal iguala razão de níveis de preços P/P*); PPC Relativa (variação cambial iguala diferencial de inflação π - π*)',
+          'Efeito Balassa-Samuelson: alta produtividade nos tradables eleva salários desse setor mantendo preços atrelados ao exterior',
+          'Arbitragem salarial no mercado de trabalho puxa salários dos non-tradables (serviços), elevando preços domésticos não comercializáveis e apreciando o câmbio real de equilíbrio',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) Sob perfeita mobilidade de capitais ($i = i^*$) em Mundell-Fleming, em câmbio flutuante a política fiscal expansionista desloca a IS à direita, pressiona juros acima de $i^*$, atrai capitais externos e aprecia a moeda doméstica — comprimindo as exportações líquidas ($NX$) até anular integralmente o aumento inicial do produto (crowding-out cambial total). Já a expansão monetária reduz juros, gera fuga de capitais e deprecia o câmbio, elevando $NX$ com eficácia máxima sobre $Y$. Em câmbio fixo, ocorre exatamente o oposto: a expansão monetária perde reservas sem alterar $Y$ (LM retorna à origem para defender a paridade), enquanto a expansão fiscal força o BC a comprar divisas para conter a apreciação, expandindo endogenamente a oferta de moeda (LM à direita) e amplificando o produto.',
+      '(b) Partindo de comércio próximo ao equilíbrio, a Condição de Marshall-Lerner estabelece que uma depreciação real melhora o saldo comercial se a soma dos módulos das elasticidades-preço de exportações e importações superar a unidade ($|\\varepsilon_x| + |\\varepsilon_m| > 1$). Contudo, no curtíssimo prazo vigora o fenômeno da Curva J: contratos e fluxos físicos de comércio demoram a reagir (elasticidades-volume temporariamente baixas), enquanto o custo em moeda nacional dos bens importados sobe de imediato (efeito-preço), deteriorando temporariamente a balança comercial antes que o ajuste de quantidades materialize a melhora de médio prazo.',
+      '(c) A PPC Absoluta postula $e = P/P^*$ pela lei do preço único, ao passo que a PPC Relativa admite custos de transação fixos e relaciona a depreciação cambial ao diferencial de inflação ($\\Delta e/e \\approx \\pi - \\pi^*$). Mesmo assim, o efeito Balassa-Samuelson explica desvios reais duradouros: ganhos acelerados de produtividade no setor de bens comercializáveis permitem elevar salários sem aumentar seu preço internacional; a mobilidade interna do trabalho repassa esse reajuste salarial ao setor de bens não comercializáveis (serviços), inflando o nível geral de preços doméstico e gerando apreciação estrutural da taxa de câmbio real.',
+    ],
+    checklistAntiTangenciamento: [
+      'A FGV adora cobrar a inversão exata de eficácia fiscal vs. monetária entre câmbio fixo e flutuante no item (a).',
+      'No item (b), deixe clara a distinção temporal entre rigidez de volumes (efeito-preço imediato) e ajuste de elasticidades.',
+      'No item (c), envolva explicitamente bens tradables vs. non-tradables para demonstrar o efeito Balassa-Samuelson.',
+    ],
+  },
+  {
+    id: 'fgv-q13',
+    code: 'Q13 · Consumidor & Bem-Estar',
+    subjectCategory: 'Microeconomia',
+    title: 'Dualidade do Consumidor (Slutsky), 2º Teorema do Bem-Estar e Agregação Social (Bentham, Rawls e Arrow)',
+    subjectFocus: 'Microeconomia (Itens 1, 5 e 6) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Microeconomia 1: Teoria do consumidor (dualidade, efeitos substituição e renda) e teoria da firma',
+      'Microeconomia 5: Equilíbrio geral, eficiência de Pareto e Segundo Teorema Fundamental do Bem-Estar',
+      'Microeconomia 6: Bem-estar social (funções de bem-estar social e escolha coletiva)',
+    ],
+    cargoAttribution:
+      'Elaboração de estudos e pesquisas econômicas sobre impactos alocativos e distributivos de políticas públicas, subsídios e regulação econômico-financeira de interesse do BCB (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Em avaliação microeconômica sobre políticas públicas de crédito subsidiado versus transferências diretas e desenho de programas distributivos, um estudo técnico no BCB aplica a teoria da dualidade do consumidor, o arcabouço de equilíbrio geral de Pareto e funções de bem-estar social. Responda aos três quesitos técnicos abaixo (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'Pela decomposição da Equação de Slutsky, diferencie um bem normal de um bem inferior (e de um bem de Giffen) diante da alta de preço, e demonstre graficamente ou algebricamente por que uma transferência direta em renda (lump-sum) proporciona ao consumidor utilidade maior ou igual do que um subsídio específico ao preço de igual custo fiscal.',
+        points: 7,
+        keywords: [
+          'Equação de Slutsky: ∂x/∂p_x = ∂h/∂p_x (Efeito Substituição ≤ 0) - x·(∂x/∂R) (Efeito Renda)',
+          'Normal (ER reforça ES), Inferior comum (ER oposto mas |ER| < |ES|), Giffen (ER oposto domina |ER| > |ES|)',
+          'Transferência em renda vs. subsídio ao preço: ambos custam igual ao fisco na cesta escolhida, mas transferência em renda mantém inclinação real de preços p_x/p_y, evitando distorção alocativa e permitindo cesta com utilidade ≥ (preferência revelada)',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Enuncie o Segundo Teorema Fundamental da Economia do Bem-Estar (Caixa de Edgeworth / hipóteses de convexidade) e aponte duas limitações práticas que restringem sua implementação direta na política econômica.',
+        points: 7,
+        keywords: [
+          '2º Teorema: sob preferências e tecnologias convexas, qualquer alocação Pareto-eficiente pode ser atingida como equilíbrio competitivo mediante redistribuição prévia adequada de dotações iniciais (lump-sum)',
+          'Implicação normativa: separação analítica entre eficiência de mercado (preços livres) e justiça distributiva (transferências neutras)',
+          'Limitações práticas: tributos/transferências lump-sum sem distorção informacional são raros (características não observáveis geram risco moral/distorção tributária); não convexidades (retornos crescentes) invalidam equilíbrio descentralizado',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Contraste os critérios normativos das Funções de Bem-Estar Social Utilitarista (Bentham) e Maximin (Rawls) e indique a relevância do Teorema da Impossibilidade de Arrow ao se tentar derivar uma ordenação social coletiva a partir de preferências individuais.',
+        points: 6,
+        keywords: [
+          'Bentham/Utilitarista: W = ∑ U_i (soma linear de utilidades, indiferente à desigualdade se soma cresce); Rawlsiana/Maximin: W = min{U_1, ..., U_n} (foco exclusivo na utilidade do indivíduo menos favorecido)',
+          'Teorema de Arrow: nenhuma regra de agregação social satisfaz simultaneamente domínio irrestrito, unanimidade (Pareto fraco), independência de alternativas irrelevantes (IIA) e não ditadura',
+          'Relevância para políticas públicas: exigência de juízos éticos ou comparações interpessoais explícitas além da mera eficiência paretiana',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) Pela Equação de Slutsky, $\\frac{\\partial x}{\\partial p_x} = \\frac{\\partial h}{\\partial p_x} - x \\frac{\\partial x}{\\partial R}$. O efeito-substituição hicksiano ($\\partial h/\\partial p_x$) é sempre não positivo. Em bens normais ($\\partial x/\\partial R > 0$), o efeito-renda reforça a queda de demanda; em bens inferiores comuns, o efeito-renda é positivo mas inferior em módulo ao efeito-substituição; já no bem de Giffen, o bem é tão fortemente inferior que o efeito-renda supera o efeito-substituição ($\\partial x/\\partial p_x > 0$). Quanto à política pública, um subsídio ao preço distorce a razão $p_x/p_y$, levando o agente a consumir onde $TMS = (p_x - s)/p_y < p_x/p_y$; uma transferência em moeda de igual custo orçamentário torna a cesta anterior acessível sem distorcer preços relativos, gerando nível de utilidade estritamente maior (ou igual no limite de esquina).',
+      '(b) O Segundo Teorema Fundamental do Bem-Estar afirma que, sob preferências e conjuntos de produção convexos, qualquer alocação eficiente de Pareto na Caixa de Edgeworth pode ser sustentada como equilíbrio competitivo via redistribuição prévia adequada das dotações iniciais por tributos/transferências lump-sum. Teoricamente, isso permite deixar os preços livres para garantir eficiência e buscar equidade na redistribuição inicial. Na prática, contudo, dotações e habilidades são privadas (tributos reais sobre renda ou consumo distorcem trabalho e poupança, gerando trade-off eficiência-equidade), além de eventuais não convexidades tecnológicas.',
+      '(c) Na agregação social, a função utilitarista de Bentham ($W = \\sum_i U_i$) maximiza a soma das utilidades individuais sendo neutra quanto à dispersão distributiva, ao passo que a função rawlsiana ($W = \\min_i U_i$) condiciona o bem-estar exclusivamente à melhoria do indivíduo em pior situação. Mais profundamente, o Teorema da Impossibilidade de Arrow prova não existir regra de votação ou agregação ordinal capaz de atender simultaneamente domínio irrestrito, Pareto fraco, independência de alternativas irrelevantes e não ditadura — revelando que escolhas sociais requerem comparações interpessoais de utilidade ou critérios éticos explícitos.',
+    ],
+    checklistAntiTangenciamento: [
+      'Aba Microeconomia Item 6 ("Bem-estar social") tornou esse tema muito mais visível em 2026/27 do que em 2024.',
+      'No item (a), prove o resultado de transferência em dinheiro vs. subsídio com base na restrição orçamentária de custo fiscal idêntico.',
+      'Cite ao menos quatro dos axiomas exatos de Arrow para pontuação integral no item (c).',
+    ],
+  },
+  {
+    id: 'fgv-q14',
+    code: 'Q14 · Externalidades & Redes',
+    subjectCategory: 'Microeconomia',
+    title: 'Bens Públicos (Samuelson), Externalidades (Pigou vs. Coase) e Poder de Mercado em Plataformas',
+    subjectFocus: 'Microeconomia (Itens 2 e 4) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Microeconomia 2: Monopólio, competição imperfeita e poder de mercado',
+      'Microeconomia 4: Falhas de mercado — externalidades, Teorema de Coase e bens públicos',
+    ],
+    cargoAttribution:
+      'Disciplina do sistema financeiro, gestão de infraestruturas públicas de pagamentos (SPB/Pix), avaliação concorrencial e proposição de intervenções e atos normativos regulatórios no BCB (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Infraestruturas digitais de liquidação, padrões abertos de interoperabilidade e redes financeiras apresentam fortes externalidades de rede, riscos sistêmicos difusos e características parciais de bem público, além de eventual concentração monopolista de mercado. Em parecer microeconômico no Perfil 2 sobre o papel regulatório do BCB diante dessas falhas de mercado, responda (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'Defina um bem público puro (não rivalidade e não exclusividade), apresente a Condição de Eficiência de Samuelson para sua provisão ótima versus a de bens privados e explique o problema da "carona" (free-rider) no financiamento puramente voluntário de infraestruturas financeiras compartilhadas.',
+        points: 7,
+        keywords: [
+          'Bem público puro: não rival (custo marginal de usuário adicional = 0) e não excludente (inviável/custoso impedir acesso)',
+          'Condição de Samuelson: ∑ TMS_i = CMg / TMT (soma vertical das disposições a pagar individuais, em vez de igualação individual TMS_i = p em bens privados)',
+          'Problema do free-rider: incentivo individual a sub-revelar benefício esperando contribuição de terceiros -> subprovisão no mercado privado',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Compare a solução pigouviana (tributação ou subsídio corretivo) com a solução descentralizada via Teorema de Coase para corrigir externalidades, indicando por que elevados custos de transação e assimetria informacional inviabilizam o arranjo de Coase em externalidades financeiras sistêmicas.',
+        points: 7,
+        keywords: [
+          'Pigou: imposto/subsídio igual ao dano/benefício marginal externo no ponto ótimo equaliza custo marginal privado ao social',
+          'Teorema de Coase: direitos de propriedade bem definidos + custos de transação nulos levam à alocação eficiente por negociação, independente da titularidade inicial',
+          'Limites em finanças: milhões de agentes afetados, ação coletiva, free-riding e informação assimétrica tornam custos de transação proibitivos -> requer regulação / intervenção pública',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'A partir da condição de maximização do monopolista (Índice de Lerner), explique como externalidades positivas de rede em plataformas financeiras podem conduzir à monopolização de mercado ("tipping") e indique dois instrumentos microeconômicos de defesa da contestabilidade.',
+        points: 6,
+        keywords: [
+          'Índice de Lerner: L = (P - CMg)/P = 1/|ε_p| (poder de mercado inversamente proporcional à elasticidade-preço da demanda)',
+          'Externalidade de rede em plataformas de dois lados: valor cresce com número de usuários, gerando retornos crescentes de escala na demanda e aprisionamento (tipping para um vencedor)',
+          'Instrumentos pró-contestabilidade: interoperabilidade obrigatória entre redes, portabilidade de dados e acesso neutro (não discriminatório) à infraestrutura de liquidação',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) Um bem público puro caracteriza-se por não rivalidade (o consumo adicional por um agente não reduz a disponibilidade aos demais, com $CMg_{uso} = 0$) e não exclusividade (não se pode impedir o acesso de não pagantes a custo razoável). Diferentemente de bens privados — em que a eficiência exige igualar a $TMS_i$ de cada consumidor ao custo marginal —, a Condição de Samuelson determina que a provisão ótima de um bem público exige somar verticalmente as disposições marginais a pagar de todos os usuários até igualar o custo marginal de transformação: $\\sum_{i=1}^n TMS_i = TMT$. Contudo, sob contribuição privada voluntária, surge o comportamento de carona (free-rider): cada participante oculta seu verdadeiro valor esperando usufruir da infraestrutura custeada pelos rivais, provocando subinvestimento crônico.',
+      '(b) Para corrigir externalidades, a via pigouviana fixa imposto (ou subsídio) corretivo exatamente igual ao dano (ou benefício) marginal externo no nível socialmente ótimo, realinhando incentivos privados ao custo social. Em contraste, o Teorema de Coase demonstra que, havendo direitos de propriedade bem especificados e custos de transação nulos, a barganha direta entre partes atinge eficiência paretiana independentemente de quem detenha inicialmente o direito. Contudo, em falhas financeiras difusas (como riscos sistêmicos ou externalidades de rede entre milhares de instituições e usuários), altos custos de coordenação, problema do carona e assimetria informacional inviabilizam a negociação coaseana, exigindo regulação ou coordenação pública.',
+      '(c) Um monopolista maximiza lucro igualando receita marginal a custo marginal, resultando no Índice de Lerner $L = \\frac{P - CMg}{P} = \\frac{1}{|\\varepsilon_p|}$: quanto mais inelástica a demanda residual, maior o poder de markup sobre custos. Em plataformas financeiras de dois lados, fortes externalidades de rede alimentam um ciclo auto-reforçado até a dominação única (tipping), reduzindo $|\\varepsilon_p|$ e elevando barreiras à entrada. Políticas microeconômicas pró-contestabilidade atuam impondo interoperabilidade técnica aberta, acesso não discriminatório e portabilidade de usuários/dados sem suprimir ganhos de escala da rede.',
+    ],
+    checklistAntiTangenciamento: [
+      'Aba Microeconomia exige rigor matemático-formal em Samuelson (∑ TMS_i = TMT) e Lerner (L = 1/|ε_p|).',
+      'No item (b), não se esqueça das DUAS hipóteses essenciais de Coase: direitos de propriedade claros + custos de transação desprezíveis.',
+      'Amarre o item (c) ao papel do BCB de preservar concorrência e interoperabilidade no sistema de pagamentos sem cair em direito concorrencial puramente administrativo.',
+    ],
+  },
+  {
+    id: 'fgv-q15',
+    code: 'Q15 · Derivativos & Arbitragem',
+    subjectCategory: 'Finanças',
+    title: 'Derivativos Cambiais (Swaps/NDF), Desvios da Paridade Coberta (CIP) e Limites à Arbitragem',
+    subjectFocus: 'Finanças (Itens 1, 2 e 9) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Finanças 1: Instrumentos derivativos (futuros, termo, swaps, opções e derivativos de crédito)',
+      'Finanças 2: Eficiência de mercados (fraca, semiforte e forte), arbitragem, limites à arbitragem e finanças comportamentais',
+      'Finanças 9: Paridade coberta da taxa de juros (CIP), cupom cambial e prêmios de risco',
+    ],
+    cargoAttribution:
+      'Gestão das reservas internacionais e da política cambial por meio de operações com derivativos/swaps; monitoramento de pressões cambiais, fluxos externos e riscos de mercado (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Durante episódio de forte demanda doméstica por proteção cambial (hedge), observa-se elevação abrupta do cupom cambial onshore e alargamento acentuado da base negativa na Paridade Coberta da Taxa de Juros (cross-currency basis), levando a área de operações internacionais e câmbio do BCB a avaliar a oferta de contratos de swap cambial (em moeda nacional referenciados à variação cambial) sem desembolso imediato de reservas internacionais à vista. Responda tecnicamente (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'Enuncie a equação da Paridade Coberta da Taxa de Juros (CIP), defina o conceito econômico de cupom cambial e explique como a oferta de swap cambial tradicional pelo BCB (pagando variação cambial + cupom e recebendo Selic/DI) supre demanda por hedge sem reduzir o estoque bruto de reservas internacionais.',
+        points: 7,
+        keywords: [
+          'CIP sem arbitragem: (1 + i_dom) = (F/S)·(1 + i_ext) ou cupom cambial ≈ taxa em dólar no Brasil',
+          'Cupom cambial elevado reflete escassez de dólar à vista ou alta demanda por hedge futuro em relação à taxa externa',
+          'Swap cambial tradicional do BCB: liquidação financeira em moeda local (R$) equivalente à venda de dólar futuro, reduzindo pressão de cupom e suprindo hedge sem gastar reservas spot',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Explique por que, contrariando o princípio clássico de ausência de arbitragem, persistem desvios sistemáticos da Paridade Coberta (cross-currency basis) após choques financeiros globais.',
+        points: 7,
+        keywords: [
+          'Arbitragem de CIP exige uso intensivo de balanço e captação em dólar por bancos globais dealers',
+          'Restrições de alavancagem/custo de balanço e risco de financiamento em dólar impedem arbitragem sem risco de escala ilimitada',
+          'Segmentação de oferta/demanda de hedge entre jurisdições gera base negativa persistente como prêmio de balanço e liquidez',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Diferencie as formas fraca, semiforte e forte da Hipótese de Mercados Eficientes (HME) e explique por que os chamados "limites à arbitragem" (inclusive risco de noise traders e restrições de margem) permitem desvios prolongados em finanças comportamentais.',
+        points: 6,
+        keywords: [
+          'Fraca (preços passados não preveem retorno anormal), Semiforte (toda informação pública já precificada), Forte (inclui informação privada/privilegiada)',
+          'Limites à arbitragem (Shleifer-Vishny): arbitradores operam com capital de terceiros e horizonte finito',
+          'Noise trader risk (preço pode divergir ainda mais no curto prazo), chamadas de margem / liquidações forçadas e custos de venda a descoberto impedem correção instantânea',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) A Paridade Coberta da Taxa de Juros (CIP) estabelece pela ausência de arbitragem que $(1 + i_{dom}) = \\frac{F}{S}(1 + i_{ext})$, onde $S$ é o câmbio à vista e $F$ o futuro/termo. Rearranjando, a taxa interna de retorno em moeda estrangeira com proteção cambial — o cupom cambial, definido por $(1+i_{dom})/(F/S) - 1$ — deve igualar $i_{ext}$ mais risco soberano. Quando empresas demandam hedge comprando dólares futuros ($F$ sobe e o cupom cambial dispara ou cai segundo a ponta da operação de demanda spot vs. termo — elevando o custo de captação externa/cupom onshore), o BCB pode leiloar swap cambial tradicional, assumindo ponta comprada em DI/Selic e vendida em variação cambial + cupom; liquidado exclusivamente em reais, o swap provê proteção cambial equivalente ao mercado futuro sem alienar reservas internacionais à vista.',
+      '(b) Embora a arbitragem da CIP seja teoricamente livre de risco de mercado (fluxos casados no vencimento), executá-la exige expandir o balanço patrimonial de grandes bancos globais para captar em dólar e aplicar sinteticamente na outra moeda. Sob choques financeiros globais, custos de captação em moeda forte, restrições de espaço de balanço e alavancagem dos intermediários financeiros tornam a arbitragem onerosa, fazendo com que a demanda assimétrica por hedge cambial gere desvios persistentes na base da CIP (cross-currency basis).',
+      '(c) A Hipótese de Mercados Eficientes classifica-se em: (i) fraca, quando o histórico de preços não gera retorno excedente ajustado ao risco; (ii) semiforte, quando toda informação pública já está incorporada aos preços; e (iii) forte, abrangendo até informações privadas. As finanças comportamentais destacam os limites à arbitragem (Shleifer-Vishny): mesmo identificando ativos mal precificados, arbitradores enfrentam risco de que investidores irracionais (noise traders) aprofundem o desvio no curto prazo, detonando chamadas de margem, resgates de cotistas e custos de carregamento antes da convergência fundamental.',
+    ],
+    checklistAntiTangenciamento: [
+      'Aba Finanças itens 1, 2 e 9 destaca expressamente "limites à arbitragem" e "derivativos" aplicados ao BCB.',
+      'No item (a), deixe cristalino que o swap cambial brasileiro liquida em REAIS e não reduz reservas brutas (diferente de venda spot ou linha com recompra).',
+      'No item (c), defina TODAS as três formas da HME com precisão antes de explicar os limites à arbitragem.',
+    ],
+  },
+  {
+    id: 'fgv-q16',
+    code: 'Q16 · Carteiras & CAPM/APT',
+    subjectCategory: 'Finanças',
+    title: 'Teoria de Carteiras (Markowitz/Tobin), CAPM vs. APT e Correlation Breakdown em Crises',
+    subjectFocus: 'Finanças (Itens 3, 4 e 7) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Finanças 3: Média-variância, diversificação, fronteira eficiente, aversão ao risco, ativo livre de risco e composição de carteiras',
+      'Finanças 4: CAPM e extensões, beta, APT e modelos multifatoriais de precificação de ativos',
+      'Finanças 7: Volatilidade, dispersão de retornos e análise de cenários de estresse',
+    ],
+    cargoAttribution:
+      'Gestão de risco e retorno das reservas internacionais e portfólios sob administração; elaboração de estudos e pareceres sobre precificação de ativos financeiros e custo de capital no SFN (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Na revisão anual da alocação estratégica de ativos de uma carteira institucional administrada (como referência de gestão de reservas e ativos soberanos), discute-se a passagem de um arcabouço simples média-variância/CAPM para modelos multifatoriais (APT), especialmente após períodos de estresse global nos quais ativos antes pouco correlacionados passaram a cair simultaneamente. Responda tecnicamente aos três itens (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'No modelo média-variância de Markowitz com dois ativos com risco, apresente a expressão da variância da carteira destacando o papel do coeficiente de correlação ($\\rho_{12}$) na diversificação e explique o significado econômico da Linha de Alocação de Capital (CAL) e do Teorema da Separação de Tobin após a inclusão do ativo livre de risco.',
+        points: 7,
+        keywords: [
+          'Variância: σ_p² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρ₁₂σ₁σ₂; para ρ₁₂ < 1 reduz risco abaixo da média ponderada dos desvios',
+          'Limite da diversificação: zera risco apenas se ρ₁₂ = -1; risco sistemático permanece quando n cresce pela covariância média positiva',
+          'CAL + Separação de Tobin: todos os investidores mantêm a mesma carteira tangente de risco (máximo Sharpe), ajustando aversão ao risco apenas no peso entre ativo livre de risco e carteira tangente',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Compare o CAPM tradicional com o Modelo de Precificação por Arbitragem (APT) quanto às hipóteses estruturais necessárias, à quantidade de fatores de risco sistemático e à interpretação de um ativo situado estritamente acima da Linha de Mercado de Títulos (SML, isto é, $\\alpha > 0$).',
+        points: 7,
+        keywords: [
+          'CAPM: exige equilíbrio média-variância, expectativas homogêneas e retorno explicado por 1 único fator (beta de mercado β_i) via SML',
+          'APT (Ross): fundamentado apenas na ausência de arbitragem e estrutura fatorial k-dimensional de retornos (não requer carteira de mercado observável nem normalidade estrita)',
+          'Ativo acima da SML (α > 0): oferece retorno esperado superior ao exigido pelo seu risco sistemático -> ativo SUBVALORIZADO (tende a receber compra até preço subir e retorno esperado cair à SML)',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Explique o fenômeno conhecido como "quebra de correlação" (correlation breakdown) em crises financeiras severas e indique por que ele limita a proteção de portfólios dimensionados apenas por matrizes de covariância históricas médias.',
+        points: 6,
+        keywords: [
+          'Em estresse severo / flight to safety, aversão ao risco e vendas forçadas elevam correlações entre classes de risco na cauda esquerda',
+          'Matrizes de covariância de regime normal subestimam o risco conjunto em momentos de liquidação simultânea',
+          'Solução quantitativa: alocação orientada por fatores macroeconômicos de risco + testes de estresse de correlação extrema',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) Para dois ativos arriscados com pesos $w_1 + w_2 = 1$, a variância da carteira é $\\sigma_p^2 = w_1^2 \\sigma_1^2 + w_2^2 \\sigma_2^2 + 2w_1w_2 \\rho_{12}\\sigma_1\\sigma_2$. Sempre que $\\rho_{12} < 1$, o desvio-padrão do portfólio situa-se abaixo da média ponderada dos riscos individuais — sendo possível eliminar totalmente o risco apenas no caso limite $\\rho_{12} = -1$. Em carteiras grandes, a diversificação anula o risco idiossincrático, restando o risco sistemático (covariância média). Introduzido um ativo livre de risco ($R_f$), o Teorema da Separação de Tobin demonstra que a escolha de investimento divide-se em duas decisões independentes: identificar a carteira arriscada tangente de maior Índice de Sharpe (independentemente da aversão ao risco) e combinar, ao longo da Linha de Alocação de Capital (CAL), essa carteira tangente com $R_f$ conforme a tolerância individual ao risco.',
+      '(b) O CAPM deriva de equilíbrio de média-variância com expectativas homogêneas e um único fator sistemático (a carteira de mercado, medido por $\\beta_i = \\text{Cov}(R_i, R_m)/\\text{Var}(R_m)$). Já o APT (Ross) dispensa carteira de mercado identificável e hipóteses estritas de utilidade, apoiando-se na ausência de arbitragem em carteiras bem diversificadas guiadas por múltiplos fatores macroeconômicos sistemáticos (juros, inflação, atividade). Um ativo situado acima da SML apresenta $\\alpha_i = E(R_i) - [R_f + \\beta_i(E(R_m)-R_f)] > 0$, estando subvalorizado: seu preço tende a valorizar com fluxos de compra até retornar à linha de equilíbrio.',
+      '(c) Durante crises sistêmicas agudas, o desalavancamento coordenado de fundos, chamadas de margem e aversão global ao risco geram quebra de correlação (correlation breakdown): ativos que exibiam correlação baixa ou negativa em períodos calmos passam a mover-se conjuntamente na cauda esquerda ($\\rho \\to +1$). Dimensionar reservas ou carteiras apenas por covariâncias históricas médias superestima a diversificação em estresse, exigindo decomposição por fatores de risco e cenários extremos dedicados.',
+    ],
+    checklistAntiTangenciamento: [
+      'A FGV testa obsessivamente o sinal do Alfa de Jensen no item (b): α > 0 significa ativo SUBVALORIZADO (acima da SML), e não sobrevalorizado!',
+      'Não confunda CAL/CML (eixo x = desvio-padrão total σ) com SML (eixo x = beta sistemático β).',
+      'Certifique-se de contrastar as premissas do CAPM (equilíbrio + 1 fator) com as do APT (ausência de arbitragem + k fatores).',
+    ],
+  },
+  {
+    id: 'fgv-q17',
+    code: 'Q17 · Fluxos Globais & Contágio',
+    subjectCategory: 'Finanças',
+    title: 'Ciclo Financeiro Global, Fluxos de Capitais (IDP vs. Portfólio), Contágio e Dilema de Rey',
+    subjectFocus: 'Finanças (Item 9) + Macroeconomia (Item 5) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Finanças 9: Mercados financeiros internacionais — fluxos de capitais, portfólio vs. investimento direto, condições financeiras globais, volatilidade, crises e contágio',
+      'Macroeconomia 5: Balanço de pagamentos, contas externas e regimes cambiais',
+    ],
+    cargoAttribution:
+      'Monitoramento do passivo externo e acompanhamento do balanço de pagamentos; proposição de intervenções e representação do BCB junto a órgãos governamentais e instituições internacionais (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'A globalização financeira amplia o acesso ao financiamento externo, mas submete economias emergentes a oscilações sincronizadas de liquidez internacional. Para subsidiar posicionamento do BCB em fóruns internacionais e o monitoramento do balanço de pagamentos e do passivo externo, analise tecnicamente os três pontos a seguir (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'Compare o perfil de volatilidade, prazo de maturação e risco de reversão súbita (sudden stop) entre passivos externos financiados por Investimento Direto no País (IDP) versus investimentos em carteira/portfólio e dívida externa de curto prazo.',
+        points: 7,
+        keywords: [
+          'IDP (IDE): horizonte de longo prazo, ativos físicos/participação societária de controle, compartilhamento contracíclico de risco e menor reversibilidade imediata',
+          'Portfólio (ações/renda fixa) e dívida de curto prazo: alta liquidez de saída, sensibilidade a taxas globais/VIX e risco agudo de sudden stop / rolagem',
+          'Descasamento de moedas e de prazos amplifica vulnerabilidade do passivo externo em crises',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Descreva três canais pelos quais uma crise financeira originada em um país ou mercado específico propaga-se para economias emergentes com fundamentos inicialmente sadios (contágio financeiro internacional).',
+        points: 7,
+        keywords: [
+          'Canal comercial e termos de troca (queda de demanda do parceiro ou depreciações competitivas)',
+          'Canal de investidores comuns / portfólio (efeito riqueza, chamadas de margem ou regras de risco/VaR obrigam fundos globais a vender ativos emergentes líquidos)',
+          'Reavaliação informacional / efeito despertar (wake-up call): crise em um emergente leva investidores a reprecificar riscos em países estruturalmente percebidos como semelhantes',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Apresente a tese do Dilema Financeiro Global formulada por Hélène Rey em contraste ao Trilema Clássico de Mundell, discutindo em que medida a taxa de câmbio flutuante preserva independência da política monetária diante de mudanças na liquidez global lideradas pelo Federal Reserve.',
+        points: 6,
+        keywords: [
+          'Trilema Clássico: impossível conciliar livre fluxo de capitais, câmbio fixo e autonomia monetária -> câmbio flutuante restauraria autonomia monetária',
+          'Dilema Global (Rey): ciclo financeiro global (VIX / política monetária dos EUA) co-movimenta alavancagem, preços de ativos e fluxos de crédito mesmo sob câmbio flutuante',
+          'Implicação para emergentes: câmbio flutuante amortece mas não isola plenamente juros longos/condições financeiras sem colchão de reservas e instrumentos macroprudenciais',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) Na estrutura do passivo externo do Balanço de Pagamentos, o Investimento Direto no País (IDP) caracteriza-se por vínculo produtivo duradouro e participação no controle societário: possui menor liquidez de saída em estresse e promove compartilhamento pró-cíclico de riscos (remessas de lucros caem em recessões domésticas). Em contraste, fluxos de portfólio e dívida externa de curto prazo apresentam elevada liquidez e sensibilidade instantânea à aversão global ao risco; diante de choques externos, sua saída abrupta gera episódios de parada súbita (sudden stops), pressionando drasticamente a rolagem do passivo externo e o mercado cambial.',
+      '(b) O contágio internacional propaga crises mesmo entre países sem desequilíbrios fiscais imediatos por três canais centrais: (i) canal comercial, via retração da demanda agregada do país em crise ou desvalorizações competitivas regionais; (ii) canal financeiro de carteira e investidores comuns, quando perdas em um mercado disparam chamadas de margem e gatilhos de VaR, forçando fundos globais a liquidar posições em emergentes líquidos para recompor caixa; e (iii) canal informacional ("wake-up call"), no qual o colapso de um mercado induz revisão súbita de risco para economias vistas como análogas.',
+      '(c) Enquanto o Trilema Clássico sustenta que a adoção de câmbio flutuante restaura integralmente a autonomia monetária mesmo sob livre mobilidade de capitais, a tese do Dilema Financeiro Global de Hélène Rey demonstra que o ciclo financeiro global — guiado pela política monetária do centro (Fed) e por oscilações do apetite ao risco (VIX) — sincroniza condições de crédito, alavancagem e taxas de juros longas mundialmente independentemente do regime cambial. Embora o câmbio flutuante permaneça indispensável como amortecedor real, a autonomia doméstica plena sobre condições financeiras frequentemente requer reservas cambiais sólidas e gestão prudencial de fluxos.',
+    ],
+    checklistAntiTangenciamento: [
+      'Finanças Item 9 inseriu "condições financeiras globais", "portfólio vs. IDE" e "contágio" no Perfil 2 — mantenha terminologia precisa de contas externas.',
+      'No item (b), deixe explícito o mecanismo de investidor comum / liquidação forçada por restrição de risco (VaR/margem), clássico em FGV.',
+      'No item (c), contraste claramente a tese do Trilema (câmbio flutuante isola) com o Dilema de Rey (ciclo financeiro global reduz isolamento).',
+    ],
+  },
+  {
+    id: 'fgv-q18',
+    code: 'Q18 · Bayes, LGN/TCL & Inferência',
+    subjectCategory: 'Estatística e Econometria',
+    title: 'Teorema de Bayes, Convergência Assintótica (LGN/TCL/Slutsky) e Inferência na Validação de Sinais',
+    subjectFocus: 'Estatística e Econometria (Itens 1, 2 e 3) · 20,00 pts · até 30 linhas',
+    editalTopics: [
+      'Estatística e Econometria 1: Probabilidade, esperança condicional e Teorema de Bayes',
+      'Estatística e Econometria 2: Teoria assintótica — Lei dos Grandes Números, Teorema Central do Limite, convergência em probabilidade e em distribuição',
+      'Estatística e Econometria 3: Inferência — estimação pontual e intervalar, intervalos de confiança e testes de hipóteses',
+    ],
+    cargoAttribution:
+      'Elaboração de informações econômico-financeiras, pesquisa quantitativa de sinais de alerta antecipado no SFN e validação estatística de indicadores e relatórios empíricos no BCB (Item 3.3).',
+    maxScore: 20,
+    minPassScore: 10,
+    maxLines: 30,
+    grammarPenaltyPerError: 0.25,
+    scenarioText:
+      'Na construção e validação de indicadores de alerta antecipado (early warning signals) para monitoramento econômico-financeiro e pesquisa quantitativa do BCB, os analistas utilizam modelos probabilísticos bayesianos, propriedades assintóticas de estimadores amostrais e testes de hipóteses estatísticas. Responda objetivamente aos três quesitos metodológicos abaixo (até 30 linhas):',
+    subQuestions: [
+      {
+        code: 'a',
+        prompt:
+          'Com base no Teorema de Bayes, explique por que um indicador econômico de estresse com sensibilidade de 90% ($P(S \\mid E) = 0,90$) e taxa de falso alarme moderada de 10% ($P(S \\mid \\bar{E}) = 0,10$) ainda gera majoritariamente alarmes falsos quando a probabilidade prévia do evento raro de crise é baixa ($P(E) = 2\\%$), e enuncie a Lei da Esperança Iterada ($E[E(Y \\mid X)] = E[Y]$) em predição condicional.',
+        points: 7,
+        keywords: [
+          'Cálculo exato por Bayes: P(E|S) = (0,02×0,90)/(0,02×0,90 + 0,98×0,10) = 0,018 / (0,018 + 0,098) ≈ 15,5%',
+          'Falácia da taxa-base (base-rate fallacy): confundir sensibilidade P(S|E) com probabilidade a posteriori P(E|S) ignorando baixa prevalência P(E)',
+          'Lei da Esperança Iterada (LIE): média incondicional iguala esperança das médias condicionais; E[Y|X] é o previsor de menor erro quadrático médio',
+        ],
+      },
+      {
+        code: 'b',
+        prompt:
+          'Distinga formalmente convergência em probabilidade (associada à Lei dos Grandes Números e à consistência de estimadores) de convergência em distribuição (associada ao Teorema Central do Limite), explicando o papel do Teorema de Slutsky para viabilizar testes $t$ e intervalos de confiança quando a variância populacional $\\sigma^2$ é desconhecida.',
+        points: 7,
+        keywords: [
+          'Convergência em probabilidade (plim X̄_n = μ): garante consistência do estimador (LGN fraca/forte), concentrando probabilidade no parâmetro verdadeiro',
+          'Convergência em distribuição: √n(X̄_n - μ)/σ -> N(0,1) pelo TCL permite aproximar a forma da distribuição amostral para amostras grandes mesmo com dados não normais',
+          'Teorema de Slutsky: como o estimador s_n converge em probabilidade para σ, substituir σ por s_n mantém convergência em distribuição para N(0,1) (validando ICs e estatísticas t assintóticas)',
+        ],
+      },
+      {
+        code: 'c',
+        prompt:
+          'Defina Erro Tipo I ($\\alpha$), Erro Tipo II ($\\beta$) e Poder do Teste ($1 - \\beta$), e explique por que interpretar um "p-valor = 0,03" como "há 3% de probabilidade de a hipótese nula $H_0$ ser verdadeira" configura erro metodológico grave.',
+        points: 6,
+        keywords: [
+          'Erro Tipo I (α): rejeitar H₀ quando H₀ é verdadeira; Erro Tipo II (β): não rejeitar H₀ quando H₀ é falsa; Poder = 1 - β (capacidade de detectar efeito verdadeiro)',
+          'Definição correta do p-valor: probabilidade de observar estatística ao menos tão extrema quanto a da amostra SUPONDO H₀ verdadeira (P(dado extremo | H₀), não P(H₀ | dado)!)',
+          'Interpretação falsa equipara P(D|H₀) a P(H₀|D) (inversão da condicional sem probabilidade prévia bayesiana)',
+        ],
+      },
+    ],
+    modelAnswer: [
+      '(a) Aplicando o Teorema de Bayes para um sinal positivo $S$ diante de evento raro $E$ com probabilidade a priori $P(E) = 0,02$, tem-se $P(E \\mid S) = \\frac{P(S \\mid E)P(E)}{P(S \\mid E)P(E) + P(S \\mid \\bar{E})P(\\bar{E})} = \\frac{0,90 \\times 0,02}{0,90 \\times 0,02 + 0,10 \\times 0,98} = \\frac{0,018}{0,116} \\approx 15,5\\%$. Logo, cerca de 84,5% dos sinais disparados são falsos positivos — confundir $P(S \\mid E)=90\\%$ com $P(E \\mid S)$ caracteriza a falácia da taxa-base. Quanto à predição, a Lei da Esperança Iterada ($E[E(Y \\mid X)] = E[Y]$) garante não viesamento da expectativa condicional, sendo $E(Y \\mid X)$ o melhor previsor de $Y$ sob perda quadrática.',
+      '(b) Convergência em probabilidade ($X_n \\xrightarrow{p} \\mu$) significa que, para qualquer $\\varepsilon > 0$, $P(|X_n - \\mu| > \\varepsilon) \\to 0$ quando $n \\to \\infty$; pela Lei dos Grandes Números, ela fundamenta a consistência pontual de estimadores. Já a convergência em distribuição ($Y_n \\xrightarrow{d} Y$) indica que a função de distribuição acumulada de $Y_n$ converge à de $Y$ nos pontos de continuidade — sendo o núcleo do Teorema Central do Limite ($\\sqrt{n}(\\bar{X}_n - \\mu)/\\sigma \\xrightarrow{d} N(0,1)$). Como $\\sigma$ populacional é desconhecida na prática, usa-se o desvio amostral consistente $S_n \\xrightarrow{p} \\sigma$: pelo Teorema de Slutsky, o quociente $\\sqrt{n}(\\bar{X}_n - \\mu)/S_n$ preserva convergência assintótica para $N(0,1)$, legitimando testes de hipóteses e intervalos de confiança em grandes amostras.',
+      '(c) Em testes de hipóteses, o Erro Tipo I ($\\alpha$) ocorre ao rejeitar $H_0$ verdadeira (falso alarme), o Erro Tipo II ($\\beta$) ao deixar de rejeitar $H_0$ falsa, e o Poder ($1-\\beta$) mensura a probabilidade de detectar corretamente um desvio real. Dizer que p-valor = 0,03 significa "3% de chance de $H_0$ ser verdadeira" é falacioso na estatística frequentista (inversão da condicional): na verdade, o p-valor representa $P(\\text{estatística } \\ge \\text{observada} \\mid H_0 \\text{ verdadeira})$, ou seja, uma probabilidade condicional supondo $H_0$ válida, e não $P(H_0 \\mid \\text{amostra})$.',
+    ],
+    checklistAntiTangenciamento: [
+      'Econometria & Estatística dobrou de peso (20/60 pts no Perfil 2) — itens 1, 2 e 3 podem cair tanto na objetiva quanto em alíneas metodológicas.',
+      'No item (a), apresente a conta numérica explícita (~15,5%) para demonstrar domínio técnico total.',
+      'No item (c), nunca escreva que α = p-valor; α é o nível de significância fixado ex ante, e p-valor é o menor α ao qual H₀ seria rejeitada na amostra.',
+    ],
+  },
 ];
