@@ -1,13 +1,28 @@
 [
   {
-    "id": "v1.5.4",
+    "id": "v1.5.5",
     "ref": "main",
+    "tag": "v1.5.5",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
+    "title": "Banco Discursivo FGV 100% Alinhado ao Edital (Item 11.7 · Perfil 2)",
+    "summary": "Substituído e ampliado o banco de discursivas FGV para 9 estudos de caso inéditos (20 pts · 30 linhas · mín. 10 pts pelo Item 11.9) cobrindo exclusivamente o Anexo I do Perfil 2 (Macro, Micro, Finanças e Econometria) vinculados às atribuições legais do Auditor (Item 3.3 / Lei 9.650/98), removendo temas externos como COSIF e LGPD.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "9 questões discursivas inéditas no padrão FGV / Item 11.7: 3 de Macroeconomia, 1 de Microeconomia, 3 de Finanças e 2 de Estatística e Econometria — todas valendo 20,00 pts, com até 30 linhas e mínimo eliminatório de 10,00 pts.",
+      "Filtro por disciplina na Oficina Discursiva, quadro explícito de atribuição do cargo (Item 3.3) e tópicos do Anexo I em cada questão, indicador instantâneo de aprovação/eliminação pelo Item 11.9 e respostas-modelo diretas."
+    ]
+  },
+  {
+    "id": "v1.5.4",
+    "ref": "3ade149",
     "tag": "v1.5.4",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
     "title": "Foco Exclusivo na Ampla Concorrência (6 Vagas Imediatas · Perfil 2)",
     "summary": "Atualizados os cards de vagas imediatas do Perfil 2 — Política Econômica no Painel & Plano e na aba Edital 2026/27 para exibir exclusivamente as 6 vagas imediatas da Ampla Concorrência (mantendo o quadro geral completo apenas na tabela do Item 3.1).",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Cards e destaques de vagas imediatas do Perfil 2 ajustados para exibir exclusivamente '6 vagas imediatas' (Ampla Concorrência em Brasília) e corte de 30 discursivas."

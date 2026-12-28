@@ -1,4 +1,4 @@
-# Histórico Completo das Entregas (`v1.0.0` → `v1.5.4`)
+# Histórico Completo das Entregas (`v1.0.0` → `v1.5.5`)
 
 Registro consolidado de tudo o que foi construído nesta jornada, incluindo decisões de produto e referências de commit/tag no repositório `matheusdero/Bacen2027`.
 
@@ -25,4 +25,5 @@ Registro consolidado de tudo o que foi construído nesta jornada, incluindo deci
 | **v1.5.1** | `v1.5.1` · `6436da3` | **Polimento Modo Noturno, KaTeX (FGV/Edital) e Acessibilidade Mobile**: correção completa de contrastes em `[data-theme="noturno"]` (`edital-code-tag`, `coach-callout`, `trap-box`, `checklist-box`, `badge-subj`, `level-*`, `outcome-*`), correção de KaTeX (`FGV #11/#23` e `<MathText />` em `EditalOficialView` / Grupo 03), espaçamento `subtitle-right`, remoção de `<main>` aninhado e placeholders mobile. |
 | **v1.5.2** | `v1.5.2` · `1eee3e5` | **Link Direto para o PDF do Edital nº 1/2026**: acesso direto ao PDF completo na aba `Edital 2026/27` (`Acessar Edital nº 1/2026 Completo (PDF)`) e no Grupo 01 do `Painel & Plano` (junto ao portal FGV). |
 | **v1.5.3** | `v1.5.3` · `2c5a7be` | **Contador Dinâmico até a Prova (`11/04/2027`)**: `examCountdown.ts` + `ExamCountdown.tsx` atualizados segundo a segundo (horário de Brasília) no Hero/Cronograma do `Edital 2026/27` e no Grupo 01 do `Painel & Plano`, exibindo dias restantes, fins de semana completos de estudo e dias úteis. |
-| **v1.5.4** | `v1.5.4` | **Foco Exclusivo em Ampla Concorrência (`6` Vagas Imediatas no Perfil 2)**: cards de destaque em `Edital 2026/27` e `Painel & Plano` ajustados para exibir apenas as `6 vagas imediatas` de AC em Política Econômica (Brasília). |
+| **v1.5.4** | `v1.5.4` · `3ade149` | **Foco Exclusivo em Ampla Concorrência (`6` Vagas Imediatas no Perfil 2)**: cards de destaque em `Edital 2026/27` e `Painel & Plano` ajustados para exibir apenas as `6 vagas imediatas` de AC em Política Econômica (Brasília). |
+| **v1.5.5** | `v1.5.5` | **Banco Discursivo FGV Exclusivo do Perfil 2 + Atribuições do Cargo (Item 11.7)**: `9` estudos de caso inéditos (`20 pts · 30 linhas · mín. 10 pts`) cobrindo apenas Macro (`3`), Micro (`1`), Finanças (`3`) e Econometria (`2`) ligados ao Art. 3º da Lei nº 9.650/1998, com filtro por disciplina e verificador do Item 11.9. |

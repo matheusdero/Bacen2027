@@ -252,12 +252,22 @@ export interface FgvDiscursiveSubQuestion {
   keywords: string[];
 }
 
+export type Perfil2DiscursiveSubject =
+  | 'Macroeconomia'
+  | 'Microeconomia'
+  | 'Finanças'
+  | 'Estatística e Econometria';
+
 export interface FgvDiscursiveTask {
-  id: 'fgv-q1' | 'fgv-q2' | 'fgv-q3';
+  id: string;
   code: string;
+  subjectCategory: Perfil2DiscursiveSubject;
   title: string;
   subjectFocus: string;
+  editalTopics: string[];
+  cargoAttribution: string;
   maxScore: number;
+  minPassScore: number;
   maxLines: number;
   grammarPenaltyPerError: number;
   scenarioText: string;

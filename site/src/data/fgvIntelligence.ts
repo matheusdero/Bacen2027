@@ -114,8 +114,8 @@ export const FGV_SUBJECT_SHIFTS: Record<SubjectId, SubjectFgvShift> = {
   },
   discursivas: {
     highShift: true,
-    badge: 'Alíneas de 20–30 linhas',
-    tip: 'FGV costuma dividir em itens (a, b, c) com limite curto de linhas e desconto direto por erro gramatical; objetividade técnica vale mais que volume.',
+    badge: '2 questões · 30 linhas (20 pts)',
+    tip: 'No Edital nº 1/2026 (Perfil 2), são 2 questões técnicas de até 30 linhas (20 pts cada, mín. 10 em cada) cobrando apenas Específicas ligadas às atribuições do cargo (Item 11.7).',
   },
 };
 
