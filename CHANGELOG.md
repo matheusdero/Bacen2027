@@ -1,12 +1,16 @@
 # Changelog — Bacen 2027 · Plataforma do Treinador
 
-Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`, `v1.5.3`, `v1.5.4`, `v1.5.5`).
+Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`, `v1.5.3`, `v1.5.4`, `v1.5.5`, `v1.5.6`).
 
 Quando uma versão é marcada com `"archive": true` em `site/src/data/versions.json`, o workflow do GitHub Pages compila e mantém essa versão viva em `/Bacen2027/versions/<id>/` em paralelo à versão atual na raiz `/Bacen2027/`, compartilhando o mesmo progresso salvo (`localStorage` + GitHub Gist).
 
 ---
 
-## [v1.5.5] — 2026-12-28 · Banco Discursivo FGV Exclusivo do Perfil 2 + Atribuições do Cargo (Item 11.7)
+## [v1.5.6] — 2026-12-28 · Modo Sem Spoiler & Comparação Pós-Resposta na Discursiva FGV
+- Ocultados por padrão os **termos esperados no espelho**, o **checklist anti-tangenciamento** e a **resposta-modelo FGV** enquanto você redige na folha de rascunho ([FgvDiscursivePanel.tsx](site/src/components/FgvDiscursivePanel.tsx)).
+- Adicionado botão discreto abaixo do rascunho para revelar o painel comparativo **Sua Resposta × Resposta Esperada pela FGV** lado a lado, junto aos termos-chave por alínea e à autoavaliação de nota pelo Item 11.9 (ocultado automaticamente ao trocar de questão).
+
+## [v1.5.5] — 2026-12-28 · Banco Discursivo FGV Exclusivo do Perfil 2 + Atribuições do Cargo (Item 11.7) (`034c59a`)
 - Banco [discursivasFgv.ts](site/src/data/discursivasFgv.ts) reformulado e ampliado para **9 questões discursivas inéditas** nos moldes exatos do **Edital nº 1/2026 (Itens 11.1, 11.7 e 11.9)** — **20,00 pontos**, até **30 linhas**, mínimo eliminatório de **10,00 pontos**, contemplando **apenas Conhecimentos Específicos do Anexo I (Perfil 2: Macro, Micro, Finanças e Econometria)** explicitamente vinculados às **atribuições do Auditor (Item 3.3 / Lei nº 9.650/1998)** (removidos conteúdos externos como COSIF e LGPD).
 - Oficina [FgvDiscursivePanel.tsx](site/src/components/FgvDiscursivePanel.tsx) atualizada com filtro por disciplina, quadro de vínculo legal e programático, e simulador de aprovação/eliminação pelo Item 11.9.
 

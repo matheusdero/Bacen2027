@@ -1,13 +1,28 @@
 [
   {
-    "id": "v1.5.5",
+    "id": "v1.5.6",
     "ref": "main",
+    "tag": "v1.5.6",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
+    "title": "Modo Sem Spoiler na Discursiva FGV + Botão de Comparação Pós-Resposta",
+    "summary": "Ocultados por padrão os termos esperados, checklist e resposta-modelo na Oficina Discursiva FGV antes de responder; adicionado botão discreto abaixo da folha de rascunho para revelar a resposta esperada pela FGV e comparar lado a lado com o texto escrito pelo candidato.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Modo sem spoiler na Oficina Discursiva FGV: termos esperados no espelho, checklist e resposta-modelo permanecem ocultos enquanto você redige sua resposta.",
+      "Botão discreto abaixo da folha de rascunho abre o comparativo lado a lado ('Sua Resposta' × 'Resposta Esperada pela FGV'), termos-chave por alínea e simulador de nota Item 11.9."
+    ]
+  },
+  {
+    "id": "v1.5.5",
+    "ref": "034c59a",
     "tag": "v1.5.5",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
     "title": "Banco Discursivo FGV 100% Alinhado ao Edital (Item 11.7 · Perfil 2)",
     "summary": "Substituído e ampliado o banco de discursivas FGV para 9 estudos de caso inéditos (20 pts · 30 linhas · mín. 10 pts pelo Item 11.9) cobrindo exclusivamente o Anexo I do Perfil 2 (Macro, Micro, Finanças e Econometria) vinculados às atribuições legais do Auditor (Item 3.3 / Lei 9.650/98), removendo temas externos como COSIF e LGPD.",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "9 questões discursivas inéditas no padrão FGV / Item 11.7: 3 de Macroeconomia, 1 de Microeconomia, 3 de Finanças e 2 de Estatística e Econometria — todas valendo 20,00 pts, com até 30 linhas e mínimo eliminatório de 10,00 pts.",
