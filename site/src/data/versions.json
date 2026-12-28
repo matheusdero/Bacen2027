@@ -1,13 +1,27 @@
 [
   {
-    "id": "v1.5.3",
+    "id": "v1.5.4",
     "ref": "main",
+    "tag": "v1.5.4",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
+    "title": "Foco Exclusivo na Ampla Concorrência (6 Vagas Imediatas · Perfil 2)",
+    "summary": "Atualizados os cards de vagas imediatas do Perfil 2 — Política Econômica no Painel & Plano e na aba Edital 2026/27 para exibir exclusivamente as 6 vagas imediatas da Ampla Concorrência (mantendo o quadro geral completo apenas na tabela do Item 3.1).",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Cards e destaques de vagas imediatas do Perfil 2 ajustados para exibir exclusivamente '6 vagas imediatas' (Ampla Concorrência em Brasília) e corte de 30 discursivas."
+    ]
+  },
+  {
+    "id": "v1.5.3",
+    "ref": "2c5a7be",
     "tag": "v1.5.3",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2",
     "title": "Contador Dinâmico da Prova (Dias, Fins de Semana & Regressiva ao Vivo)",
     "summary": "Adicionado contador regressivo em tempo real no campo de data da prova (11/04/2027) no Painel & Plano e na aba Edital 2026/27, exibindo dias corridos restantes, fins de semana completos de estudo, dias úteis e relógio ao vivo.",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Novo utilitário examCountdown.ts e componente ExamCountdown atualizado segundo a segundo (horário oficial de Brasília) com contagem exata de dias corridos, fins de semana completos (Sáb + Dom antes da prova), sábados/véspera e dias úteis."

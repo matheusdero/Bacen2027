@@ -353,8 +353,8 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             <p className="hero-subtitle">
               Edital oficial publicado no DOU de 28/12/2026: provas prováveis em{' '}
               <strong>11/04/2027</strong>, inscrições de <strong>04/01 a 04/02/2027</strong> e{' '}
-              <strong>10 vagas imediatas em Política Econômica (Brasília)</strong>. Base Cebraspe
-              2024 preservada integralmente para treino conceitual e histórico.
+              <strong>6 vagas imediatas na Ampla Concorrência em Política Econômica (Brasília)</strong>.
+              Base Cebraspe 2024 preservada integralmente para treino conceitual e histórico.
             </p>
             <button
               type="button"
@@ -365,7 +365,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               <ScrollText size={14} />
               <span>
                 <strong>Edital nº 1/2026 (FGV):</strong> Prova <strong>11/04/2027</strong> · Perfil
-                2: <strong>10 vagas (6 AC · 3 PPP · 1 PcD)</strong> · Ver Edital &amp; Conteúdo →
+                2 (AC): <strong>6 vagas imediatas</strong> · Corte 30 discursivas →
               </span>
             </button>
           </div>
@@ -528,10 +528,10 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             </div>
 
             <div className="auth-stat-tile highlight-fgv">
-              <div className="auth-stat-label">Perfil 2 (Economia · FGV)</div>
-              <div className="auth-stat-value">10 vagas (BSB)</div>
+              <div className="auth-stat-label">Vagas Imediatas · Perfil 2 (AC · BSB)</div>
+              <div className="auth-stat-value">6 vagas imediatas</div>
               <div className="auth-stat-meta">
-                6 AC · 3 PPP · 1 PcD · Corte 30 discursivas AC
+                Ampla Concorrência · Corte de 30 discursivas corrigidas
               </div>
             </div>
           </div>

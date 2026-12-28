@@ -232,10 +232,10 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
           </div>
 
           <div className="kpi-card e26-kpi-warn">
-            <div className="kpi-label">Perfil 2 · Política Econômica (BSB)</div>
-            <div className="kpi-value">10 vagas imediatas</div>
+            <div className="kpi-label">Vagas Imediatas · Perfil 2 (AC · BSB)</div>
+            <div className="kpi-value">6 vagas imediatas</div>
             <div className="kpi-meta">
-              6 AC · 3 Pretos/Pardos · 1 PcD · Corte discursiva: 30 AC
+              Ampla Concorrência (Política Econômica) · Corte discursiva: 30 AC
             </div>
           </div>
 
@@ -300,7 +300,7 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
               Foco cirúrgico no <strong>Perfil 2 — Política Econômica</strong> (Brasília/DF)
             </span>
           </div>
-          <span className="badge badge-warn">Menor nº de vagas: 10 imediatas + CR</span>
+          <span className="badge badge-warn">Ampla Concorrência: 6 vagas imediatas · Corte 30</span>
         </div>
 
         <div className="e26-profile2-spotlight">
