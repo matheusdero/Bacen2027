@@ -551,11 +551,12 @@ export const QuestionLabView: React.FC<QuestionLabViewProps> = ({
                 Item {currentQuestion.id} · {currentQuestion.prova}
               </span>
               <span
-                className="badge"
-                style={{
-                  backgroundColor: `${subject?.accentColor ?? '#2563eb'}18`,
-                  color: subject?.accentColor ?? '#2563eb',
-                }}
+                className="badge badge-subj"
+                style={
+                  {
+                    '--subj-accent': subject?.accentColor ?? '#2563eb',
+                  } as React.CSSProperties
+                }
               >
                 {subject?.name}
               </span>

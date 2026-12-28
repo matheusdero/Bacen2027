@@ -56,6 +56,7 @@ import {
   TrainerProfile,
 } from '../types';
 import { EvolutionTimelineCard } from './EvolutionTimelineCard';
+import { MathText } from './MathText';
 import { StudyConsistencyCard } from './StudyConsistencyCard';
 
 type DashboardGroupId = 'alvo' | 'evolucao' | 'plano' | 'perfil';
@@ -1002,7 +1003,9 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                         >
                           {FGV_SUBJECT_SHIFTS[row.subject.id].badge}
                         </span>{' '}
-                        <span>{FGV_SUBJECT_SHIFTS[row.subject.id].tip}</span>
+                        <span>
+                          <MathText text={FGV_SUBJECT_SHIFTS[row.subject.id].tip} />
+                        </span>
                       </div>
                     )}
                   </td>
@@ -1057,11 +1060,12 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
               <div key={topic.id} className="priority-topic-card">
                 <div className="ptc-top">
                   <span
-                    className="badge"
-                    style={{
-                      backgroundColor: `${subj?.accentColor ?? '#2563eb'}18`,
-                      color: subj?.accentColor ?? '#2563eb',
-                    }}
+                    className="badge badge-subj"
+                    style={
+                      {
+                        '--subj-accent': subj?.accentColor ?? '#2563eb',
+                      } as React.CSSProperties
+                    }
                   >
                     {subj?.shortName} · {topic.level}
                   </span>

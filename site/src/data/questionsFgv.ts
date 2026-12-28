@@ -479,7 +479,7 @@ export const FGV_QUESTIONS: FgvQuestionItem[] = [
     topicId: 'fe-2',
     editalRef: 'Fundamentos Macro I.2–I.4 · Multiplicador Monetário e Compulsório',
     command:
-      'Suponha que o público mantenha razão papel-moeda em poder do público sobre meios de pagamento ($c = PMPP/M1$) constante igual a $0,20$, e os bancos mantenham encaixes totais (compulsório + voluntário) sobre depósitos à vista igual a $r = 0,25$. Se a base monetária for mantida constante em $B = \\text{R\\$ } 200\\text{ bi}$ e o BCB elevar $r$ para $0,50$, os meios de pagamento ($M1$) passarão de:',
+      'Suponha que o público mantenha razão papel-moeda em poder do público sobre meios de pagamento ($c = PMPP/M1$) constante igual a $0,20$, e os bancos mantenham encaixes totais (compulsório + voluntário) sobre depósitos à vista igual a $r = 0,25$. Se a base monetária for mantida constante em R$ $B = 200\\text{ bi}$ e o BCB elevar $r$ para $0,50$, os meios de pagamento ($M1$) passarão de:',
     options: [
       { letter: 'A', text: 'R$ 500 bi para R$ 250 bi.', trapNote: 'Aplicou $m = 1/r$ ignorando $c = 0,20$ em poder do público.' },
       { letter: 'B', text: 'R$ 500 bi para R$ 333,33 bi.', trapNote: 'GABARITO! $m_1 = \\frac{1}{0,20 + 0,25(0,80)} = \\frac{1}{0,40} = 2,5 \\Rightarrow M1_1 = 500$; $m_2 = \\frac{1}{0,20 + 0,50(0,80)} = \\frac{1}{0,60} = 5/3 \\Rightarrow M1_2 = 1000/3 \\approx 333,33$.' },
@@ -494,7 +494,7 @@ export const FGV_QUESTIONS: FgvQuestionItem[] = [
       'Fórmula do multiplicador $m = \\frac{1}{c + r(1 - c)}$',
     ],
     quickVerdict:
-      'Alternativa B — $m$ cai de $2,50$ para $1,667$, reduzindo $M1$ de R\\$ 500 bi para R\\$ 333,33 bi sem alteração da base monetária.',
+      'Alternativa B — $m$ cai de $2,50$ para $1,667$, reduzindo $M1$ de R$ 500 bi para R$ 333,33 bi sem alteração da base monetária.',
     solutionSteps: [
       'Com $c = PMPP/M1$ e $d = DV/M1 = 1 - c$: $B = [c + r(1-c)] M1 \\Rightarrow m = \\frac{1}{c + r(1-c)}$.',
       'Situação inicial ($r = 0,25$): $m_1 = \\frac{1}{0,20 + 0,25 \\times 0,80} = \\frac{1}{0,40} = 2,5 \\Rightarrow M1_1 = 2,5 \\times 200 = 500$.',
@@ -903,7 +903,7 @@ export const FGV_QUESTIONS: FgvQuestionItem[] = [
     topicId: 'fin-6',
     editalRef: 'Finanças 6 · Renda Fixa, Duration Modificada e Convexidade',
     command:
-      'Uma LTN (título prefixado zero-cupom) negocia ao preço unitário $PU = \\text{R\\$ } 1.000,00$ com taxa de retorno efetiva anual $y = 10\\%$ a.a. e Duration de Macaulay $D = 4,4\\text{ anos}$. Considerando apenas a aproximação linear de 1ª ordem pela Duration Modificada para uma elevação paralela da curva de juros de $+50\\text{ pontos-base}$ ($+0,50\\%$), a variação percentual aproximada do PU e o efeito qualitativo se incluíssemos a convexidade positiva seriam:',
+      'Uma LTN (título prefixado zero-cupom) negocia ao preço unitário de R$ $PU = 1.000,00$ com taxa de retorno efetiva anual $y = 10\\%$ a.a. e Duration de Macaulay $D = 4,4\\text{ anos}$. Considerando apenas a aproximação linear de 1ª ordem pela Duration Modificada para uma elevação paralela da curva de juros de $+50\\text{ pontos-base}$ ($+0,50\\%$), a variação percentual aproximada do PU e o efeito qualitativo se incluíssemos a convexidade positiva seriam:',
     options: [
       {
         letter: 'A',

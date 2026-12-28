@@ -290,7 +290,7 @@ export const FgvQuestionLabPanel: React.FC<FgvQuestionLabPanelProps> = ({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar tema FGV (ex.: Taylor, Res. 4.966, Bayes, Cobb-Douglas, Hausman)..."
+              placeholder="Buscar tema FGV (Taylor, Bayes...)"
             />
           </div>
 
@@ -376,11 +376,12 @@ export const FgvQuestionLabPanel: React.FC<FgvQuestionLabPanelProps> = ({
                 FGV #{currentQuestion.id} · {currentQuestion.prova}
               </span>
               <span
-                className="badge"
-                style={{
-                  backgroundColor: `${subject?.accentColor ?? '#2563eb'}18`,
-                  color: subject?.accentColor ?? '#2563eb',
-                }}
+                className="badge badge-subj"
+                style={
+                  {
+                    '--subj-accent': subject?.accentColor ?? '#2563eb',
+                  } as React.CSSProperties
+                }
               >
                 {subject?.name}
               </span>

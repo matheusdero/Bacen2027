@@ -1,13 +1,29 @@
 [
   {
-    "id": "v1.5.0",
+    "id": "v1.5.1",
     "ref": "main",
+    "tag": "v1.5.1",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2",
+    "title": "Polimento Noturno, KaTeX (FGV/Edital) e Acessibilidade",
+    "summary": "Correção completa de contrastes no Modo Noturno (badges, caixas de alerta, códigos do edital e filtros), renderização matemática KaTeX em todas as notas do Perfil 2 e questões FGV #11/#23, espaçamento entre títulos e subtítulos e placeholder compacto para celular.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Modo Noturno corrigido com alto contraste em .coach-callout, .trap-box, .checklist-box, .edital-code-tag, .level-*, .badge-subj, .badge-info/.warn/.accent, .outcome-* e .prereq-strip.",
+      "Correção de KaTeX ($R\\$ $ fora dos delimitadores de matemática) nas questões FGV #11 e #23 e aplicação de MathText em EditalOficialView e nas dicas FGV do Grupo 03 do Painel.",
+      "Espaçamento vertical entre títulos (h2) e .subtitle-right, remoção de landmark <main> aninhado em Todo o Conteúdo e placeholders otimizados para celular."
+    ]
+  },
+  {
+    "id": "v1.5.0",
+    "ref": "510ebdf",
     "tag": "v1.5.0",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2",
     "title": "Edital Oficial nº 1/2026 (FGV) & Aba Exclusiva Perfil 2 — Economia",
     "summary": "Integra integralmente o Edital nº 1/2026 (DOU de 28/12/2026 · Banca FGV) com nova aba dedicada ao Edital focada no Perfil 2 — Política Econômica (10 vagas, conteúdo programático oficial, pesos 20/20 em Macro e Econometria, Inglês 8 pts e saída do COSIF), mantendo toda a base Cebraspe 2024 + módulos FGV A–E preservados.",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "Nova aba Edital 2026/27 (EditalOficialView): cronograma oficial (inscrições 04/01–04/02/2027, prova provável 11/04/2027), quadro de vagas por perfil/praça, alerta crítico sobre as 10 vagas (6 AC) e 30 discursivas do Perfil 2 (Política Econômica), comparativo completo 2024 → 2026/27, conteúdo programático verticalizado checável e calculadora de Títulos (0–10 pts).",

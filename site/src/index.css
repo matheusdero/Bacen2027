@@ -471,6 +471,11 @@ textarea {
   color: var(--text-subtle);
 }
 
+.card-header > div .subtitle-right {
+  display: block;
+  margin-top: 0.24rem;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -596,6 +601,11 @@ textarea {
 .badge-accent {
   background: #ede9fe;
   color: #5b21b6;
+}
+
+.badge-subj {
+  background-color: color-mix(in srgb, var(--subj-accent, var(--primary)) 12%, transparent);
+  color: var(--subj-accent, var(--primary));
 }
 
 .level-badge {
@@ -1216,6 +1226,7 @@ textarea {
 .tli-code {
   font-size: 0.74rem;
   font-weight: 800;
+  color: var(--subj-accent, var(--primary));
 }
 
 .tli-title {
@@ -2736,7 +2747,8 @@ textarea {
   display: inline-block;
   padding: 2px 7px;
   border-radius: 5px;
-  background: #e2e8f0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
   color: var(--navy);
   font-size: 0.73rem;
   font-weight: 700;
@@ -4413,9 +4425,110 @@ textarea {
   border-color: rgba(248, 113, 113, 0.42);
 }
 
-[data-theme='noturno'] .badge-violet {
+[data-theme='noturno'] .badge-violet,
+[data-theme='noturno'] .badge-accent {
   background: rgba(139, 92, 246, 0.22);
   color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+[data-theme='noturno'] .badge-info {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.38);
+}
+
+[data-theme='noturno'] .badge-warn {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.38);
+}
+
+[data-theme='noturno'] .badge-subj {
+  background-color: color-mix(in srgb, var(--subj-accent, var(--primary)) 24%, transparent);
+  color: color-mix(in srgb, var(--subj-accent, var(--primary)) 56%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--subj-accent, var(--primary)) 42%, transparent);
+}
+
+[data-theme='noturno'] .tli-code {
+  color: color-mix(in srgb, var(--subj-accent, var(--primary)) 58%, #ffffff);
+}
+
+[data-theme='noturno'] .level-Basico {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.38);
+}
+
+[data-theme='noturno'] .level-Intermediario {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.38);
+}
+
+[data-theme='noturno'] .level-Avancado {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.38);
+}
+
+[data-theme='noturno'] .coach-callout {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #fde68a;
+}
+
+[data-theme='noturno'] .coach-callout strong {
+  color: #fef3c7;
+}
+
+[data-theme='noturno'] .trap-box {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(248, 113, 113, 0.38);
+  color: var(--text);
+}
+
+[data-theme='noturno'] .trap-box h3 {
+  color: #fca5a5;
+}
+
+[data-theme='noturno'] .checklist-box {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: var(--text);
+}
+
+[data-theme='noturno'] .checklist-box h3 {
+  color: #6ee7b7;
+}
+
+[data-theme='noturno'] .outcome-correct {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+[data-theme='noturno'] .outcome-wrong {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+[data-theme='noturno'] .outcome-blank {
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+[data-theme='noturno'] .outcome-annulled {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+[data-theme='noturno'] .prereq-strip,
+[data-theme='noturno'] .prereq-box {
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+[data-theme='noturno'] .prereq-note {
+  color: #bae6fd;
 }
 
 [data-theme='noturno'] .status-nao_iniciado,

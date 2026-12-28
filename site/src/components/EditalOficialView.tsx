@@ -33,6 +33,7 @@ import {
   Perfil2SubjectWeight,
 } from '../data/edital2026';
 import { BancaId, Edital2026TitlesEstimate, SubjectId } from '../types';
+import { MathText } from './MathText';
 
 interface EditalOficialViewProps {
   checks: Record<string, boolean>;
@@ -496,7 +497,9 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
                     </span>
                   )}
                 </div>
-                <p className="e26-weight-desc">{w.changeSummary}</p>
+                <p className="e26-weight-desc">
+                  <MathText text={w.changeSummary} />
+                </p>
               </div>
             ))}
           </div>
@@ -511,7 +514,9 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
             {EDITAL_2026_SHIFTS_VS_2024.map((s, idx) => (
               <div key={idx} className={`e26-shift-card tone-${s.tone}`}>
                 <strong>{s.title}</strong>
-                <p>{s.text}</p>
+                <p>
+                  <MathText text={s.text} />
+                </p>
               </div>
             ))}
           </div>
@@ -578,7 +583,7 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar no conteúdo oficial do Perfil 2 (ex.: Ramsey, Drex, pass-through, Hausman, 12.846, Inglês)..."
+              placeholder="Buscar no Perfil 2 (Ramsey, Drex...)"
             />
           </div>
 
@@ -673,12 +678,13 @@ export const EditalOficialView: React.FC<EditalOficialViewProps> = ({
                         </div>
 
                         <div className="e26-official-text">
-                          <strong>Texto oficial do Edital (Anexo I):</strong> {entry.officialText}
+                          <strong>Texto oficial do Edital (Anexo I):</strong>{' '}
+                          <MathText text={entry.officialText} />
                         </div>
 
                         <div className="e26-entry-footer">
                           <p className="e26-entry-note">
-                            <strong>Foco FGV / Perfil 2:</strong> {entry.note}
+                            <strong>Foco FGV / Perfil 2:</strong> <MathText text={entry.note} />
                           </p>
                           {entry.linkedTopicId && entry.linkedSubjectId && (
                             <button

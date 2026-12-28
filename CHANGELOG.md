@@ -1,12 +1,17 @@
 # Changelog — Bacen 2027 · Plataforma do Treinador
 
-Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`).
+Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`).
 
 Quando uma versão é marcada com `"archive": true` em `site/src/data/versions.json`, o workflow do GitHub Pages compila e mantém essa versão viva em `/Bacen2027/versions/<id>/` em paralelo à versão atual na raiz `/Bacen2027/`, compartilhando o mesmo progresso salvo (`localStorage` + GitHub Gist).
 
 ---
 
-## [v1.5.0] — 2026-12-28 · Edital Oficial nº 1/2026 (FGV) & Aba Exclusiva Perfil 2 (Política Econômica)
+## [v1.5.1] — 2026-12-28 · Polimento Noturno, KaTeX (FGV/Edital) e Acessibilidade Mobile
+- **Correções de contraste no Modo Noturno (`[data-theme="noturno"]`):** ajuste completo para `.edital-code-tag`, `.coach-callout`, `.trap-box`, `.checklist-box`, `.level-*`, `.badge-subj`, `.tli-code`, `.badge-info`/`.badge-warn`/`.badge-accent`, `.outcome-*` e `.prereq-strip`.
+- **Renderização KaTeX completa:** corrigida a sintaxe de moeda (`R$ $...$`) nas questões FGV `#11` e `#23` ([questionsFgv.ts](site/src/data/questionsFgv.ts)) e aplicado `<MathText />` nos textos do [EditalOficialView.tsx](site/src/components/EditalOficialView.tsx) e nas dicas FGV do Grupo 03 em [TrainerDashboard.tsx](site/src/components/TrainerDashboard.tsx).
+- **Layout, semântica e celular:** espaçamento vertical corrigido entre títulos (`h2`) e `.subtitle-right`, removida tag `<main>` aninhada em [SyllabusView.tsx](site/src/components/SyllabusView.tsx) e ajustados placeholders de busca para caber sem corte em telas de `390px`.
+
+## [v1.5.0] — 2026-12-28 · Edital Oficial nº 1/2026 (FGV) & Aba Exclusiva Perfil 2 (Política Econômica) (`510ebdf`)
 - Leitura e integração completa do **Edital nº 1/2026 (DOU Seção 3 nº 243, de 28/12/2026 · Banca FGV)** mantendo intacta toda a estrutura, 120 itens e evolução histórica da base **Cebraspe 2024**:
   - **Nova aba dedicada `Edital 2026/27`** ([EditalOficialView.tsx](site/src/components/EditalOficialView.tsx), [edital2026.ts](site/src/data/edital2026.ts)): cronograma completo (`04/01–04/02/2027`, prova `11/04/2027`), quadro oficial das 100 vagas com destaque para o **Perfil 2 — Política Econômica (Brasília: 10 vagas = 6 AC · 3 PPP · 1 PcD; corte de 30 discursivas + equalização ≥ 50% feminino)**, anatomia de pesos (`Macro 20 + Econometria 20 + Micro 10 + Finanças 10` e `PT 10 + Inglês 8 + RLM 6 + Legislação/Ética 6`), lista do que entrou/saiu vs. 2024 (saída do COSIF no Perfil 2!), conteúdo programático oficial verticalizado e checável (`edital2026Checks`), e calculadora de Títulos (`0–10 pts`) + SVP + PROCAP (`92h / 12 dias`).
   - **Módulos Dual-Banca FGV 2027:** Radar Estratégico FGV + Simulador de Valor Esperado A–E ([TrainerDashboard.tsx](site/src/components/TrainerDashboard.tsx)), guias FGV nos 49 tópicos ([SyllabusView.tsx](site/src/components/SyllabusView.tsx)), filtro Foco FGV ([EditalTrackerView.tsx](site/src/components/EditalTrackerView.tsx)), **27 questões inéditas A–E** com eliminação de distratores ([FgvQuestionLabPanel.tsx](site/src/components/FgvQuestionLabPanel.tsx)), Simulado FGV cronometrado ([FgvSimulatorPanel.tsx](site/src/components/FgvSimulatorPanel.tsx)) e Oficina Discursiva por alíneas ([FgvDiscursivePanel.tsx](site/src/components/FgvDiscursivePanel.tsx)).

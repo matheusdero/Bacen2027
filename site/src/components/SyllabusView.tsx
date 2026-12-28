@@ -253,7 +253,11 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                     <div className="tli-header">
                       <span
                         className="tli-code"
-                        style={{ color: subj?.accentColor ?? '#2563eb' }}
+                        style={
+                          {
+                            '--subj-accent': subj?.accentColor ?? '#2563eb',
+                          } as React.CSSProperties
+                        }
                       >
                         {topic.code}
                       </span>
@@ -277,7 +281,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
           </div>
         </aside>
 
-        <main className="card topic-detail">
+        <section className="card topic-detail">
           {!activeTopic ? (
             <div className="empty-state">Selecione um tópico ao lado para estudar.</div>
           ) : (
@@ -285,11 +289,12 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
               <div className="lesson-top-bar">
                 <div className="lesson-badges">
                   <span
-                    className="badge"
-                    style={{
-                      backgroundColor: `${activeSubject?.accentColor ?? '#2563eb'}18`,
-                      color: activeSubject?.accentColor ?? '#2563eb',
-                    }}
+                    className="badge badge-subj"
+                    style={
+                      {
+                        '--subj-accent': activeSubject?.accentColor ?? '#2563eb',
+                      } as React.CSSProperties
+                    }
                   >
                     {activeSubject?.name} ({activeSubject?.prova})
                   </span>
@@ -515,7 +520,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
               </div>
             </div>
           )}
-        </main>
+        </section>
       </div>
     </div>
   );
