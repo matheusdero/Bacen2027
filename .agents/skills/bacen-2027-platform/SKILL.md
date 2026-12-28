@@ -10,7 +10,7 @@ description: >-
 
 # Bacen 2027 — Guia Completo da Plataforma & Workflow de Desenvolvimento
 
-Plataforma web de estudo e engenharia reversa para o concurso do **Banco Central do Brasil (Auditor — ex-Analista · Economia e Finanças)**, construída sobre os **Editais e Provas de 2024** (`P1`, `P2`, `P3`, `P4`) e atualizada com a **Autorização Oficial Bacen 2027 (Portaria MGI nº 5.508, de 03/07/2026)**.
+Plataforma web de estudo, acompanhamento do Edital e engenharia reversa para o concurso do **Banco Central do Brasil (Auditor — Perfil 2: Política Econômica)**, construída sobre a base preservada dos **Editais e Provas Cebraspe de 2024** (`P1`, `P2`, `P3`, `P4`) e atualizada com a **Autorização Oficial (Portaria MGI nº 5.508/2026)**, escolha da **Banca FGV (18/11/2026)** e o **Edital nº 1/2026 publicado em 28/12/2026**.
 
 ---
 
@@ -19,7 +19,7 @@ Plataforma web de estudo e engenharia reversa para o concurso do **Banco Central
 | Caminho | Função |
 | :--- | :--- |
 | `site/` | Aplicação **React 18 + TypeScript 5.6 + Vite 5.4 + KaTeX + Lucide** (`base: './'`). |
-| `site/src/data/` | Dados estáticos: `benchmarks2024.ts` (cortes 2024 + `BACEN_2027_AUTHORIZATION`), `syllabus.ts`, `editalChecklist.ts`, `questionsP1.ts`, `questionsP2*.ts`, `contexts.ts`, `discursivas.ts`, `versions.json`. |
+| `site/src/data/` | Dados estáticos: `edital2026.ts` (Edital nº 1/2026 oficial · Perfil 2), `fgvIntelligence.ts`, `questionsFgv.ts`, `discursivasFgv.ts`, `benchmarks2024.ts`, `syllabus.ts`, `editalChecklist.ts`, `questionsP1.ts`, `questionsP2*.ts`, `contexts.ts`, `discursivas.ts`, `versions.json`. |
 | `site/src/hooks/` | Estado (`useTrainerState.ts`), sync multi-dispositivo (`useGitHubSync.ts`), rastreador anti-ociosidade (`useStudyActivityTracker.ts`) e conforto visual (`useDisplayComfort.ts`). |
 | `site/src/components/` | Views das 6 abas, gráficos SVG, diagramas SVG, modais de Sync e Histórico de Versões. |
 | `site/src/utils/githubSync.ts` | Cliente da API de GitHub Gists Privados + identificação local de dispositivo. |
@@ -47,8 +47,8 @@ Plataforma web de estudo e engenharia reversa para o concurso do **Banco Central
 3. **Suporte obrigatório aos 4 modos de leitura:**
    - Todo CSS novo em `site/src/index.css` deve usar custom properties (`--surface`, `--surface-alt`, `--surface-subtle`, `--surface-tint`, `--border`, `--text`, `--text-muted`, `--navy`, `--primary`, `--emerald`, `--amber`, `--danger`) em vez de cores hex fixas para funcionar em **Claro**, **Claro Suave**, **Papel Quente (Sépia)** e **Noturno**.
 4. **Fidelidade aos dados oficiais:**
-   - **Regra Cebraspe:** `+1,00` (acerto), `-0,50` (erro), `0,00` (em branco), mantendo questões anuladas contabilizadas conforme gabarito oficial de 2024.
-   - **Autorização 2026/2027 (`Portaria MGI nº 5.508/2026`):** `170` vagas totais no BCB (`100` Auditor ex-Analista, `50` Técnico, `20` Procurador), edital até `03/01/2027` (previsão BCB até `30/12/2026`) e mínimo de `2 meses` até a 1ª prova. Ao sair o edital oficial 2027, arquive a última versão pré-edital antes de alterar conteúdos programáticos.
+   - **Regra Cebraspe (Base 2024 preservada):** `+1,00` (acerto), `-0,50` (erro), `0,00` (em branco), mantendo questões anuladas contabilizadas conforme gabarito oficial de 2024.
+   - **Edital nº 1/2026 (DOU Seção 3 nº 243, 28/12/2026 — Banca FGV):** `100` vagas de Auditor (`37` Supervisão, **`10` Política Econômica/Brasília** `[6 AC · 3 PPP · 1 PcD]`, `38` Inteligência de Dados, `15` Segurança Cibernética), `R$ 20.000,00`, superior em qualquer área. Inscrições `04/01/2027` (`16h`) a `04/02/2027` (`18h`, taxa `R$ 100`, GRU até `05/02`, isenção `04–06/01`), provas prováveis em **`11/04/2027`** (`8h–13h` Obj / `16h–20h` Disc). No Perfil 2: **90 questões A–E** (`30` Gerais = PT 10, Inglês 8, RLM 6, Leg/Ética 6, mín. 15; `60` Específicas = Macro 20, Micro 10, Finanças 10, Estat/Econometria 20, mín. 30; **COSIF saiu do Perfil 2**), **2 discursivas** de até 30 linhas (20 pts cada, mín. 10 em cada, **30 corrigidas na AC** + equalização de gênero ≥ 50%), **Títulos** até 10 pts (`5` Dout / `3` Mest / `1` Pós + `5` exp.), SVP (`5` anos) e PROCAP (`92h / 12 dias`). *(A versão `v1.4.0` pré-edital/pré-FGV foi congelada com `"archive": true`.)*
 5. **Base relativa do Vite:**
    - Preserve `base: './'` em `site/vite.config.ts` para que tanto a raiz `/Bacen2027/` quanto as versões arquivadas `/Bacen2027/versions/<id>/` funcionem sem caminhos quebrados.
 

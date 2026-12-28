@@ -1,14 +1,30 @@
 [
   {
-    "id": "v1.4.0",
+    "id": "v1.5.0",
     "ref": "main",
+    "tag": "v1.5.0",
+    "date": "2026-12-28",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2",
+    "title": "Edital Oficial nº 1/2026 (FGV) & Aba Exclusiva Perfil 2 — Economia",
+    "summary": "Integra integralmente o Edital nº 1/2026 (DOU de 28/12/2026 · Banca FGV) com nova aba dedicada ao Edital focada no Perfil 2 — Política Econômica (10 vagas, conteúdo programático oficial, pesos 20/20 em Macro e Econometria, Inglês 8 pts e saída do COSIF), mantendo toda a base Cebraspe 2024 + módulos FGV A–E preservados.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Nova aba Edital 2026/27 (EditalOficialView): cronograma oficial (inscrições 04/01–04/02/2027, prova provável 11/04/2027), quadro de vagas por perfil/praça, alerta crítico sobre as 10 vagas (6 AC) e 30 discursivas do Perfil 2 (Política Econômica), comparativo completo 2024 → 2026/27, conteúdo programático verticalizado checável e calculadora de Títulos (0–10 pts).",
+      "Módulos Dual-Banca FGV preservados sem alterar a base Cebraspe 2024: Radar Estratégico FGV, Simulador de Valor Esperado A–E, guias Padrão FGV nos 49 tópicos, 27 questões inéditas A–E com ferramenta de riscar distratores, Simulado FGV por ritmo e Oficina Discursiva por alíneas (30 linhas).",
+      "Congelamento automático da edição v1.4.0 (cc53406) pré-edital/pré-FGV em /versions/v1.4.0/."
+    ]
+  },
+  {
+    "id": "v1.4.0",
+    "ref": "cc53406",
     "tag": "v1.4.0",
     "date": "2026-11-15",
     "edition": "Autorizado 2026 (Base 2024)",
     "title": "Sistema de Rodadas & Histórico de Tentativas por Questão",
     "summary": "Permite refazer a prova completa do zero em novas rodadas (Rodada 1, Rodada 2...) sem apagar respostas anteriores, anotações pessoais ou marcos, com detecção de evolução (Erro → Acerto) e regressão (Acerto → Erro) por questão.",
-    "isCurrent": true,
-    "archive": false,
+    "isCurrent": false,
+    "archive": true,
     "changes": [
       "Botão Nova Rodada em Branco em Questões + Aulas e no Simulado 2024 com confirmação segura: arquiva o placar completo da rodada atual (e um marco na Evolução Temporal) antes de limpar os cartões.",
       "Histórico cronológico por item (sem spoiler antes de responder), indicando Evolução, Regressão, Reincidência ou Acerto Mantido em comparação às rodadas anteriores.",

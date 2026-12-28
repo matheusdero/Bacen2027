@@ -11,16 +11,27 @@ import {
 } from 'lucide-react';
 import { DISCURSIVAS_2024 } from '../data/discursivas';
 import { EXAM_BENCHMARKS_2024 } from '../data/benchmarks2024';
+import { BancaId } from '../types';
+import { BancaSwitcherBar } from './BancaSwitcherBar';
+import { FgvDiscursivePanel } from './FgvDiscursivePanel';
 import { MathText } from './MathText';
 
 interface DiscursiveWorkshopViewProps {
+  activeBanca: BancaId;
+  onChangeBanca: (banca: BancaId) => void;
   drafts: Record<'P3' | 'P4', string>;
   onSaveDraft: (part: 'P3' | 'P4', text: string) => void;
+  fgvDrafts: Record<string, string>;
+  onSaveFgvDraft: (taskId: string, text: string) => void;
 }
 
 export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
+  activeBanca,
+  onChangeBanca,
   drafts,
   onSaveDraft,
+  fgvDrafts,
+  onSaveFgvDraft,
 }) => {
   const [selectedId, setSelectedId] = useState<'P3' | 'P4'>('P3');
   const [showOfficialPattern, setShowOfficialPattern] = useState(true);
@@ -74,7 +85,20 @@ export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
 
   return (
     <div className="view-stack">
-      <section className="card">
+      <BancaSwitcherBar
+        activeBanca={activeBanca}
+        onChangeBanca={onChangeBanca}
+        cebraspeLabel="Provas Oficiais 2024 · Cebraspe (P3 / P4)"
+        cebraspeMeta="40 e 80 linhas · Fórmula NC − k·NE/TL"
+        fgvLabel="Oficina Padrão FGV 2027 (Estudos de Caso)"
+        fgvMeta="Alíneas a/b/c · 20–30 linhas · Desconto direto"
+      />
+
+      {activeBanca === 'fgv' ? (
+        <FgvDiscursivePanel drafts={fgvDrafts} onSaveDraft={onSaveFgvDraft} />
+      ) : (
+        <>
+          <section className="card">
         <div className="card-header">
           <div>
             <span className="eyebrow">Turno da Tarde · 4h · Peso 80,00 pontos (40% do Concurso!)</span>
@@ -360,6 +384,8 @@ export const DiscursiveWorkshopView: React.FC<DiscursiveWorkshopViewProps> = ({
           </div>
         </section>
       </div>
+        </>
+      )}
     </div>
   );
 };

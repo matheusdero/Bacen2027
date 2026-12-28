@@ -216,6 +216,83 @@ export type SyncStateStatus =
   | 'conflict'
   | 'error';
 
+export type BancaId = 'cebraspe' | 'fgv';
+
+export type FgvOptionLetter = 'A' | 'B' | 'C' | 'D' | 'E';
+
+export interface FgvOptionExplanation {
+  letter: FgvOptionLetter;
+  text: string;
+  trapNote: string;
+}
+
+export interface FgvQuestionItem {
+  id: number;
+  prova: 'P1' | 'P2';
+  subjectId: SubjectId;
+  topicId: string;
+  editalRef: string;
+  contextText?: string;
+  command: string;
+  options: FgvOptionExplanation[];
+  correctOption: FgvOptionLetter;
+  requiredLevel: PrereqLevel;
+  prerequisites: string[];
+  quickVerdict: string;
+  solutionSteps: string[];
+  formulaLatex?: string;
+  fgvTrapAlert: string;
+  tags: string[];
+}
+
+export interface FgvDiscursiveSubQuestion {
+  code: 'a' | 'b' | 'c';
+  prompt: string;
+  points: number;
+  keywords: string[];
+}
+
+export interface FgvDiscursiveTask {
+  id: 'fgv-q1' | 'fgv-q2' | 'fgv-q3';
+  code: string;
+  title: string;
+  subjectFocus: string;
+  maxScore: number;
+  maxLines: number;
+  grammarPenaltyPerError: number;
+  scenarioText: string;
+  subQuestions: FgvDiscursiveSubQuestion[];
+  modelAnswer: string[];
+  checklistAntiTangenciamento: string[];
+}
+
+export interface FgvAttempt {
+  selected: FgvOptionLetter;
+  updatedAt: string;
+  round: number;
+  eliminated?: FgvOptionLetter[];
+}
+
+export interface FgvRoundSnapshot {
+  round: number;
+  archivedAt: string;
+  answeredCount: number;
+  correctCount: number;
+  accuracyPercent: number;
+}
+
+export interface FgvTopicGuide {
+  styleSummary: string;
+  fgvTraps: string[];
+  extraWatchout?: string;
+  highShiftInFgv?: boolean;
+}
+
+export interface Edital2026TitlesEstimate {
+  academic: 0 | 1 | 3 | 5;
+  experienceYears: number;
+}
+
 export interface TrainerProfile {
   candidateName: string;
   did2024Exam: boolean;
@@ -235,5 +312,13 @@ export interface TrainerProfile {
   editalProgress: Record<string, EditalItemProgress>;
   evolutionHistory: EvolutionMilestone[];
   studyDays: Record<string, StudyDayRecord>;
+  fgvAttempts?: Record<number, FgvAttempt>;
+  fgvNotes?: Record<number, string>;
+  fgvFlags?: Record<number, boolean>;
+  fgvCurrentRound?: number;
+  fgvRoundsHistory?: FgvRoundSnapshot[];
+  fgvDiscursiveDrafts?: Record<string, string>;
+  edital2026Checks?: Record<string, boolean>;
+  edital2026Titles?: Edital2026TitlesEstimate;
   lastUpdatedAt?: string;
 }

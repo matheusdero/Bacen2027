@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { SUBJECTS } from '../data/benchmarks2024';
+import { FGV_EDITAL_WATCH_BY_TOPIC } from '../data/fgvIntelligence';
 import {
   computeEditalEvolutionSummary,
   EditalHealthTier,
@@ -52,6 +53,7 @@ export const EditalTrackerView: React.FC<EditalTrackerViewProps> = ({
 }) => {
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
+  const [onlyFgvWatch, setOnlyFgvWatch] = useState(false);
   const [search, setSearch] = useState('');
   const [include2024, setInclude2024] = useState(true);
 
@@ -80,6 +82,7 @@ export const EditalTrackerView: React.FC<EditalTrackerViewProps> = ({
         return false;
       }
       if (tierFilter === 'pending' && ev.completed) return false;
+      if (onlyFgvWatch && !FGV_EDITAL_WATCH_BY_TOPIC[ev.item.topicId]) return false;
 
       if (qLower) {
         const hay = [
@@ -93,7 +96,7 @@ export const EditalTrackerView: React.FC<EditalTrackerViewProps> = ({
       }
       return true;
     });
-  }, [summary.itemEvaluations, subjectFilter, tierFilter, search]);
+  }, [summary.itemEvaluations, subjectFilter, tierFilter, onlyFgvWatch, search]);
 
   // Agrupa por Disciplina -> groupTitle (para acompanhar tema macro E subitem!)
   const groupedBySubject = useMemo(() => {
@@ -440,6 +443,15 @@ export const EditalTrackerView: React.FC<EditalTrackerViewProps> = ({
             <option value="completed_no_questions">Estudado, mas sem questões</option>
             <option value="pending">Ainda não estudados</option>
           </select>
+
+          <label className="toggle-pill">
+            <input
+              type="checkbox"
+              checked={onlyFgvWatch}
+              onChange={(e) => setOnlyFgvWatch(e.target.checked)}
+            />
+            <span>Somente Foco / Mudança FGV</span>
+          </label>
         </div>
       </section>
 
@@ -535,6 +547,19 @@ export const EditalTrackerView: React.FC<EditalTrackerViewProps> = ({
                                   <div className="edital-item-title-row">
                                     <span className="edital-code-tag">{ev.item.code}</span>
                                     <span className="edital-item-title">{ev.item.title}</span>
+                                    {FGV_EDITAL_WATCH_BY_TOPIC[ev.item.topicId] && (
+                                      <span
+                                        className={`edital-fgv-pill ${
+                                          FGV_EDITAL_WATCH_BY_TOPIC[ev.item.topicId].priority ===
+                                          'Prioridade FGV'
+                                            ? 'is-priority'
+                                            : ''
+                                        }`}
+                                        title={FGV_EDITAL_WATCH_BY_TOPIC[ev.item.topicId].reason}
+                                      >
+                                        {FGV_EDITAL_WATCH_BY_TOPIC[ev.item.topicId].priority}
+                                      </span>
+                                    )}
                                   </div>
                                   <div className="edital-item-links">
                                     <button

@@ -218,10 +218,17 @@ export const BACEN_2027_AUTHORIZATION = {
   douReference: 'DOU Seção 1 — Edição Extra nº 123-F, de 03/07/2026, pág. 11',
   processNumber: '18600.058600/2025-20',
   publishedAt: '03/07/2026',
+  banca: 'Fundação Getulio Vargas (FGV)',
+  bancaShort: 'FGV',
+  bancaAnnouncedAt: '18/11/2026',
+  editalNumber: 'Edital nº 1/2026, de 24/12/2026 (DOU 28/12/2026)',
+  bancaStatusNote:
+    'Edital nº 1/2026 publicado no DOU de 28/12/2026 (Banca FGV). Inscrições de 04/01 a 04/02/2027 e prova provável em 11/04/2027.',
   editalDeadlineLegal: '03/01/2027',
-  editalDeadlineRule: 'Até 6 meses da publicação da Portaria (Art. 4º)',
-  editalForecastBcb: 'Até 30/12/2026 (FAQ oficial BCB)',
-  minExamInterval: 'Mínimo de 2 meses entre edital e 1ª prova (Art. 5º)',
+  editalDeadlineRule: 'Publicado em 28/12/2026 (Edital nº 1/2026)',
+  editalForecastBcb: 'Publicado no DOU nº 243 (28/12/2026)',
+  examForecast: '11/04/2027 (Objetiva 8h–13h · Discursiva 16h–20h)',
+  minExamInterval: 'Inscrições: 04/01/2027 a 04/02/2027 (R$ 100,00)',
   totalVacancies: 170,
   auditorVacancies: {
     cargo: 'Auditor do Banco Central do Brasil',
@@ -280,8 +287,9 @@ export const BACEN_2027_AUTHORIZATION = {
     total: 170,
   },
   strategicNotes: [
-    'O cargo de Nível Superior passou a se chamar Auditor do Banco Central do Brasil (substituindo a nomenclatura Analista) e recebeu 100 vagas imediatas autorizadas — mesmo quantitativo total do concurso 2024 (quando houve 50 vagas para Economia e Finanças + 50 para TI).',
-    'A distribuição da Portaria já aplica a política atualizada de cotas federais (25% Pessoas Negras, 5% PcD, 3% Indígenas e 2% Quilombolas). O fracionamento por áreas/especialidades e eventual Cadastro Reserva serão definidos no edital de abertura.',
+    'O Edital nº 1/2026 (DOU 28/12/2026) distribuiu as 100 vagas de Auditor (remuneração R$ 20.000,00, qualquer curso superior) em 4 perfis: Supervisão (37), Política Econômica/Brasília (10: 6 AC · 3 PPP · 1 PcD), Inteligência de Dados (38) e Segurança Cibernética (15).',
+    'Para Política Econômica (Perfil 2), a objetiva terá 90 questões (30 Gerais incl. Inglês 8 pts + 60 Específicas com Macro 20 + Econometria 20 + Micro 10 + Finanças 10), COSIF saiu do perfil e serão corrigidas 30 discursivas na AC (com regra de equalização de gênero ≥ 50% feminino).',
+    'Provas prováveis em 11/04/2027 em todas as capitais + DF. A base 2024 segue como treino de alto nível e é complementada na aba Edital 2026/27 pelo conteúdo programático oficial do Perfil 2.',
   ],
 };
 

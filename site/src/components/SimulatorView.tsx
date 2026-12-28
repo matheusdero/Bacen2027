@@ -20,11 +20,23 @@ import {
   computeRoundComparisonSummary,
   getLatestPreviousRoundAttempt,
 } from '../hooks/useTrainerState';
-import { ExamRoundSnapshot, QuestionAttempt, QuestionItem, UserMark } from '../types';
+import {
+  BancaId,
+  ExamRoundSnapshot,
+  FgvAttempt,
+  FgvOptionLetter,
+  QuestionAttempt,
+  QuestionItem,
+  UserMark,
+} from '../types';
+import { BancaSwitcherBar } from './BancaSwitcherBar';
 import { ExamDiagram } from './ExamDiagrams';
+import { FgvSimulatorPanel } from './FgvSimulatorPanel';
 import { MathText } from './MathText';
 
 interface SimulatorViewProps {
+  activeBanca: BancaId;
+  onChangeBanca: (banca: BancaId) => void;
   allQuestions: QuestionItem[];
   attempts: Record<number, QuestionAttempt>;
   currentExamRound: number;
@@ -38,7 +50,16 @@ interface SimulatorViewProps {
     overrideExam: { netScore: number; answeredCount: number },
     note?: string
   ) => void;
-  onOpenQuestion: (questionId: number) => void;
+  onOpenQuestion: (questionId: number, banca?: BancaId) => void;
+  fgvAttempts: Record<number, FgvAttempt>;
+  fgvCurrentRound: number;
+  fgvFlags: Record<number, boolean>;
+  onRecordFgvAttempt: (
+    questionId: number,
+    selected: FgvOptionLetter,
+    eliminated?: FgvOptionLetter[]
+  ) => void;
+  onStartNewFgvRound: (options?: { keepFlags?: boolean }) => void;
 }
 
 type SimMode = 'p1' | 'p2' | 'full' | 'errors';
@@ -78,6 +99,8 @@ function formatClock(seconds: number): string {
 }
 
 export const SimulatorView: React.FC<SimulatorViewProps> = ({
+  activeBanca,
+  onChangeBanca,
   allQuestions,
   attempts,
   currentExamRound,
@@ -88,6 +111,11 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
   onStartNewRound,
   onSaveSimulatorMilestone,
   onOpenQuestion,
+  fgvAttempts,
+  fgvCurrentRound,
+  fgvFlags,
+  onRecordFgvAttempt,
+  onStartNewFgvRound,
 }) => {
   const [mode, setMode] = useState<SimMode>('p1');
   const [running, setRunning] = useState(false);
@@ -225,7 +253,30 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
 
   return (
     <div className="view-stack">
-      {/* Cabeçalho do Simulador */}
+      <BancaSwitcherBar
+        activeBanca={activeBanca}
+        onChangeBanca={(b) => {
+          setRunning(false);
+          onChangeBanca(b);
+        }}
+        cebraspeLabel="Simulado Oficial 2024 · Cebraspe (C/E)"
+        cebraspeMeta="3h30 · +1,00 / −0,50 / 0,00"
+        fgvLabel="Simulado Padrão FGV 2027 (A–E)"
+        fgvMeta="Ritmo ≤ 3,0 min/q · Zero em branco"
+      />
+
+      {activeBanca === 'fgv' ? (
+        <FgvSimulatorPanel
+          fgvAttempts={fgvAttempts}
+          fgvCurrentRound={fgvCurrentRound}
+          fgvFlags={fgvFlags}
+          onRecordAttempt={onRecordFgvAttempt}
+          onStartNewRound={onStartNewFgvRound}
+          onOpenQuestion={(qId) => onOpenQuestion(qId, 'fgv')}
+        />
+      ) : (
+        <>
+          {/* Cabeçalho do Simulador */}
       <section className="card">
         <div className="card-header">
           <div>
@@ -664,6 +715,8 @@ export const SimulatorView: React.FC<SimulatorViewProps> = ({
             );
           })}
         </section>
+      )}
+        </>
       )}
     </div>
   );

@@ -8,6 +8,10 @@ import {
   EditalPracticeEntry,
   EvolutionMilestone,
   ExamRoundSnapshot,
+  FgvAttempt,
+  FgvOptionLetter,
+  FgvQuestionItem,
+  FgvRoundSnapshot,
   KnowledgeRating,
   QuestionAttempt,
   QuestionAttemptEntry,
@@ -63,6 +67,14 @@ export const DEFAULT_PROFILE: TrainerProfile = {
   editalProgress: {},
   evolutionHistory: [],
   studyDays: {},
+  fgvAttempts: {},
+  fgvNotes: {},
+  fgvFlags: {},
+  fgvCurrentRound: 1,
+  fgvRoundsHistory: [],
+  fgvDiscursiveDrafts: {},
+  edital2026Checks: {},
+  edital2026Titles: { academic: 0, experienceYears: 0 },
   lastUpdatedAt: undefined,
 };
 
@@ -109,6 +121,34 @@ export function normalizeProfile(parsed: Partial<TrainerProfile>): TrainerProfil
     editalProgress: parsed.editalProgress ?? {},
     evolutionHistory: Array.isArray(parsed.evolutionHistory) ? parsed.evolutionHistory : [],
     studyDays: parsed.studyDays && typeof parsed.studyDays === 'object' ? parsed.studyDays : {},
+    fgvAttempts: parsed.fgvAttempts && typeof parsed.fgvAttempts === 'object' ? parsed.fgvAttempts : {},
+    fgvNotes: parsed.fgvNotes && typeof parsed.fgvNotes === 'object' ? parsed.fgvNotes : {},
+    fgvFlags: parsed.fgvFlags && typeof parsed.fgvFlags === 'object' ? parsed.fgvFlags : {},
+    fgvCurrentRound:
+      typeof parsed.fgvCurrentRound === 'number' && parsed.fgvCurrentRound >= 1
+        ? parsed.fgvCurrentRound
+        : 1,
+    fgvRoundsHistory: Array.isArray(parsed.fgvRoundsHistory) ? parsed.fgvRoundsHistory : [],
+    fgvDiscursiveDrafts:
+      parsed.fgvDiscursiveDrafts && typeof parsed.fgvDiscursiveDrafts === 'object'
+        ? parsed.fgvDiscursiveDrafts
+        : {},
+    edital2026Checks:
+      parsed.edital2026Checks && typeof parsed.edital2026Checks === 'object'
+        ? parsed.edital2026Checks
+        : {},
+    edital2026Titles:
+      parsed.edital2026Titles && typeof parsed.edital2026Titles === 'object'
+        ? {
+            academic: ([0, 1, 3, 5].includes(Number(parsed.edital2026Titles.academic))
+              ? Number(parsed.edital2026Titles.academic)
+              : 0) as 0 | 1 | 3 | 5,
+            experienceYears: Math.min(
+              5,
+              Math.max(0, Math.floor(Number(parsed.edital2026Titles.experienceYears) || 0))
+            ),
+          }
+        : { academic: 0, experienceYears: 0 },
   };
 }
 
@@ -270,6 +310,51 @@ export function computeCebraspeScore(
     annulledCount,
     netScore,
     netScoreExcludingAnnulled: netWithoutAnnulled,
+    accuracyPercent,
+  };
+}
+
+export interface FgvStats {
+  totalItems: number;
+  answeredCount: number;
+  correctCount: number;
+  wrongCount: number;
+  blankCount: number;
+  accuracyPercent: number | null;
+}
+
+/**
+ * Calcula escore FGV (Múltipla Escolha A–E, +1 por acerto, 0 por erro ou em branco).
+ */
+export function computeFgvScore(
+  questions: FgvQuestionItem[],
+  attempts: Record<number, FgvAttempt> = {}
+): FgvStats {
+  let answeredCount = 0;
+  let correctCount = 0;
+  let wrongCount = 0;
+
+  for (const q of questions) {
+    const att = attempts[q.id];
+    if (!att) continue;
+    answeredCount += 1;
+    if (att.selected === q.correctOption) {
+      correctCount += 1;
+    } else {
+      wrongCount += 1;
+    }
+  }
+
+  const blankCount = Math.max(0, questions.length - answeredCount);
+  const accuracyPercent =
+    answeredCount > 0 ? Number(((correctCount / answeredCount) * 100).toFixed(1)) : null;
+
+  return {
+    totalItems: questions.length,
+    answeredCount,
+    correctCount,
+    wrongCount,
+    blankCount,
     accuracyPercent,
   };
 }
@@ -1242,6 +1327,130 @@ export function useTrainerState() {
     [commitMutation]
   );
 
+  // === AÇÕES DO BANCO DE TREINO FGV (MÚLTIPLA ESCOLHA A–E & DISCURSIVAS) ===
+  const recordFgvAttempt = useCallback(
+    (questionId: number, selected: FgvOptionLetter, eliminated?: FgvOptionLetter[]) => {
+      commitMutation((prev) => {
+        const round = prev.fgvCurrentRound ?? 1;
+        const existing = prev.fgvAttempts?.[questionId];
+        return {
+          ...prev,
+          fgvAttempts: {
+            ...(prev.fgvAttempts ?? {}),
+            [questionId]: {
+              selected,
+              updatedAt: new Date().toISOString(),
+              round,
+              eliminated: eliminated ?? existing?.eliminated,
+            },
+          },
+        };
+      });
+    },
+    [commitMutation]
+  );
+
+  const toggleFgvFlag = useCallback(
+    (questionId: number) => {
+      commitMutation((prev) => {
+        const current = Boolean(prev.fgvFlags?.[questionId]);
+        return {
+          ...prev,
+          fgvFlags: {
+            ...(prev.fgvFlags ?? {}),
+            [questionId]: !current,
+          },
+        };
+      });
+    },
+    [commitMutation]
+  );
+
+  const setFgvNote = useCallback(
+    (questionId: number, note: string) => {
+      commitMutation((prev) => ({
+        ...prev,
+        fgvNotes: {
+          ...(prev.fgvNotes ?? {}),
+          [questionId]: note,
+        },
+      }));
+    },
+    [commitMutation]
+  );
+
+  const startNewFgvRound = useCallback(
+    (fgvQuestions: FgvQuestionItem[], options?: { keepFlags?: boolean }) => {
+      commitMutation((prev) => {
+        const currentRound = prev.fgvCurrentRound ?? 1;
+        const existingAttempts = prev.fgvAttempts ?? {};
+        const existingRounds = prev.fgvRoundsHistory ?? [];
+
+        let nextHistory = existingRounds;
+        if (Object.keys(existingAttempts).length > 0) {
+          const stats = computeFgvScore(fgvQuestions, existingAttempts);
+          const snap: FgvRoundSnapshot = {
+            round: currentRound,
+            archivedAt: new Date().toISOString(),
+            answeredCount: stats.answeredCount,
+            correctCount: stats.correctCount,
+            accuracyPercent: stats.accuracyPercent ?? 0,
+          };
+          nextHistory = [...existingRounds, snap];
+        }
+
+        return {
+          ...prev,
+          fgvCurrentRound: currentRound + 1,
+          fgvRoundsHistory: nextHistory,
+          fgvAttempts: {},
+          fgvFlags: options?.keepFlags === false ? {} : prev.fgvFlags ?? {},
+        };
+      });
+    },
+    [commitMutation]
+  );
+
+  const setFgvDiscursiveDraft = useCallback(
+    (taskId: string, text: string) => {
+      commitMutation((prev) => ({
+        ...prev,
+        fgvDiscursiveDrafts: {
+          ...(prev.fgvDiscursiveDrafts ?? {}),
+          [taskId]: text,
+        },
+      }));
+    },
+    [commitMutation]
+  );
+
+  const toggleEdital2026Check = useCallback(
+    (entryId: string) => {
+      commitMutation((prev) => {
+        const curr = Boolean(prev.edital2026Checks?.[entryId]);
+        return {
+          ...prev,
+          edital2026Checks: {
+            ...(prev.edital2026Checks ?? {}),
+            [entryId]: !curr,
+          },
+        };
+      });
+    },
+    [commitMutation]
+  );
+
+  const setEdital2026TitlesEstimate = useCallback(
+    (academic: 0 | 1 | 3 | 5, experienceYears: number) => {
+      const safeYears = Math.min(5, Math.max(0, Math.floor(experienceYears || 0)));
+      commitMutation((prev) => ({
+        ...prev,
+        edital2026Titles: { academic, experienceYears: safeYears },
+      }));
+    },
+    [commitMutation]
+  );
+
   // === AÇÕES DO RASTREADOR DE EVOLUÇÃO DO EDITAL ===
   const toggleEditalItemCompleted = useCallback(
     (itemId: string) => {
@@ -1485,6 +1694,13 @@ export function useTrainerState() {
     setQuestionNote,
     startNewExamRound,
     setDiscursiveDraft,
+    recordFgvAttempt,
+    toggleFgvFlag,
+    setFgvNote,
+    startNewFgvRound,
+    setFgvDiscursiveDraft,
+    toggleEdital2026Check,
+    setEdital2026TitlesEstimate,
     toggleEditalItemCompleted,
     setEditalItemStats,
     addEditalPracticeBatch,

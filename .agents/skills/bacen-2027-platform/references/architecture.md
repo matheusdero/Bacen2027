@@ -11,6 +11,8 @@
 - **`syllabus.ts` & `editalChecklist.ts`:** conteúdo programático completo em aulas estruturadas e rastreador oficial do edital por tópico/subitem.
 - **`questionsP1.ts`, `questionsP2.ts`, `questionsP2Part1.ts`, `questionsP2Part2.ts`, `contexts.ts`:** banco completo dos `120` itens Cebraspe 2024 comentados passo a passo, com fórmulas em LaTeX (`KaTeX`) e apoio de diagramas SVG (`ExamDiagrams.tsx`).
 - **`discursivas.ts`:** oficina prática para `P3` (Atualidades — 30 pts) e `P4` (Conhecimentos Específicos — 50 pts) com espelho oficial de correção.
+- **`edital2026.ts`:** espelho integral do **Edital nº 1/2026 (DOU de 28/12/2026 · FGV)** com cronograma, 100 vagas por perfil/praça, regras de 90 questões objetivas + 2 discursivas de 30 linhas + Títulos (máx 10 pts) + SVP/PROCAP, pesos exatos do **Perfil 2 (Política Econômica: 10 vagas em BSB)**, comparativo 2024 → 2026/27 e conteúdo programático verticalizado (`PERFIL_2_SYLLABUS`).
+- **`fgvIntelligence.ts`, `questionsFgv.ts`, `discursivasFgv.ts`:** radar estratégico Cebraspe × FGV, guias FGV por tópico nos 49 temas de `syllabus.ts`, filtro de foco FGV no checklist, banco de `27` questões inéditas A–E comentadas alternativa por alternativa e `3` estudos de caso discursivos FGV.
 - **`versions.json`:** catálogo de releases lido tanto em runtime (pelo `VersionHistoryModal` e pelo rodapé/cabeçalho) quanto em build-time (por `scripts/build-archived-versions.mjs`).
 
 ### Hooks & Regras de Negócio (`site/src/hooks/` e `site/src/utils/`)
@@ -32,13 +34,14 @@
 
 ### Camada de Interface (`site/src/components/` + `App.tsx`)
 - **`App.tsx`:** barra superior centralizada responsiva, recolhível (modo foco), branding institucional (`public/favicon.svg`), abas com hover-reveal em telas largas e linha única adaptativa (`>= 980px`), transição direcional com `blur(10px) -> blur(0px)` em `360ms` entre telas/modais (`prefers-reduced-motion` respeitado).
-- **6 Abas Principais:**
-  1. `TrainerDashboard.tsx` (*Painel & Plano*): Hero + KPIs + atalhos rápidos para 4 grupos temáticos por cor com colapso individual (**01 Azul** Autorização 2027 & Régua 2024, **02 Esmeralda** Frequência `StudyConsistencyCard` & Evolução `EvolutionTimelineCard`, **03 Âmbar** Plano Semanal & Fila de Ataque, **04 Roxo** Perfil, Notas 2024 & Sync/Backups).
-  2. `EditalTrackerView.tsx` (*Evolução do Edital*): Termômetro por Disciplina (grid `minmax(240px, 1fr)` equilibrado em 2 colunas nos blocos de meia largura), Diagnóstico do Treinador Dentro do Edital (botão `Revisar aula` alinhado abaixo da pílula de `%`) e registro de baterias por subitem.
-  3. `QuestionLabView.tsx` (*Questões + Aulas*): 120 itens reais comentados com filtros, pré-requisitos e diagramas.
-  4. `SyllabusView.tsx` (*Todo o Conteúdo*): aulas teóricas completas em Markdown/KaTeX com barra lateral sincronizada ao modo foco.
-  5. `DiscursiveWorkshopView.tsx` (*Discursivas P3/P4*): editor com contador de linhas e comparador com padrão definitivo.
-  6. `SimulatorView.tsx` (*Simulado 2024*): modo P1, P2 ou Completo cronometrado com registro direto na linha do tempo.
+- **7 Abas Principais:**
+  1. `TrainerDashboard.tsx` (*Painel & Plano*): Hero + KPIs + Radar Estratégico FGV + 4 grupos temáticos por cor com colapso individual (**01 Azul** Edital 2026/27, Autorização, Radar FGV & Régua 2024, **02 Esmeralda** Frequência `StudyConsistencyCard` & Evolução `EvolutionTimelineCard`, **03 Âmbar** Alerta Perfil 2, Plano Semanal & Fila de Ataque, **04 Roxo** Perfil, Notas 2024 & Sync/Backups).
+  2. `EditalOficialView.tsx` (*Edital 2026/27*): aba dedicada exclusivamente ao **Edital nº 1/2026 (28/12/2026 · FGV)** com foco no **Perfil 2 — Política Econômica** (`10` vagas em BSB, corte `30` discursivas + equalização de gênero ≥ 50%, pesos `20/20/10/10` + `10/8/6/6`, saída do COSIF, comparativo vs. 2024, conteúdo programático oficial verticalizado checável e calculadora de Títulos `0–10` pts).
+  3. `EditalTrackerView.tsx` (*Evolução do Edital*): Termômetro por Disciplina, Diagnóstico do Treinador Dentro do Edital e registro de baterias por subitem + filtro Foco FGV.
+  4. `QuestionLabView.tsx` (*Questões + Aulas*): alterna entre os `120` itens Cebraspe 2024 (com Rodadas) e `FgvQuestionLabPanel.tsx` (`27` questões A–E com ferramenta de riscar distratores).
+  5. `SyllabusView.tsx` (*Todo o Conteúdo*): `49` aulas teóricas completas com Markdown/KaTeX, armadilhas Cebraspe + blocos **`Padrão FGV 2027`** em todos os tópicos.
+  6. `DiscursiveWorkshopView.tsx` (*Discursivas*): alterna entre P3/P4 Cebraspe 2024 e `FgvDiscursivePanel.tsx` (estudos de caso por alíneas de 20–30 linhas).
+  7. `SimulatorView.tsx` (*Simulados*): alterna entre Simulado 2024 Cebraspe (`P1/P2/Completo/Erros` com Rodadas) e `FgvSimulatorPanel.tsx` (`A–E`, medidor `min/q` e alerta zero em branco).
 
 ---
 

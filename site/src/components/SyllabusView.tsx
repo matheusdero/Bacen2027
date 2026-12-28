@@ -7,11 +7,21 @@ import {
   GraduationCap,
   Layers,
   Search,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { SUBJECTS } from '../data/benchmarks2024';
+import { FGV_TOPIC_GUIDES } from '../data/fgvIntelligence';
+import { FGV_QUESTIONS } from '../data/questionsFgv';
 import { SYLLABUS_TOPICS } from '../data/syllabus';
-import { PrereqLevel, QuestionItem, SubjectId, SyllabusTopic, TopicStatus } from '../types';
+import {
+  BancaId,
+  PrereqLevel,
+  QuestionItem,
+  SubjectId,
+  SyllabusTopic,
+  TopicStatus,
+} from '../types';
 import { FormulaBlock, MathText } from './MathText';
 
 interface SyllabusViewProps {
@@ -22,7 +32,7 @@ interface SyllabusViewProps {
   onSelectSubject: (subjectId: SubjectId | 'all') => void;
   onSelectTopic: (topicId: string) => void;
   onSetTopicStatus: (topicId: string, status: TopicStatus) => void;
-  onOpenQuestion: (questionId: number) => void;
+  onOpenQuestion: (questionId: number, banca?: BancaId) => void;
 }
 
 const STATUS_OPTIONS: { value: TopicStatus; label: string }[] = [
@@ -44,6 +54,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
 }) => {
   const [levelFilter, setLevelFilter] = useState<PrereqLevel | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<TopicStatus | 'all'>('all');
+  const [onlyFgvShift, setOnlyFgvShift] = useState(false);
   const [search, setSearch] = useState('');
 
   const filteredTopics = useMemo(() => {
@@ -55,11 +66,15 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
       if (levelFilter !== 'all' && topic.level !== levelFilter) {
         return false;
       }
+      if (onlyFgvShift && !FGV_TOPIC_GUIDES[topic.id]?.highShiftInFgv) {
+        return false;
+      }
       const st = topicStatuses[topic.id] ?? 'nao_iniciado';
       if (statusFilter !== 'all' && st !== statusFilter) {
         return false;
       }
       if (q) {
+        const fgvGuide = FGV_TOPIC_GUIDES[topic.id];
         const haystack = [
           topic.code,
           topic.title,
@@ -67,6 +82,8 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
           topic.summary,
           ...topic.coreConcepts,
           ...topic.prerequisites,
+          fgvGuide?.styleSummary ?? '',
+          ...(fgvGuide?.fgvTraps ?? []),
         ]
           .join(' ')
           .toLowerCase();
@@ -74,7 +91,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
       }
       return true;
     });
-  }, [selectedSubjectId, levelFilter, statusFilter, search, topicStatuses]);
+  }, [selectedSubjectId, levelFilter, statusFilter, onlyFgvShift, search, topicStatuses]);
 
   const activeTopic: SyllabusTopic | undefined = useMemo(() => {
     if (selectedTopicId) {
@@ -101,6 +118,13 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
     const idSet = new Set(activeTopic.relatedQuestionIds);
     return allQuestions.filter((q) => idSet.has(q.id));
   }, [activeTopic, allQuestions]);
+
+  const relatedFgvQuestions = useMemo(() => {
+    if (!activeTopic) return [];
+    return FGV_QUESTIONS.filter((q) => q.topicId === activeTopic.id);
+  }, [activeTopic]);
+
+  const activeFgvGuide = activeTopic ? FGV_TOPIC_GUIDES[activeTopic.id] : undefined;
 
   const totalHoursRemaining = useMemo(() => {
     return SYLLABUS_TOPICS.reduce((acc, t) => {
@@ -191,6 +215,15 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
               </option>
             ))}
           </select>
+
+          <label className="toggle-pill">
+            <input
+              type="checkbox"
+              checked={onlyFgvShift}
+              onChange={(e) => setOnlyFgvShift(e.target.checked)}
+            />
+            <span>Alta mudança na FGV</span>
+          </label>
         </div>
       </section>
 
@@ -232,6 +265,9 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                       <span>· ~{topic.estimatedHours}h</span>
                       {topic.relatedQuestionIds.length > 0 && (
                         <span>· {topic.relatedQuestionIds.length} q. 2024</span>
+                      )}
+                      {FGV_TOPIC_GUIDES[topic.id]?.highShiftInFgv && (
+                        <span className="tli-fgv-badge">· Foco FGV</span>
                       )}
                     </div>
                   </button>
@@ -364,6 +400,35 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                 </ul>
               </div>
 
+              {/* Adaptação Padrão FGV 2027 */}
+              {activeFgvGuide && (
+                <div className="lesson-section fgv-lesson-box">
+                  <div className="fgv-lesson-head">
+                    <h3>
+                      <ShieldCheck size={16} /> Padrão FGV 2027 — Como a FGV Cobra Este Tópico
+                    </h3>
+                    {activeFgvGuide.highShiftInFgv && (
+                      <span className="fgv-shift-tag is-high">Alta Mudança vs. 2024</span>
+                    )}
+                  </div>
+                  <p className="fgv-lesson-summary">
+                    <MathText text={activeFgvGuide.styleSummary} />
+                  </p>
+                  <ul>
+                    {activeFgvGuide.fgvTraps.map((trap, i) => (
+                      <li key={i}>
+                        <MathText text={trap} />
+                      </li>
+                    ))}
+                  </ul>
+                  {activeFgvGuide.extraWatchout && (
+                    <div className="fgv-watchout-note">
+                      <strong>Alerta FGV:</strong> <MathText text={activeFgvGuide.extraWatchout} />
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Checklist de Domínio */}
               <div className="lesson-section checklist-box">
                 <h3>
@@ -377,6 +442,38 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                   ))}
                 </ul>
               </div>
+
+              {/* Questões Inéditas Padrão FGV mapeadas */}
+              {relatedFgvQuestions.length > 0 && (
+                <div className="lesson-section">
+                  <h3>Treino Padrão FGV (Múltipla Escolha A–E) Ligado a Este Tópico</h3>
+                  <div className="related-questions-grid">
+                    {relatedFgvQuestions.map((fq) => (
+                      <button
+                        key={fq.id}
+                        type="button"
+                        className="related-q-card related-q-fgv"
+                        onClick={() => onOpenQuestion(fq.id, 'fgv')}
+                      >
+                        <div className="rq-top">
+                          <strong>FGV #{fq.id} ({fq.prova})</strong>
+                          <span className="fgv-shift-tag">Múltipla Escolha A–E</span>
+                        </div>
+                        <p className="rq-preview">
+                          <MathText
+                            text={
+                              fq.command.length > 120
+                                ? `${fq.command.slice(0, 118)}...`
+                                : fq.command
+                            }
+                          />
+                        </p>
+                        <span className="rq-cta">Praticar questão estilo FGV →</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Questões de 2024 mapeadas */}
               <div className="lesson-section">
@@ -393,7 +490,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                         key={q.id}
                         type="button"
                         className="related-q-card"
-                        onClick={() => onOpenQuestion(q.id)}
+                        onClick={() => onOpenQuestion(q.id, 'cebraspe')}
                       >
                         <div className="rq-top">
                           <strong>Item {q.id} ({q.prova})</strong>

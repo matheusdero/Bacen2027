@@ -16,6 +16,8 @@ import {
   Landmark,
   ListChecks,
   RotateCcw,
+  ScrollText,
+  ShieldCheck,
   SlidersHorizontal,
   Target,
   TrendingUp,
@@ -29,6 +31,8 @@ import {
   KNOWLEDGE_LEVEL_LABELS,
   SUBJECTS,
 } from '../data/benchmarks2024';
+import { FGV_EXAM_COMPARISON, FGV_SUBJECT_SHIFTS } from '../data/fgvIntelligence';
+import { FGV_QUESTIONS } from '../data/questionsFgv';
 import { SYLLABUS_TOPICS } from '../data/syllabus';
 import {
   AutoCalibrationResult,
@@ -36,11 +40,13 @@ import {
   classifyAccuracyTier,
   computeCebraspeScore,
   computeEditalEvolutionSummary,
+  computeFgvScore,
   computeSubjectCalibrationFromExam,
   getTopicExamStats,
   getTopicPriorityOrder,
 } from '../hooks/useTrainerState';
 import {
+  BancaId,
   EvolutionMilestone,
   KnowledgeRating,
   QuestionItem,
@@ -71,7 +77,7 @@ const DASHBOARD_GROUPS: DashboardGroupMeta[] = [
     shortLabel: 'Autorização 2027 & Régua',
     title: 'Autorização Bacen 2027, Alvo Real & Régua 2024',
     subtitle:
-      'Portaria MGI nº 5.508/2026 (170 vagas · 100 Auditor) + cortes reais do Edital nº 10/2024 e regra Cebraspe',
+      'Portaria MGI nº 5.508/2026 (170 vagas · Banca FGV definida em 18/11/2026) + régua 2024 e radar FGV',
     tone: 'blue',
   },
   {
@@ -172,9 +178,10 @@ interface TrainerDashboardProps {
   onReset: () => void;
   onNavigateToSyllabus: (subjectId?: SubjectId, topicId?: string) => void;
   onNavigateToEditalTracker: () => void;
-  onNavigateToQuestion: (questionId: number) => void;
-  onNavigateToDiscursivas: () => void;
-  onNavigateToSimulator: () => void;
+  onNavigateToEditalOficial: () => void;
+  onNavigateToQuestion: (questionId: number, banca?: BancaId) => void;
+  onNavigateToDiscursivas: (banca?: BancaId) => void;
+  onNavigateToSimulator: (banca?: BancaId) => void;
 }
 
 export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
@@ -194,6 +201,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
   onReset,
   onNavigateToSyllabus,
   onNavigateToEditalTracker,
+  onNavigateToEditalOficial,
   onNavigateToQuestion,
   onNavigateToDiscursivas,
   onNavigateToSimulator,
@@ -202,6 +210,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [calibrationNotice, setCalibrationNotice] = useState<AutoCalibrationResult | null>(null);
+  const [fgvEliminatedExample, setFgvEliminatedExample] = useState<0 | 1 | 2 | 3>(2);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<DashboardGroupId, boolean>>({
     alvo: false,
     evolucao: false,
@@ -266,6 +275,10 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
     () => computeCebraspeScore(p2Questions, profile.questionAttempts),
     [p2Questions, profile.questionAttempts]
   );
+  const fgvStats = useMemo(
+    () => computeFgvScore(FGV_QUESTIONS, profile.fgvAttempts),
+    [profile.fgvAttempts]
+  );
 
   const dominatedTopics = useMemo(
     () => SYLLABUS_TOPICS.filter((t) => profile.topicStatuses[t.id] === 'dominado').length,
@@ -329,25 +342,25 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
         <div className="coach-hero-top">
           <div>
             <span className="eyebrow">
-              Painel do Treinador · Concurso Autorizado (Portaria MGI nº 5.508/2026) · Auditor (ex-Analista)
+              Edital nº 1/2026 Publicado (28/12) · Banca FGV · Auditor — Perfil 2: Política Econômica
             </span>
-            <h1>Plano de Preparação Bacen 2027 — Engenharia Reversa da Prova 2024</h1>
+            <h1>Plano de Preparação Bacen 2027 — Perfil 2 (Economia) + Base 2024</h1>
             <p className="hero-subtitle">
-              Calibre seu ponto de partida com base no seu desempenho em 2024 e no seu nível
-              atual em cada disciplina. O plano recalcula automaticamente suas horas semanais
-              pelo critério <strong>Peso Real na Prova × Lacuna de Conhecimento</strong>.
+              Edital oficial publicado no DOU de 28/12/2026: provas prováveis em{' '}
+              <strong>11/04/2027</strong>, inscrições de <strong>04/01 a 04/02/2027</strong> e{' '}
+              <strong>10 vagas imediatas em Política Econômica (Brasília)</strong>. Base Cebraspe
+              2024 preservada integralmente para treino conceitual e histórico.
             </p>
             <button
               type="button"
               className="hero-auth-strip"
-              onClick={() => jumpToGroup('alvo')}
-              title="Ver quadro completo de vagas e prazos da Portaria MGI nº 5.508/2026"
+              onClick={onNavigateToEditalOficial}
+              title="Abrir aba exclusiva do Edital nº 1/2026 com conteúdo programático do Perfil 2"
             >
-              <Landmark size={14} />
+              <ScrollText size={14} />
               <span>
-                <strong>Autorizado (DOU 03/07/2026):</strong> 100 vagas Auditor (170 BCB) · Edital até{' '}
-                <strong>{BACEN_2027_AUTHORIZATION.editalDeadlineLegal}</strong> · Mín. 2 meses até a
-                1ª prova
+                <strong>Edital nº 1/2026 (FGV):</strong> Prova <strong>11/04/2027</strong> · Perfil
+                2: <strong>10 vagas (6 AC · 3 PPP · 1 PcD)</strong> · Ver Edital &amp; Conteúdo →
               </span>
             </button>
           </div>
@@ -355,26 +368,34 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             <button
               type="button"
               className="btn btn-primary"
-              onClick={onNavigateToEditalTracker}
+              onClick={onNavigateToEditalOficial}
             >
-              <ListChecks size={16} />
-              Evolução do Edital ({editalSummary.completedItems}/{editalSummary.totalItems})
+              <ScrollText size={16} />
+              Edital 2026/27 (Perfil 2)
             </button>
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => onNavigateToQuestion(1)}
+              onClick={() => onNavigateToQuestion(1, 'fgv')}
             >
               <Compass size={16} />
-              Lab de Questões (120 itens)
+              Treino FGV ({fgvStats.answeredCount}/{FGV_QUESTIONS.length})
             </button>
             <button
               type="button"
               className="btn btn-outline"
-              onClick={onNavigateToSimulator}
+              onClick={onNavigateToEditalTracker}
+            >
+              <ListChecks size={16} />
+              Evolução ({editalSummary.completedItems}/{editalSummary.totalItems})
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => onNavigateToSimulator('cebraspe')}
             >
               <Target size={16} />
-              Simulado Cebraspe
+              Simulados
             </button>
           </div>
         </div>
@@ -487,20 +508,28 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             </div>
 
             <div className="auth-stat-tile">
-              <div className="auth-stat-label">Prazo para Publicação do Edital</div>
+              <div className="auth-stat-label">Edital nº 1/2026 · Publicado</div>
               <div className="auth-stat-value">
-                <Clock size={15} /> Até {BACEN_2027_AUTHORIZATION.editalDeadlineLegal}
+                <Clock size={15} /> DOU 28/12/2026
               </div>
               <div className="auth-stat-meta">
-                6 meses da Portaria (Art. 4º) · Previsão BCB: até 30/12/2026
+                Inscrições: 04/01 a 04/02/2027 · Taxa R$ 100 · Foto 3x4
               </div>
             </div>
 
             <div className="auth-stat-tile">
-              <div className="auth-stat-label">Intervalo Mínimo até a 1ª Prova</div>
-              <div className="auth-stat-value">Mín. 2 meses</div>
+              <div className="auth-stat-label">Provas Objetiva &amp; Discursiva</div>
+              <div className="auth-stat-value">11 de abril de 2027</div>
               <div className="auth-stat-meta">
-                Após a publicação do edital (Art. 5º) · Provas projetadas em 2027
+                Manhã 8h–13h (90 q.) · Tarde 16h–20h (2 disc.)
+              </div>
+            </div>
+
+            <div className="auth-stat-tile highlight-fgv">
+              <div className="auth-stat-label">Perfil 2 (Economia · FGV)</div>
+              <div className="auth-stat-value">10 vagas (BSB)</div>
+              <div className="auth-stat-meta">
+                6 AC · 3 PPP · 1 PcD · Corte 30 discursivas AC
               </div>
             </div>
           </div>
@@ -625,6 +654,122 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             </div>
           </div>
         </section>
+
+        {/* Radar Estratégico FGV 2027 */}
+        <section className="card fgv-radar-card">
+          <div className="card-header">
+            <div>
+              <h2>
+                <ShieldCheck size={18} /> Radar Estratégico FGV 2027 — Como Adaptar Sua Preparação
+              </h2>
+              <span className="subtitle-right">
+                {BACEN_2027_AUTHORIZATION.bancaStatusNote} Toda a base 2024 permanece ativa!
+              </span>
+            </div>
+            <div className="fgv-radar-actions">
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                onClick={() => onNavigateToQuestion(1, 'fgv')}
+              >
+                <Compass size={14} /> Treinar Banco FGV ({fgvStats.answeredCount}/{FGV_QUESTIONS.length})
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline"
+                onClick={() => onNavigateToSimulator('fgv')}
+              >
+                <Target size={14} /> Simulado FGV
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline"
+                onClick={() => onNavigateToDiscursivas('fgv')}
+              >
+                Discursiva FGV
+              </button>
+            </div>
+          </div>
+
+          <div className="fgv-strategy-bar">
+            <div className="fgv-ev-calc">
+              <div className="fgv-ev-title">
+                <strong>Simulador de Regra FGV (A–E sem punição negativa):</strong>{' '}
+                Quantas alternativas você consegue eliminar em uma questão difícil?
+              </div>
+              <div className="fgv-ev-pills" role="group" aria-label="Alternativas eliminadas na FGV">
+                {([0, 1, 2, 3] as const).map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    className={`status-btn ${fgvEliminatedExample === n ? 'active' : ''}`}
+                    onClick={() => setFgvEliminatedExample(n)}
+                  >
+                    Eliminei {n} ({5 - n} opções)
+                  </button>
+                ))}
+              </div>
+              <div className="fgv-ev-result">
+                <span>
+                  Chance ao chutar entre {5 - fgvEliminatedExample}:{' '}
+                  <strong>{((1 / (5 - fgvEliminatedExample)) * 100).toFixed(1)}%</strong>
+                </span>
+                <span>
+                  Ganho esperado vs. em branco:{' '}
+                  <strong className="text-good">
+                    +{(1 / (5 - fgvEliminatedExample)).toFixed(2)} pts/questão
+                  </strong>
+                </span>
+                <span className="muted-note">
+                  Na FGV <strong>nunca deixe em branco</strong> (em 10 dúvidas, eliminar 2 rende +3,3 pts; no Cebraspe renderia zero ou −0,50).
+                </span>
+              </div>
+            </div>
+
+            <div className="fgv-mini-progress">
+              <div className="fgv-mini-kpi-label">Seu Treino Padrão FGV (A–E)</div>
+              <div className="fgv-mini-kpi-value">
+                {fgvStats.answeredCount} / {FGV_QUESTIONS.length} feitas
+                {fgvStats.accuracyPercent !== null ? ` · ${fgvStats.accuracyPercent.toFixed(1)}%` : ''}
+              </div>
+              <div className="fgv-mini-kpi-meta">
+                {fgvStats.answeredCount > 0
+                  ? `${fgvStats.correctCount} acertos · ${fgvStats.wrongCount} erros · Rodada ${profile.fgvCurrentRound ?? 1}`
+                  : '27 questões inéditas comentadas alternativa por alternativa (P1 + P2)'}
+              </div>
+            </div>
+          </div>
+
+          <div className="fgv-compare-grid">
+            {FGV_EXAM_COMPARISON.map((item) => (
+              <article key={item.id} className={`fgv-compare-item impact-${item.impactLevel}`}>
+                <div className="fgv-compare-head">
+                  <strong>{item.dimension}</strong>
+                  <span className={`fgv-impact-pill impact-${item.impactLevel}`}>
+                    {item.impactLevel === 'critico'
+                      ? 'Impacto Crítico'
+                      : item.impactLevel === 'alto'
+                      ? 'Alto Impacto'
+                      : 'Ajuste Tático'}
+                  </span>
+                </div>
+                <div className="fgv-compare-cols">
+                  <div>
+                    <span className="fgv-col-tag">Cebraspe 2024</span>
+                    <p>{item.cebraspe2024}</p>
+                  </div>
+                  <div>
+                    <span className="fgv-col-tag is-fgv">FGV 2027</span>
+                    <p>{item.fgv2027}</p>
+                  </div>
+                </div>
+                <div className="fgv-compare-action">
+                  <strong>O que fazer agora:</strong> {item.actionTip}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </DashboardGroup>
 
       {/* GRUPO 02 — Frequência de Estudo & Curva Temporal */}
@@ -680,6 +825,23 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             <Wand2 size={14} />
             Auto-calibrar 0–4 pela Prova 2024
             {calibratableSubjectsCount > 0 ? ` (${calibratableSubjectsCount})` : ''}
+          </button>
+        </div>
+
+        <div className="e26-plan-alert">
+          <ScrollText size={16} />
+          <div>
+            <strong>Ajuste Fino do Edital nº 1/2026 para sua área (Perfil 2 · Política Econômica):</strong>{' '}
+            <strong>COSIF saiu do Perfil 2</strong> (só cai no Perfil 1 — Supervisão). Na Específica (60 pts),{' '}
+            <strong>Macroeconomia (20 pts)</strong> e <strong>Estatística &amp; Econometria (20 pts)</strong>{' '}
+            somam 2/3 da nota; nos Gerais (30 pts), <strong>Língua Inglesa entrou valendo 8 questões</strong>.
+          </div>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline"
+            onClick={onNavigateToEditalOficial}
+          >
+            Ver Edital Perfil 2 →
           </button>
         </div>
 
@@ -830,14 +992,26 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
                     </div>
                   </td>
                   <td data-label="Orientação do Treinador" className="advice-cell td-advice">
-                    {row.coachAdvice}
+                    <div>{row.coachAdvice}</div>
+                    {FGV_SUBJECT_SHIFTS[row.subject.id] && (
+                      <div className="fgv-plan-hint">
+                        <span
+                          className={`fgv-shift-tag ${
+                            FGV_SUBJECT_SHIFTS[row.subject.id].highShift ? 'is-high' : ''
+                          }`}
+                        >
+                          {FGV_SUBJECT_SHIFTS[row.subject.id].badge}
+                        </span>{' '}
+                        <span>{FGV_SUBJECT_SHIFTS[row.subject.id].tip}</span>
+                      </div>
+                    )}
                   </td>
                   <td data-label="Ação" className="td-action">
                     {row.subject.id === 'discursivas' ? (
                       <button
                         type="button"
                         className="btn btn-sm btn-outline"
-                        onClick={onNavigateToDiscursivas}
+                        onClick={() => onNavigateToDiscursivas('cebraspe')}
                       >
                         Treinar P3/P4
                       </button>
@@ -870,7 +1044,7 @@ export const TrainerDashboard: React.FC<TrainerDashboardProps> = ({
             className="btn btn-sm btn-outline"
             onClick={() => onNavigateToSyllabus()}
           >
-            <BookOpen size={14} /> Ver Todo o Edital (37 tópicos)
+            <BookOpen size={14} /> Ver Todo o Edital ({SYLLABUS_TOPICS.length} tópicos)
           </button>
         </div>
 

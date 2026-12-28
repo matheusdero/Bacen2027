@@ -12,19 +12,23 @@ import {
   History,
   LayoutDashboard,
   ListChecks,
+  ScrollText,
   Target,
   X,
 } from 'lucide-react';
 import { CloudSyncModal } from './components/CloudSyncModal';
 import { DisplayComfortControl } from './components/DisplayComfortControl';
 import { DiscursiveWorkshopView } from './components/DiscursiveWorkshopView';
+import { EditalOficialView } from './components/EditalOficialView';
 import { EditalTrackerView } from './components/EditalTrackerView';
 import { QuestionLabView } from './components/QuestionLabView';
 import { SimulatorView } from './components/SimulatorView';
 import { SyllabusView } from './components/SyllabusView';
 import { TrainerDashboard } from './components/TrainerDashboard';
 import { CURRENT_RELEASE, VersionHistoryModal } from './components/VersionHistoryModal';
+import { PERFIL_2_SYLLABUS } from './data/edital2026';
 import { EDITAL_CHECKLIST } from './data/editalChecklist';
+import { FGV_QUESTIONS } from './data/questionsFgv';
 import { QUESTIONS_P1 } from './data/questionsP1';
 import { QUESTIONS_P2 } from './data/questionsP2';
 import { SYLLABUS_TOPICS } from './data/syllabus';
@@ -32,17 +36,25 @@ import { useDisplayComfort } from './hooks/useDisplayComfort';
 import { useGitHubSync } from './hooks/useGitHubSync';
 import { useStudyActivityTracker } from './hooks/useStudyActivityTracker';
 import { useTrainerState } from './hooks/useTrainerState';
-import { SubjectId } from './types';
+import { BancaId, SubjectId } from './types';
 
-type TabId = 'dashboard' | 'edital' | 'questions' | 'syllabus' | 'discursivas' | 'simulator';
+type TabId =
+  | 'dashboard'
+  | 'edital_oficial'
+  | 'edital'
+  | 'questions'
+  | 'syllabus'
+  | 'discursivas'
+  | 'simulator';
 
 const TAB_ORDER: Record<TabId, number> = {
   dashboard: 0,
-  edital: 1,
-  questions: 2,
-  syllabus: 3,
-  discursivas: 4,
-  simulator: 5,
+  edital_oficial: 1,
+  edital: 2,
+  questions: 3,
+  syllabus: 4,
+  discursivas: 5,
+  simulator: 6,
 };
 
 export const App: React.FC = () => {
@@ -58,6 +70,13 @@ export const App: React.FC = () => {
     setQuestionNote,
     startNewExamRound,
     setDiscursiveDraft,
+    recordFgvAttempt,
+    toggleFgvFlag,
+    setFgvNote,
+    startNewFgvRound,
+    setFgvDiscursiveDraft,
+    toggleEdital2026Check,
+    setEdital2026TitlesEstimate,
     toggleEditalItemCompleted,
     setEditalItemStats,
     addEditalPracticeBatch,
@@ -141,6 +160,10 @@ export const App: React.FC = () => {
     SYLLABUS_TOPICS[0]?.id ?? null
   );
   const [activeQuestionId, setActiveQuestionId] = useState<number>(1);
+  const [activeFgvQuestionId, setActiveFgvQuestionId] = useState<number>(1);
+  const [labBanca, setLabBanca] = useState<BancaId>('cebraspe');
+  const [discursiveBanca, setDiscursiveBanca] = useState<BancaId>('cebraspe');
+  const [simulatorBanca, setSimulatorBanca] = useState<BancaId>('cebraspe');
 
   const allQuestions = useMemo(() => [...QUESTIONS_P1, ...QUESTIONS_P2], []);
 
@@ -152,6 +175,11 @@ export const App: React.FC = () => {
   const editalCompletedCount = useMemo(
     () => EDITAL_CHECKLIST.filter((item) => profile.editalProgress[item.id]?.completed).length,
     [profile.editalProgress]
+  );
+
+  const edital2026CheckedCount = useMemo(
+    () => PERFIL_2_SYLLABUS.filter((e) => Boolean(profile.edital2026Checks?.[e.id])).length,
+    [profile.edital2026Checks]
   );
 
   const openSyllabusTopic = (subjectId?: SubjectId, topicId?: string) => {
@@ -171,9 +199,26 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openQuestionLab = (questionId: number) => {
-    setActiveQuestionId(questionId);
+  const openQuestionLab = (questionId: number, banca: BancaId = 'cebraspe') => {
+    setLabBanca(banca);
+    if (banca === 'fgv') {
+      setActiveFgvQuestionId(questionId);
+    } else {
+      setActiveQuestionId(questionId);
+    }
     selectTab('questions');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openDiscursivas = (banca: BancaId = 'cebraspe') => {
+    setDiscursiveBanca(banca);
+    selectTab('discursivas');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openSimulator = (banca: BancaId = 'cebraspe') => {
+    setSimulatorBanca(banca);
+    selectTab('simulator');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -224,6 +269,12 @@ export const App: React.FC = () => {
                   icon: <LayoutDashboard size={17} className="nav-tab-icon" />,
                 },
                 {
+                  id: 'edital_oficial' as TabId,
+                  label: 'Edital 2026/27',
+                  icon: <ScrollText size={17} className="nav-tab-icon" />,
+                  counter: `${edital2026CheckedCount}/${PERFIL_2_SYLLABUS.length}`,
+                },
+                {
                   id: 'edital' as TabId,
                   label: 'Evolução do Edital',
                   icon: <ListChecks size={17} className="nav-tab-icon" />,
@@ -242,12 +293,12 @@ export const App: React.FC = () => {
                 },
                 {
                   id: 'discursivas' as TabId,
-                  label: 'Discursivas P3/P4',
+                  label: 'Discursivas',
                   icon: <FileEdit size={17} className="nav-tab-icon" />,
                 },
                 {
                   id: 'simulator' as TabId,
-                  label: 'Simulado 2024',
+                  label: 'Simulados',
                   icon: <Target size={17} className="nav-tab-icon" />,
                 },
               ] satisfies Array<{
@@ -410,10 +461,23 @@ export const App: React.FC = () => {
               onImportJson={importProfileJson}
               onReset={resetProgress}
               onNavigateToEditalTracker={() => selectTab('edital')}
+              onNavigateToEditalOficial={() => selectTab('edital_oficial')}
               onNavigateToSyllabus={openSyllabusTopic}
               onNavigateToQuestion={openQuestionLab}
-              onNavigateToDiscursivas={() => selectTab('discursivas')}
-              onNavigateToSimulator={() => selectTab('simulator')}
+              onNavigateToDiscursivas={openDiscursivas}
+              onNavigateToSimulator={openSimulator}
+            />
+          )}
+
+          {activeTab === 'edital_oficial' && (
+            <EditalOficialView
+              checks={profile.edital2026Checks ?? {}}
+              titlesEstimate={profile.edital2026Titles ?? { academic: 0, experienceYears: 0 }}
+              onToggleCheck={toggleEdital2026Check}
+              onUpdateTitles={setEdital2026TitlesEstimate}
+              onOpenSyllabusTopic={openSyllabusTopic}
+              onOpenQuestions={openQuestionLab}
+              onOpenDiscursivas={openDiscursivas}
             />
           )}
 
@@ -426,12 +490,14 @@ export const App: React.FC = () => {
               onAddBatch={addEditalPracticeBatch}
               onClearItem={clearEditalItemProgress}
               onOpenTopicLesson={openSyllabusTopic}
-              onOpenQuestion={openQuestionLab}
+              onOpenQuestion={(qId) => openQuestionLab(qId, 'cebraspe')}
             />
           )}
 
           {activeTab === 'questions' && (
             <QuestionLabView
+              activeBanca={labBanca}
+              onChangeBanca={setLabBanca}
               allQuestions={allQuestions}
               activeQuestionId={activeQuestionId}
               attempts={profile.questionAttempts}
@@ -445,6 +511,17 @@ export const App: React.FC = () => {
               onSaveNote={setQuestionNote}
               onStartNewRound={(opts) => startNewExamRound(allQuestions, opts)}
               onOpenTopicLesson={openSyllabusTopic}
+              activeFgvQuestionId={activeFgvQuestionId}
+              fgvAttempts={profile.fgvAttempts ?? {}}
+              fgvCurrentRound={profile.fgvCurrentRound ?? 1}
+              fgvRoundsHistory={profile.fgvRoundsHistory ?? []}
+              fgvNotes={profile.fgvNotes ?? {}}
+              fgvFlags={profile.fgvFlags ?? {}}
+              onSelectFgvQuestion={setActiveFgvQuestionId}
+              onRecordFgvAttempt={recordFgvAttempt}
+              onToggleFgvFlag={toggleFgvFlag}
+              onSaveFgvNote={setFgvNote}
+              onStartNewFgvRound={(opts) => startNewFgvRound(FGV_QUESTIONS, opts)}
             />
           )}
 
@@ -463,13 +540,19 @@ export const App: React.FC = () => {
 
           {activeTab === 'discursivas' && (
             <DiscursiveWorkshopView
+              activeBanca={discursiveBanca}
+              onChangeBanca={setDiscursiveBanca}
               drafts={profile.discursiveDrafts}
               onSaveDraft={setDiscursiveDraft}
+              fgvDrafts={profile.fgvDiscursiveDrafts ?? {}}
+              onSaveFgvDraft={setFgvDiscursiveDraft}
             />
           )}
 
           {activeTab === 'simulator' && (
             <SimulatorView
+              activeBanca={simulatorBanca}
+              onChangeBanca={setSimulatorBanca}
               allQuestions={allQuestions}
               attempts={profile.questionAttempts}
               currentExamRound={profile.currentExamRound ?? 1}
@@ -482,6 +565,11 @@ export const App: React.FC = () => {
                 addEvolutionMilestone(allQuestions, label, 'simulator', overrideExam, note)
               }
               onOpenQuestion={openQuestionLab}
+              fgvAttempts={profile.fgvAttempts ?? {}}
+              fgvCurrentRound={profile.fgvCurrentRound ?? 1}
+              fgvFlags={profile.fgvFlags ?? {}}
+              onRecordFgvAttempt={recordFgvAttempt}
+              onStartNewFgvRound={(opts) => startNewFgvRound(FGV_QUESTIONS, opts)}
             />
           )}
         </div>
@@ -490,9 +578,9 @@ export const App: React.FC = () => {
       <footer className="site-footer">
         <div className="site-footer-inner">
           <span>
-            Concurso Bacen 2027 autorizado pela Portaria MGI nº 5.508/2026 (170 vagas, sendo 100 para
-            Auditor), estruturado sobre a base oficial dos Editais nº 1 a 10 e Provas P1/P2/P3/P4 de
-            2024 (Economia e Finanças). Progresso salvo localmente e sincronizável via GitHub Gist.
+            Concurso Bacen 2026/2027 · Edital nº 1/2026 (DOU 28/12/2026 · Banca FGV · 100 vagas
+            Auditor, 10 em Política Econômica) sobre base 2024 (Economia e Finanças). Progresso
+            salvo localmente e sincronizável via GitHub Gist.
           </span>
           <button
             type="button"

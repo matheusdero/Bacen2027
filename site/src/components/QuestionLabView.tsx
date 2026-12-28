@@ -28,17 +28,25 @@ import {
   getQuestionRoundHistoryEntries,
 } from '../hooks/useTrainerState';
 import {
+  BancaId,
   ExamRoundSnapshot,
+  FgvAttempt,
+  FgvOptionLetter,
+  FgvRoundSnapshot,
   PrereqLevel,
   QuestionAttempt,
   QuestionItem,
   SubjectId,
   UserMark,
 } from '../types';
+import { BancaSwitcherBar } from './BancaSwitcherBar';
 import { ExamDiagram } from './ExamDiagrams';
+import { FgvQuestionLabPanel } from './FgvQuestionLabPanel';
 import { FormulaBlock, MathText } from './MathText';
 
 interface QuestionLabViewProps {
+  activeBanca: BancaId;
+  onChangeBanca: (banca: BancaId) => void;
   allQuestions: QuestionItem[];
   activeQuestionId: number;
   attempts: Record<number, QuestionAttempt>;
@@ -52,6 +60,21 @@ interface QuestionLabViewProps {
   onSaveNote: (questionId: number, note: string) => void;
   onStartNewRound: (options?: { keepFlags?: boolean }) => void;
   onOpenTopicLesson: (subjectId: SubjectId, topicId: string) => void;
+  activeFgvQuestionId: number;
+  fgvAttempts: Record<number, FgvAttempt>;
+  fgvCurrentRound: number;
+  fgvRoundsHistory: FgvRoundSnapshot[];
+  fgvNotes: Record<number, string>;
+  fgvFlags: Record<number, boolean>;
+  onSelectFgvQuestion: (questionId: number) => void;
+  onRecordFgvAttempt: (
+    questionId: number,
+    selected: FgvOptionLetter,
+    eliminated?: FgvOptionLetter[]
+  ) => void;
+  onToggleFgvFlag: (questionId: number) => void;
+  onSaveFgvNote: (questionId: number, note: string) => void;
+  onStartNewFgvRound: (options?: { keepFlags?: boolean }) => void;
 }
 
 type StatusFilter =
@@ -66,6 +89,8 @@ type StatusFilter =
   | 'regressed';
 
 export const QuestionLabView: React.FC<QuestionLabViewProps> = ({
+  activeBanca,
+  onChangeBanca,
   allQuestions,
   activeQuestionId,
   attempts,
@@ -79,6 +104,17 @@ export const QuestionLabView: React.FC<QuestionLabViewProps> = ({
   onSaveNote,
   onStartNewRound,
   onOpenTopicLesson,
+  activeFgvQuestionId,
+  fgvAttempts,
+  fgvCurrentRound,
+  fgvRoundsHistory,
+  fgvNotes,
+  fgvFlags,
+  onSelectFgvQuestion,
+  onRecordFgvAttempt,
+  onToggleFgvFlag,
+  onSaveFgvNote,
+  onStartNewFgvRound,
 }) => {
   const [provaFilter, setProvaFilter] = useState<'all' | 'P1' | 'P2'>('all');
   const [subjectFilter, setSubjectFilter] = useState<SubjectId | 'all'>('all');
@@ -184,8 +220,9 @@ export const QuestionLabView: React.FC<QuestionLabViewProps> = ({
     [filteredQuestions, currentQuestion]
   );
 
-  // Atalho de teclado Left / Right fora de inputs
+  // Atalho de teclado Left / Right fora de inputs (somente quando aba Cebraspe estiver ativa)
   useEffect(() => {
+    if (activeBanca !== 'cebraspe') return;
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -197,7 +234,7 @@ export const QuestionLabView: React.FC<QuestionLabViewProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [currentIndexInFiltered, filteredQuestions, onSelectQuestion]);
+  }, [activeBanca, currentIndexInFiltered, filteredQuestions, onSelectQuestion]);
 
   if (!currentQuestion) {
     return <div className="card">Nenhuma questão encontrada.</div>;
@@ -279,9 +316,37 @@ export const QuestionLabView: React.FC<QuestionLabViewProps> = ({
     };
   })();
 
+  const fgvAnsweredCount = Object.keys(fgvAttempts).length;
+
   return (
     <div className="view-stack">
-      {/* Barra de Filtros e Navegação */}
+      <BancaSwitcherBar
+        activeBanca={activeBanca}
+        onChangeBanca={onChangeBanca}
+        cebraspeLabel="Prova Oficial 2024 · Cebraspe (120 itens C/E)"
+        cebraspeMeta={`${currentRoundStats.answeredCount}/120 · Rodada ${currentExamRound}`}
+        fgvLabel="Treino Padrão FGV 2027 (27 questões A–E)"
+        fgvMeta={`${fgvAnsweredCount}/27 · Sem desconto negativo`}
+      />
+
+      {activeBanca === 'fgv' ? (
+        <FgvQuestionLabPanel
+          activeQuestionId={activeFgvQuestionId}
+          fgvAttempts={fgvAttempts}
+          fgvCurrentRound={fgvCurrentRound}
+          fgvRoundsHistory={fgvRoundsHistory}
+          fgvNotes={fgvNotes}
+          fgvFlags={fgvFlags}
+          onSelectQuestion={onSelectFgvQuestion}
+          onRecordAttempt={onRecordFgvAttempt}
+          onToggleFlag={onToggleFgvFlag}
+          onSaveNote={onSaveFgvNote}
+          onStartNewRound={onStartNewFgvRound}
+          onOpenTopicLesson={onOpenTopicLesson}
+        />
+      ) : (
+        <>
+          {/* Barra de Filtros e Navegação */}
       <section className="card">
         <div className="card-header">
           <div>
@@ -873,6 +938,8 @@ export const QuestionLabView: React.FC<QuestionLabViewProps> = ({
           )}
         </section>
       </div>
+        </>
+      )}
     </div>
   );
 };

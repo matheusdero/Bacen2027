@@ -51,7 +51,13 @@ export function isLocalProfileEmpty(profile: TrainerProfile): boolean {
   const hasQualifiedStudyDays = Object.values(profile.studyDays ?? {}).some((d) => d?.qualified);
   const hasDrafts =
     Boolean(profile.discursiveDrafts?.P3?.trim()) ||
-    Boolean(profile.discursiveDrafts?.P4?.trim());
+    Boolean(profile.discursiveDrafts?.P4?.trim()) ||
+    Object.values(profile.fgvDiscursiveDrafts ?? {}).some((v) => Boolean(v?.trim()));
+  const hasFgvData =
+    Object.keys(profile.fgvAttempts ?? {}).length > 0 ||
+    (profile.fgvRoundsHistory?.length ?? 0) > 0 ||
+    Object.values(profile.fgvNotes ?? {}).some((v) => Boolean(v?.trim())) ||
+    Object.values(profile.edital2026Checks ?? {}).some(Boolean);
   return (
     !hasQuestions &&
     !hasRounds &&
@@ -60,7 +66,8 @@ export function isLocalProfileEmpty(profile: TrainerProfile): boolean {
     !hasTopics &&
     !hasMilestones &&
     !hasQualifiedStudyDays &&
-    !hasDrafts
+    !hasDrafts &&
+    !hasFgvData
   );
 }
 
