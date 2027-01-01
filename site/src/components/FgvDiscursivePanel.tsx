@@ -9,6 +9,8 @@ import {
   EyeOff,
   FileText,
   GraduationCap,
+  Maximize2,
+  Minimize2,
   PenTool,
   Printer,
   ScrollText,
@@ -54,14 +56,32 @@ export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
     initialTaskId ?? FGV_DISCURSIVE_TASKS[0].id
   );
   const [showExpectedAnswer, setShowExpectedAnswer] = useState(false);
+  const [readerModeOpen, setReaderModeOpen] = useState(false);
+  const [readerFontSize, setReaderFontSize] = useState(19);
+  const [readerShowKeywords, setReaderShowKeywords] = useState(false);
 
   useEffect(() => {
     if (initialTaskId && FGV_DISCURSIVE_TASKS.some((t) => t.id === initialTaskId)) {
       setSubjectFilter('all');
       setSelectedId(initialTaskId);
       setShowExpectedAnswer(false);
+      setReaderModeOpen(false);
     }
   }, [initialTaskId]);
+
+  useEffect(() => {
+    if (!readerModeOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setReaderModeOpen(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [readerModeOpen]);
   const [scoresByTask, setScoresByTask] = useState<Record<string, Record<string, number>>>({});
   const [grammarErrorsByTask, setGrammarErrorsByTask] = useState<Record<string, number>>({});
 
@@ -87,12 +107,14 @@ export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
     if (matches.length > 0 && !matches.some((m) => m.id === selectedId)) {
       setSelectedId(matches[0].id);
       setShowExpectedAnswer(false);
+      setReaderModeOpen(false);
     }
   };
 
   const handleSelectTask = (taskId: string) => {
     setSelectedId(taskId);
     setShowExpectedAnswer(false);
+    setReaderModeOpen(false);
   };
 
   const draft = drafts[activeTask.id] ?? '';
@@ -301,19 +323,29 @@ export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
             )}
 
             <div className="fgv-secret-reveal-wrap">
-              <button
-                type="button"
-                className={`fgv-secret-reveal-btn ${showExpectedAnswer ? 'is-open' : ''}`}
-                aria-expanded={showExpectedAnswer}
-                onClick={() => setShowExpectedAnswer((prev) => !prev)}
-              >
-                {showExpectedAnswer ? <EyeOff size={15} /> : <Eye size={15} />}
-                <span>
-                  {showExpectedAnswer
-                    ? 'Ocultar resposta esperada pela FGV'
-                    : 'Mostrar resposta esperada pela FGV e comparar'}
-                </span>
-              </button>
+              <div className="fgv-secret-actions-row">
+                <button
+                  type="button"
+                  className="fgv-secret-reader-btn"
+                  onClick={() => setReaderModeOpen(true)}
+                >
+                  <Maximize2 size={15} />
+                  <span>Ver resposta esperada (Modo Leitura · Tela cheia)</span>
+                </button>
+                <button
+                  type="button"
+                  className={`fgv-secret-reveal-btn ${showExpectedAnswer ? 'is-open' : ''}`}
+                  aria-expanded={showExpectedAnswer}
+                  onClick={() => setShowExpectedAnswer((prev) => !prev)}
+                >
+                  {showExpectedAnswer ? <EyeOff size={15} /> : <Eye size={15} />}
+                  <span>
+                    {showExpectedAnswer
+                      ? 'Ocultar comparativo nesta tela'
+                      : 'Comparar lado a lado + Nota'}
+                  </span>
+                </button>
+              </div>
               {!showExpectedAnswer && (
                 <span className="fgv-secret-hint">
                   Espelho de termos-chave, resposta-modelo e checklist ocultos até você clicar.
@@ -370,7 +402,16 @@ export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
             <div className="fgv-compare-pane fgv-expected-answer-box">
               <div className="fgv-compare-pane-head">
                 <strong>Resposta Esperada pela FGV (≤ 30 linhas)</strong>
-                <span className="badge badge-info">Gabarito + Espelho</span>
+                <div className="fgv-expected-head-actions">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    onClick={() => setReaderModeOpen(true)}
+                  >
+                    <Maximize2 size={13} /> Modo Leitura (Tela Cheia)
+                  </button>
+                  <span className="badge badge-info">Gabarito + Espelho</span>
+                </div>
               </div>
               <div className="official-pattern-box">
                 {activeTask.modelAnswer.map((p, i) => (
@@ -501,6 +542,137 @@ export const FgvDiscursivePanel: React.FC<FgvDiscursivePanelProps> = ({
             </div>
           </div>
         </section>
+      )}
+
+      {/* Janela Dedicada em Tela Cheia: Modo Leitura da Resposta Esperada pela FGV */}
+      {readerModeOpen && (
+        <div
+          className="fgv-reader-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="fgv-reader-title"
+          onClick={(ev) => {
+            if (ev.target === ev.currentTarget) setReaderModeOpen(false);
+          }}
+        >
+          <header className="fgv-reader-topbar">
+            <div className="fgv-reader-title-group">
+              <div className="fgv-reader-badges">
+                <span className="badge badge-info">
+                  <BookOpen size={12} /> Modo Leitura · Padrão FGV (≤ 30 linhas)
+                </span>
+                <span className="badge">{activeTask.code}</span>
+                <span className="badge">{activeTask.subjectCategory}</span>
+              </div>
+              <h2 id="fgv-reader-title">{activeTask.title}</h2>
+            </div>
+
+            <div className="fgv-reader-controls">
+              <div className="fgv-reader-font-group" role="group" aria-label="Tamanho do texto">
+                <button
+                  type="button"
+                  className="fgv-reader-tool-btn"
+                  onClick={() => setReaderFontSize((s) => Math.max(15, s - 2))}
+                  disabled={readerFontSize <= 15}
+                  aria-label="Diminuir tamanho da fonte"
+                  title="Diminuir letra"
+                >
+                  A−
+                </button>
+                <span className="fgv-reader-font-val">{readerFontSize}px</span>
+                <button
+                  type="button"
+                  className="fgv-reader-tool-btn"
+                  onClick={() => setReaderFontSize((s) => Math.min(25, s + 2))}
+                  disabled={readerFontSize >= 25}
+                  aria-label="Aumentar tamanho da fonte"
+                  title="Aumentar letra"
+                >
+                  A+
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className={`fgv-reader-tool-btn ${readerShowKeywords ? 'is-active' : ''}`}
+                aria-pressed={readerShowKeywords}
+                onClick={() => setReaderShowKeywords((v) => !v)}
+              >
+                {readerShowKeywords ? 'Ocultar espelho (termos)' : '+ Mostrar espelho (termos)'}
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-sm btn-outline fgv-reader-exit-btn"
+                onClick={() => setReaderModeOpen(false)}
+                aria-label="Fechar modo leitura (Esc)"
+                title="Fechar (Esc)"
+              >
+                <Minimize2 size={14} /> <span>Fechar (Esc)</span>
+              </button>
+            </div>
+          </header>
+
+          <div className="fgv-reader-body">
+            <div className="fgv-reader-container">
+              <div className="fgv-reader-intro">
+                <strong>Resposta Esperada pela FGV ({activeTask.maxScore.toFixed(0)},00 pontos · máx. {activeTask.maxLines} linhas)</strong>
+                <span>
+                  Leia por alínea e confira os pontos essenciais direto com sua folha ou rascunho.
+                  Pressione <strong>Esc</strong> para sair.
+                </span>
+              </div>
+
+              <div className="fgv-reader-cards">
+                {activeTask.modelAnswer.map((paragraph, idx) => {
+                  const sub = activeTask.subQuestions[idx];
+                  return (
+                    <article key={idx} className="fgv-reader-card">
+                      {sub && (
+                        <div className="fgv-reader-card-head">
+                          <strong>Alínea ({sub.code})</strong>
+                          <span className="badge badge-info">Vale até {sub.points.toFixed(2)} pts</span>
+                        </div>
+                      )}
+                      <p
+                        className="fgv-reader-text"
+                        style={{ fontSize: `${readerFontSize}px` }}
+                      >
+                        <MathText text={paragraph} />
+                      </p>
+                      {readerShowKeywords && sub && (
+                        <div className="fgv-reader-keywords">
+                          <strong>Espelho esperado FGV ({sub.code}):</strong>{' '}
+                          {sub.keywords.join(' · ')}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+
+              <div className="fgv-reader-footer-bar">
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => {
+                    setReaderModeOpen(false);
+                    setShowExpectedAnswer(true);
+                  }}
+                >
+                  <Calculator size={15} /> Ir para Autoavaliação de Nota &amp; Comparação
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setReaderModeOpen(false)}
+                >
+                  Concluir Leitura
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

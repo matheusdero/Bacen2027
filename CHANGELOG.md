@@ -1,12 +1,16 @@
 # Changelog — Bacen 2027 · Plataforma do Treinador
 
-Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`, `v1.5.3`, `v1.5.4`, `v1.5.5`, `v1.5.6`, `v1.5.7`, `v1.5.8`, `v1.5.9`).
+Todas as versões marcantes do sistema são registradas aqui e associadas a tags Git no repositório (`v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1`, `v1.3.2`, `v1.3.3`, `v1.3.4`, `v1.3.5`, `v1.3.6`, `v1.3.7`, `v1.3.8`, `v1.3.9`, `v1.3.10`, `v1.3.11`, `v1.3.12`, `v1.4.0`, `v1.5.0`, `v1.5.1`, `v1.5.2`, `v1.5.3`, `v1.5.4`, `v1.5.5`, `v1.5.6`, `v1.5.7`, `v1.5.8`, `v1.5.9`, `v1.5.10`).
 
 Quando uma versão é marcada com `"archive": true` em `site/src/data/versions.json`, o workflow do GitHub Pages compila e mantém essa versão viva em `/Bacen2027/versions/<id>/` em paralelo à versão atual na raiz `/Bacen2027/`, compartilhando o mesmo progresso salvo (`localStorage` + GitHub Gist).
 
 ---
 
-## [v1.5.9] — 2026-12-28 · Aba `Todo o Conteúdo` 100% Edital nº 1/2026 + Banca FGV (Perfil 2)
+## [v1.5.10] — 2027-01-01 · Modo Leitura em Tela Cheia para a Resposta Esperada da Discursiva FGV
+- Adicionada janela dedicada de **Modo Leitura** em tela cheia em [FgvDiscursivePanel.tsx](site/src/components/FgvDiscursivePanel.tsx) e [index.css](site/src/index.css), acessível tanto diretamente abaixo da folha de rascunho (`Ver resposta esperada (Modo Leitura · Tela cheia)`) quanto no cabeçalho do cartão `Resposta Esperada pela FGV (≤ 30 linhas)`.
+- Exibe apenas a resposta esperada pela FGV dividida em cartões amplos por alínea (`(a)`, `(b)`, `(c)` com pontuação máxima por item), ajuste contínuo de fonte (`A− / A+` entre `15px` e `25px`), revelação opcional do espelho de termos-chave, atalho `Esc` e total adaptação aos 4 modos de leitura (`Claro`, `Suave`, `Sépia`, `Noturno`).
+
+## [v1.5.9] — 2026-12-28 · Aba `Todo o Conteúdo` 100% Edital nº 1/2026 + Banca FGV (Perfil 2) (`7495b25`)
 - Criado [syllabus2026.ts](site/src/data/syllabus2026.ts) e reconstruída a aba [SyllabusView.tsx](site/src/components/SyllabusView.tsx) para refletir integralmente o novo programa do **Auditor — Perfil 2 (Política Econômica · FGV)** sem referências ao Cebraspe nem disciplinas removidas (COSIF, 2024 P1 antigo): **41 aulas-guia** organizadas em **Módulo I (30 pts)** — Português (`10`), **Inglês (`8 · NOVO`)**, RLM c/ Geometria e Plano Cartesiano (`6`), Legislação & Ética c/ Lei Anticorrupção (`6`) —, **Módulo II (60 pts)** — Macroeconomia (`20` · Contas Nacionais, Solow/Ramsey, Taylor/QE, Dominância Fiscal, Pass-Through, Phillips, RBC, NAIRU), Microeconomia (`10` · inclusive Bem-Estar Social/Arrow), Finanças (`10` · HME+Comportamental, CAPM/APT, ETTJ/Duration/VaR-ES, Spread/Acelerador, Internacional/Contágio, Fintechs/Open Finance/Drex) e Estatística e Econometria (`20` · Bayes, Assintótica Slutsky/Delta, Inferência, MQO/GLS/IV/2SLS, Painel FE/RE/Hausman, ARMA/VECM/VAR/Previsão) — e **Discursiva FGV (40 pts · 30 linhas)**.
 - Integrados links diretos das aulas às questões objetivas FGV (A–E) e aos 18 casos discursivos FGV (`Q1`–`Q18`), com mapeamento atualizado em [edital2026.ts](site/src/data/edital2026.ts) e [App.tsx](site/src/App.tsx).
 

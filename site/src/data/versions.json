@@ -1,13 +1,28 @@
 [
   {
-    "id": "v1.5.9",
+    "id": "v1.5.10",
     "ref": "main",
+    "tag": "v1.5.10",
+    "date": "2027-01-01",
+    "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
+    "title": "Modo Leitura em Tela Cheia para a Resposta Esperada da Discursiva FGV",
+    "summary": "Adicionada janela dedicada em tela cheia (Modo Leitura) para a Resposta Esperada pela FGV na Oficina Discursiva: abre apenas o texto esperado organizado por alíneas (a), (b) e (c) em tipografia ampliada e ajustável (A− / A+ de 15px a 25px), com toggle opcional do espelho de termos-chave e suporte aos 4 temas de conforto visual.",
+    "isCurrent": true,
+    "archive": false,
+    "changes": [
+      "Novo botão direto 'Ver resposta esperada (Modo Leitura · Tela cheia)' abaixo da folha de rascunho e botão 'Modo Leitura (Tela Cheia)' no cabeçalho da caixa 'Resposta Esperada pela FGV (≤ 30 linhas)'.",
+      "Janela fullscreen livre de distrações separando as alíneas (a), (b) e (c) com pontuação por item, controle de zoom de fonte (15px–25px), exibição opcional dos termos do espelho e atalho Esc para fechar."
+    ]
+  },
+  {
+    "id": "v1.5.9",
+    "ref": "7495b25",
     "tag": "v1.5.9",
     "date": "2026-12-28",
     "edition": "Edital nº 1/2026 · FGV · Perfil 2 (AC)",
     "title": "Aba Todo o Conteúdo 100% Atualizada para o Edital 2026/27 & Banca FGV",
     "summary": "Reconstrução integral da aba Todo o Conteúdo para o programa oficial do Edital nº 1/2026 (Auditor — Perfil 2: Política Econômica) com foco 100% FGV: 41 aulas-guia cobrindo Módulo I (Português, Inglês 8 pts, RLM c/ Geometria/Cartesiano, Legislação c/ Lei Anticorrupção), Módulo II (Macro c/ Solow/Ramsey/Dominância Fiscal/Pass-Through, Micro c/ Bem-Estar/Arrow, Finanças c/ Spread/Contágio/Drex e Econometria 20 pts) e Discursivas FGV 30 linhas, removendo referências ao Cebraspe e tópicos excluídos como COSIF.",
-    "isCurrent": true,
+    "isCurrent": false,
     "archive": false,
     "changes": [
       "41 aulas-guia inéditas ou atualizadas no Edital nº 1/2026 (Perfil 2 · Módulo I 30 pts + Módulo II 60 pts + Discursiva 40 pts), com filtros por módulo, disciplina, peso, novidades 26/27 e fórmulas KaTeX validadas.",
